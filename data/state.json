@@ -2,71 +2,71 @@
   "sources": {
     "arXiv": {
       "status": "partial",
-      "attempted_at": "2026-11-28T07:56:08+00:00",
+      "attempted_at": "2026-11-29T07:35:20+00:00",
       "last_success_at": "",
-      "fetched": 5738,
+      "fetched": 5273,
       "added": 0,
       "changed": 0,
-      "note": "分批检索 9/9，每批最多 8 个词，每页最多 100 条。批次 1 达到分页上限；保留时间水位"
+      "note": "分批检索 9/9，每批最多 8 个词，每页最多 100 条。批次 1 达到分页上限；保留时间水位 | 批次 9: HTTP 429 from export.arxiv.org"
     },
     "Nature": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:01:13+00:00",
-      "last_success_at": "2026-11-28T08:01:13+00:00",
-      "fetched": 307,
-      "added": 1,
-      "changed": 1,
+      "attempted_at": "2026-11-29T07:39:38+00:00",
+      "last_success_at": "2026-11-29T07:39:38+00:00",
+      "fetched": 297,
+      "added": 0,
+      "changed": 0,
       "note": ""
     },
     "Nature Machine Intelligence": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:01:15+00:00",
-      "last_success_at": "2026-11-28T08:01:15+00:00",
-      "fetched": 33,
+      "attempted_at": "2026-11-29T07:39:40+00:00",
+      "last_success_at": "2026-11-29T07:39:40+00:00",
+      "fetched": 32,
       "added": 0,
-      "changed": 3,
+      "changed": 0,
       "note": ""
     },
     "Nature Computational Science": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:01:15+00:00",
-      "last_success_at": "2026-11-28T08:01:15+00:00",
-      "fetched": 22,
+      "attempted_at": "2026-11-29T07:39:41+00:00",
+      "last_success_at": "2026-11-29T07:39:41+00:00",
+      "fetched": 3,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Nature Communications": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:01:17+00:00",
-      "last_success_at": "2026-11-28T08:01:17+00:00",
-      "fetched": 495,
+      "attempted_at": "2026-11-29T07:39:42+00:00",
+      "last_success_at": "2026-11-29T07:39:42+00:00",
+      "fetched": 449,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Science": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:01:20+00:00",
-      "last_success_at": "2026-11-28T08:01:20+00:00",
-      "fetched": 80,
+      "attempted_at": "2026-11-29T07:39:45+00:00",
+      "last_success_at": "2026-11-29T07:39:45+00:00",
+      "fetched": 78,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Science Advances": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:01:20+00:00",
-      "last_success_at": "2026-11-28T08:01:20+00:00",
-      "fetched": 244,
+      "attempted_at": "2026-11-29T07:39:47+00:00",
+      "last_success_at": "2026-11-29T07:39:47+00:00",
+      "fetched": 197,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Science Robotics": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:01:22+00:00",
-      "last_success_at": "2026-11-28T08:01:22+00:00",
+      "attempted_at": "2026-11-29T07:39:48+00:00",
+      "last_success_at": "2026-11-29T07:39:48+00:00",
       "fetched": 21,
       "added": 0,
       "changed": 0,
@@ -74,43 +74,43 @@
     },
     "ICLR.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-11-28T08:01:22+00:00",
+      "attempted_at": "2026-11-29T07:39:49+00:00",
       "last_success_at": "",
-      "fetched": 228,
+      "fetched": 222,
       "added": 1,
       "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成"
     },
     "ICML.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-11-28T08:06:55+00:00",
+      "attempted_at": "2026-11-29T07:45:20+00:00",
       "last_success_at": "",
-      "fetched": 1455,
+      "fetched": 1464,
       "added": 0,
       "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成"
     },
     "NeurIPS.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-11-28T08:13:11+00:00",
+      "attempted_at": "2026-11-29T07:51:34+00:00",
       "last_success_at": "",
-      "fetched": 1469,
+      "fetched": 1470,
       "added": 0,
       "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成"
     },
     "ICLR.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-11-28T08:19:24+00:00",
+      "attempted_at": "2026-11-29T07:57:47+00:00",
       "last_success_at": "",
-      "fetched": 205,
+      "fetched": 201,
       "added": 0,
       "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成"
     },
     "ICML.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-11-28T08:25:38+00:00",
+      "attempted_at": "2026-11-29T08:03:59+00:00",
       "last_success_at": "",
       "fetched": 916,
       "added": 0,
@@ -119,17 +119,17 @@
     },
     "NeurIPS.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-11-28T08:31:55+00:00",
+      "attempted_at": "2026-11-29T08:10:13+00:00",
       "last_success_at": "",
-      "fetched": 1050,
+      "fetched": 1048,
       "added": 0,
       "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成 | 达到检索分页或请求预算，部分关键词未完成"
     },
     "PMLR": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:38:11+00:00",
-      "last_success_at": "2026-11-28T08:38:11+00:00",
+      "attempted_at": "2026-11-29T08:16:26+00:00",
+      "last_success_at": "2026-11-29T08:16:26+00:00",
       "fetched": 537,
       "added": 0,
       "changed": 0,
@@ -137,8 +137,8 @@
     },
     "2026.acl": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:38:20+00:00",
-      "last_success_at": "2026-11-28T08:38:20+00:00",
+      "attempted_at": "2026-11-29T08:16:38+00:00",
+      "last_success_at": "2026-11-29T08:16:38+00:00",
       "fetched": 2296,
       "added": 0,
       "changed": 0,
@@ -146,8 +146,8 @@
     },
     "2026.emnlp": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:38:24+00:00",
-      "last_success_at": "2026-11-28T08:38:24+00:00",
+      "attempted_at": "2026-11-29T08:16:44+00:00",
+      "last_success_at": "2026-11-29T08:16:44+00:00",
       "fetched": 2704,
       "added": 0,
       "changed": 0,
@@ -155,7 +155,7 @@
     },
     "2026.naacl": {
       "status": "unavailable",
-      "attempted_at": "2026-11-28T08:38:29+00:00",
+      "attempted_at": "2026-11-29T08:16:50+00:00",
       "last_success_at": "",
       "fetched": 0,
       "added": 0,
@@ -164,8 +164,8 @@
     },
     "CVPR2026": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:38:29+00:00",
-      "last_success_at": "2026-11-28T08:38:29+00:00",
+      "attempted_at": "2026-11-29T08:16:50+00:00",
+      "last_success_at": "2026-11-29T08:16:50+00:00",
       "fetched": 108,
       "added": 0,
       "changed": 0,
@@ -173,8 +173,8 @@
     },
     "CVPR2025": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:38:49+00:00",
-      "last_success_at": "2026-11-28T08:38:49+00:00",
+      "attempted_at": "2026-11-29T08:17:18+00:00",
+      "last_success_at": "2026-11-29T08:17:18+00:00",
       "fetched": 38,
       "added": 0,
       "changed": 0,
@@ -182,8 +182,8 @@
     },
     "ICCV2025": {
       "status": "ok",
-      "attempted_at": "2026-11-28T08:39:00+00:00",
-      "last_success_at": "2026-11-28T08:39:00+00:00",
+      "attempted_at": "2026-11-29T08:17:32+00:00",
+      "last_success_at": "2026-11-29T08:17:32+00:00",
       "fetched": 29,
       "added": 0,
       "changed": 0,
@@ -191,12 +191,12 @@
     }
   },
   "last_run": {
-    "started_at": "2026-11-28T07:56:08+00:00",
-    "finished_at": "2026-11-28T08:39:12+00:00",
+    "started_at": "2026-11-29T07:35:20+00:00",
+    "finished_at": "2026-11-29T08:17:51+00:00",
     "attempted_sources": 21,
-    "failed_sources": 0,
-    "added": 2,
-    "changed": 4
+    "failed_sources": 1,
+    "added": 1,
+    "changed": 0
   },
   "detail_cache": {
     "https://proceedings.mlr.press/v337/kazantsev26a.html": {
