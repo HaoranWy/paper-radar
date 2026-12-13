@@ -2,7 +2,7 @@
   "schema_version": 2,
   "prefix_length": 2,
   "paper_count": 14656,
-  "state_sha256": "027815f8c3b5681eece52601ee806e8907082b1efbaac6e1acbb1ac1d2f7345b",
+  "state_sha256": "42c8846e7654a7035866105245e9773ca06f0c1f33a5d5fb10bfbec7c003822d",
   "shards": {
     "00": {
       "count": 63,
