@@ -63,7 +63,7 @@ sources:
     venue_templates: ["ICLR.cc/{year}/Conference", "ICML.cc/{year}/Conference", "NeurIPS.cc/{year}/Conference"]
     page_size: 1000
     # /notes 受限时，每个会场按关键词轮流翻页，达到任一预算后下次续查。
-    search_max_requests: 24
+    search_max_requests: 18
     search_budget_seconds: 90
   pmlr:
     enabled: true

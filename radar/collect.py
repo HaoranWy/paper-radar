@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from typing import Any
 from urllib.parse import quote, quote_plus, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
@@ -35,8 +36,22 @@ class Result:
     failed: bool = False  # Preserve partial records while still failing source-health.
     cursor: dict | None = None
 
+
+def retry_after_seconds(value: str) -> float:
+    """Retry-After can be either a delay in seconds or an HTTP date."""
+    value = value.strip()
+    if value.isdigit():
+        return float(value)
+    try:
+        return max(0, parsedate_to_datetime(value).timestamp() - time.time()) if value else 0
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
+
 class HTTP:
     """Serial, per-host throttled requests; no CAPTCHA/paywall bypass."""
+    search_intervals = {"export.arxiv.org": 5.0, "api2.openreview.net": 4.0}
+
     def __init__(self, config: dict):
         self.config = config
         self.session = requests.Session()
@@ -63,7 +78,7 @@ class HTTP:
             parser = self.robots[origin]
             if parser is not None and not parser.can_fetch(self.session.headers["User-Agent"], url):
                 raise RuntimeError(f"robots.txt 不允许此页面: {url}")
-        delay = 3.2 if "arxiv.org" in host else 1.0
+        delay = self.search_intervals.get(host, 1.0)
         for attempt in range(self.config["fetch"]["retries"]):
             time.sleep(max(0, delay - (time.monotonic() - self.last.get(host, 0))))
             self.last[host] = time.monotonic()
@@ -74,17 +89,19 @@ class HTTP:
                     raise RuntimeError(f"响应过大，停止处理: {host}")
                 return response
             except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as exc:
+                if attempt + 1 == self.config["fetch"]["retries"]:
+                    raise
                 backoff = 2 ** (attempt + 1)
                 if isinstance(exc, requests.HTTPError) and exc.response is not None:
                     if exc.response.status_code not in {429, 500, 502, 503, 504}:
                         raise
-                    retry = exc.response.headers.get("Retry-After", "")
-                    wait = min(90, float(retry)) if retry.isdigit() else min(45, backoff)
-                    if retry_deadline is not None and time.monotonic() + wait + backoff >= retry_deadline:
+                    retry = retry_after_seconds(exc.response.headers.get("Retry-After", ""))
+                    if exc.response.status_code == 429 and host in self.search_intervals:
+                        backoff = max(retry, 30 * 2 ** attempt)
+                    else:
+                        backoff += retry or min(45, backoff)
+                    if backoff > 120:
                         raise
-                    time.sleep(wait)
-                if attempt + 1 == self.config["fetch"]["retries"]:
-                    raise
                 # Do not retry early or mask the original failure when a wait won't fit.
                 if retry_deadline is not None and time.monotonic() + backoff >= retry_deadline:
                     raise
@@ -170,7 +187,7 @@ def source_terms(cfg: dict) -> list[str]:
                              if str(term).replace('"', '').strip()))
 
 
-def arxiv(http: HTTP, cfg: dict, since: str) -> Result:
+def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> Result:
     """Bounded, serial batches. Keep successful batches if another request fails."""
     source = cfg["sources"]["arxiv"]
     cats = " OR ".join("cat:" + c for c in source["categories"])
@@ -181,6 +198,12 @@ def arxiv(http: HTTP, cfg: dict, since: str) -> Result:
     page_size = max(1, min(100, int(source.get("page_size", 100))))
     max_pages = max(1, int(cfg["fetch"]["max_pages"]))
     batches = [terms[i:i + batch_size] for i in range(0, len(terms), batch_size)]
+    queries = [f'({cats}) AND (' + " OR ".join(f'all:"{t}"' for t in batch) + ")" for batch in batches]
+    # One broad query can hit max_pages for weeks. Keep independent progress for
+    # exactly matching, fully scanned queries without advancing the source watermark.
+    prior_checks = (cursor or {}).get("checked", {})
+    checked = {q: prior_checks[q] for q in queries if q in prior_checks}
+    started = now_iso()
     result = Result()
     rows: dict[str, dict] = {}
     warnings = []
@@ -188,17 +211,21 @@ def arxiv(http: HTTP, cfg: dict, since: str) -> Result:
     requested = 0
     # Avoid issuing every batch against an API that is consistently unavailable.
     consecutive_errors = 0
-    for index, batch in enumerate(batches, 1):
+    for index, (batch, query) in enumerate(zip(batches, queries), 1):
         if consecutive_errors >= 2:
             result.complete = False
             warnings.append(f"连续两个批次请求失败；本次停止其余 {len(batches) - index + 1} 个批次，保留时间水位")
             break
-        query = f'({cats}) AND (' + " OR ".join(f'all:"{t}"' for t in batch) + ")"
+        cutoff = since
+        if query in checked:
+            overlap = datetime.fromisoformat(checked[query]) - timedelta(days=cfg["fetch"]["overlap_days"])
+            cutoff = max(since, overlap.isoformat(timespec="seconds"))
         print(f"[arXiv] batch {index}/{len(batches)} ({len(batch)} terms)", flush=True)
         requested += 1
         reached_end = False
         start = 0
         batch_failed = False
+        rate_limited = False
         for _ in range(max_pages):
             try:
                 response = http.get("https://export.arxiv.org/api/query", params={
@@ -209,7 +236,7 @@ def arxiv(http: HTTP, cfg: dict, since: str) -> Result:
                     raise ValueError("arXiv returned an empty page before totalResults was reached")
                 for record in records:
                     stamp = record["updated_at"] or record["published_at"]
-                    if stamp >= since:
+                    if stamp >= cutoff:
                         key = record.get("arxiv_id") or record["url"]
                         prior = rows.get(key)
                         if prior is None or stamp > (prior["updated_at"] or prior["published_at"]):
@@ -218,12 +245,13 @@ def arxiv(http: HTTP, cfg: dict, since: str) -> Result:
                 if not records or start >= total:
                     reached_end = True
                     break
-                if min(r["updated_at"] or r["published_at"] for r in records) < since:
+                if min(r["updated_at"] or r["published_at"] for r in records) < cutoff:
                     reached_end = True
                     break
             except (requests.RequestException, ValueError, RuntimeError, ET.ParseError) as exc:
                 errors += 1
                 batch_failed = True
+                rate_limited = getattr(getattr(exc, "response", None), "status_code", None) == 429
                 warnings.append(f"批次 {index}: {source_error(exc)}")
                 print(f"[arXiv] {warnings[-1]}", flush=True)
                 break
@@ -231,10 +259,17 @@ def arxiv(http: HTTP, cfg: dict, since: str) -> Result:
             consecutive_errors += 1
         else:
             consecutive_errors = 0
-        if not reached_end:
+        if reached_end:
+            checked[query] = started
+        else:
             result.complete = False
             if not batch_failed:
                 warnings.append(f"批次 {index} 达到分页上限；保留时间水位")
+        if rate_limited:
+            warnings.append("arXiv 持续限流，本次停止请求，保留未完成批次的时间水位")
+            break
+    if not result.complete and checked:
+        result.cursor = {"checked": checked}
     result.records = list(rows.values())
     result.failed = errors > 0
     result.note = (f"分批检索 {requested}/{len(batches)}，每批最多 {batch_size} 个词，每页最多 {page_size} 条。"
@@ -323,7 +358,7 @@ def openreview_search(http: HTTP, cfg: dict, venue: str, reason: str,
     """Round-robin public search. Only an exact venueid confirms acceptance."""
     spec = cfg["sources"]["openreview"]
     size = max(1, min(100, int(spec.get("search_page_size", 100))))
-    max_requests = max(1, int(spec.get("search_max_requests", 24)))
+    max_requests = max(1, int(spec.get("search_max_requests", 18)))
     deadline = time.monotonic() + max(1, int(spec.get("search_budget_seconds", 90)))
     max_pages = max(1, int(cfg["fetch"]["max_pages"]))
     terms = source_terms(cfg)

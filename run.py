@@ -57,7 +57,8 @@ def build_jobs(cfg: dict, http: collect.HTTP, state: dict):
         return (datetime.now(timezone.utc) - timedelta(days=cfg["fetch"]["bootstrap_days"])).isoformat(timespec="seconds")
     sources = cfg["sources"]
     if sources["arxiv"].get("enabled"):
-        jobs.append(("arXiv", lambda: collect.arxiv(http, cfg, since("arXiv"))))
+        jobs.append(("arXiv", lambda: collect.arxiv(
+            http, cfg, since("arXiv"), cursor=state.get("cursors", {}).get("arXiv"))))
     for journal in sources.get("journals", []):
         if journal.get("enabled", True):
             jobs.append((journal["name"], lambda j=journal: collect.journal(http, cfg, j, since(j["name"]))))

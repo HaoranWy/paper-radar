@@ -11,7 +11,7 @@ import requests
 import yaml
 import run
 from radar.archive import Archive
-from radar.collect import HTTP, Result, arxiv, openreview, source_error, source_terms
+from radar.collect import HTTP, Result, arxiv, openreview, retry_after_seconds, source_error, source_terms
 from radar.core import Store, make_record
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,6 +67,57 @@ class FakeHTTP:
 
 
 class ArxivHotfixTests(unittest.TestCase):
+    def test_rate_limit_retries_same_request_after_cooldown(self):
+        limited = http_error(429).response
+        limited.headers['Retry-After'] = '45'
+        ok = requests.Response()
+        ok.status_code = 200
+        ok._content = feed()
+        h = HTTP(config())
+        with patch.object(h.session, 'get', side_effect=[limited, ok]) as get, \
+             patch('radar.collect.time.sleep') as sleep:
+            r = arxiv(h, config(), SINCE)
+        self.assertTrue(r.complete)
+        self.assertFalse(r.failed)
+        self.assertEqual(get.call_args_list[0], get.call_args_list[1])
+        sleep.assert_any_call(45)
+
+    def test_http_date_retry_delay(self):
+        with patch('radar.collect.time.time', return_value=0):
+            self.assertEqual(retry_after_seconds('Thu, 01 Jan 1970 00:01:00 GMT'), 60)
+        self.assertEqual(retry_after_seconds('invalid'), 0)
+
+    def test_persistent_rate_limit_stops_batches_and_keeps_failure(self):
+        c = config([f'term {n}' for n in range(24)])
+        h = HTTP(c)
+        with patch.object(h.session, 'get', return_value=http_error(429).response) as get, \
+             patch('radar.collect.time.sleep') as sleep:
+            r = arxiv(h, c, SINCE)
+        self.assertTrue(r.failed)
+        self.assertFalse(r.complete)
+        self.assertEqual(get.call_count, 3)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list if call.args[0] >= 30],
+                         [30, 60])
+
+    def test_only_finished_queries_use_incremental_cutoff_after_partial_run(self):
+        c = config(['broad', 'small'])
+        c['sources']['arxiv']['query_batch_size'] = 1
+        c['fetch']['max_pages'] = 2
+        def callback(url, params):
+            return feed(1, total=100 if 'broad' in params['search_query'] else 2)
+        with patch('radar.collect.now_iso', return_value='2026-10-10T00:00:00+00:00'):
+            first = arxiv(FakeHTTP(callback), c, SINCE)
+        self.assertFalse(first.complete)
+        self.assertEqual(len(first.cursor['checked']), 1)
+        h = FakeHTTP(callback)
+        second = arxiv(h, c, SINCE, cursor=first.cursor)
+        self.assertEqual([p['start'] for _, p in h.calls], [0, 1, 0])
+        self.assertFalse(second.complete)
+        c['topics'][0]['terms'][1] = 'new query'
+        h = FakeHTTP(callback)
+        arxiv(h, c, SINCE, cursor=first.cursor)
+        self.assertEqual([p['start'] for _, p in h.calls], [0, 1, 0, 1])
+
     def test_all_terms_batched_without_duplicates(self):
         c = config([f'term {n}' for n in range(17)])
         h = FakeHTTP(lambda url, params: feed())
