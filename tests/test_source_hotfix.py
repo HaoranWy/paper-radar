@@ -11,7 +11,7 @@ import requests
 import yaml
 import run
 from radar.archive import Archive
-from radar.collect import Result, arxiv, openreview, source_error, source_terms
+from radar.collect import HTTP, Result, arxiv, openreview, source_error, source_terms
 from radar.core import Store, make_record
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -202,6 +202,80 @@ class OpenReviewHotfixTests(unittest.TestCase):
         self.assertFalse(r.complete)
         self.assertIn('1/2', r.note)
         self.assertIn('预算', r.note)
+
+    def test_full_pages_rotate_and_resume_across_archive_checkpoints(self):
+        c = config(['alpha', 'beta', 'gamma'])
+        c['sources']['openreview'].update(search_max_requests=2, search_page_size=1,
+                                          year_offsets=[0], venue_templates=[VENUE])
+        def callback(url, params):
+            if not url.endswith('/search'):
+                raise http_error(403)
+            return {'notes': [note()]}
+        h = FakeHTTP(callback)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / 'data').mkdir()
+            (root / 'config.yaml').write_text(yaml.safe_dump(c))
+            (root / 'overrides.yaml').write_text('[]')
+            (root / 'data/store.json').write_text('{"papers": []}')
+            (root / 'data/state.json').write_text(json.dumps({
+                'sources': {VENUE: {'last_success_at': SINCE}}}))
+            with patch.object(run, 'ROOT', root), patch('radar.collect.HTTP', return_value=h), \
+                 patch.object(run, 'build_site'), patch('sys.argv', ['run.py', '--source', VENUE]):
+                for _ in range(3):
+                    self.assertEqual(run.main(), 0)
+            _, state = Archive(root / 'data').read()
+        pages = [(p['term'], p['offset']) for url, p in h.calls if url.endswith('/search')]
+        self.assertEqual(pages, [(term, offset) for offset in range(2)
+                                 for term in ['alpha', 'beta', 'gamma']])
+        self.assertEqual(state['sources'][VENUE]['status'], 'partial')
+        self.assertEqual(state['sources'][VENUE]['last_success_at'], SINCE)
+        self.assertEqual(state['cursors'][VENUE]['offsets'], {'alpha': 2, 'beta': 2, 'gamma': 2})
+
+    def test_slow_page_stops_before_next_request_without_hiding_records(self):
+        c = config(['alpha', 'beta'])
+        c['sources']['openreview']['search_budget_seconds'] = 10
+        h = FakeHTTP(lambda u, p: {'notes': [note()]})
+        h._paper_radar_openreview_notes_denied = 'HTTP 403'
+        with patch('radar.collect.time.monotonic', side_effect=[100, 100, 111]):
+            r = openreview(h, c, VENUE)
+        self.assertEqual(len(h.calls), 1)
+        self.assertEqual(len(r.records), 1)
+        self.assertFalse(r.failed)
+        self.assertFalse(r.complete)
+        self.assertEqual(r.cursor['next_term'], 'beta')
+
+    def test_failed_page_keeps_its_offset_and_allows_other_queries_next_run(self):
+        c = config(['alpha', 'beta'])
+        c['sources']['openreview'].update(search_max_requests=2, search_page_size=1)
+        def callback(url, params):
+            if params['term'] == 'alpha':
+                raise http_error(503)
+            return {'notes': []}
+        h = FakeHTTP(callback)
+        h._paper_radar_openreview_notes_denied = 'HTTP 403'
+        cursor = {'next_term': 'alpha', 'offsets': {'alpha': 1}}
+        r = openreview(h, c, VENUE, cursor=cursor)
+        self.assertTrue(r.failed)
+        self.assertEqual(r.cursor, {'next_term': 'beta', 'offsets': {'alpha': 1}})
+        openreview(h, c, VENUE, cursor=r.cursor)
+        self.assertEqual([(p['term'], p['offset']) for _, p in h.calls],
+                         [('alpha', 1), ('beta', 0), ('alpha', 1)])
+
+    def test_retry_after_beyond_budget_keeps_rate_limit_alarm(self):
+        c = config()
+        h = HTTP(c)
+        h._paper_radar_openreview_notes_denied = 'HTTP 403'
+        limited = http_error(429).response
+        limited.headers['Retry-After'] = '120'
+        with patch.object(h.session, 'get', return_value=limited) as get, \
+             patch('radar.collect.time.sleep') as sleep:
+            r = openreview(h, c, VENUE)
+            self.assertTrue(r.failed)
+            self.assertIn('HTTP 429', r.note)
+            self.assertTrue(openreview(h, c, 'ICML.cc/2026/Conference').failed)
+            self.assertEqual(get.call_count, 1)
+            self.assertFalse(any(call.args[0] > 1 for call in sleep.call_args_list))
 
     def test_mid_search_failure_keeps_previous_records(self):
         def callback(url, params):

@@ -93,6 +93,8 @@ GitHub 官方明确说明：定时工作流可能延迟，繁忙时可能被丢�
 
 这不是所有“顶会”的全集。AAAI、IJCAI、ECCV、SIGGRAPH、ICRA 等未在第一版中默认接入；没有把它们虚标为已覆盖。即使已配置的会集也可能尚未公开、受访问策略影响或变更路径，页面会显示状态。
 
+OpenReview 的 `/notes` 返回 401 或 403 时，采集器会改用公开的 `/notes/search`，每个关键词轮流查一页。每个会场每次最多查 24 页（`sources.openreview.search_max_requests`），经过 90 秒（`search_budget_seconds`）后停止发起新一页查询，已发出的请求可继续完成。采集器在 `data/state.json` 中按会场保存下一关键词和各词的分页位置。降级检索标记为 `partial`，保留上次完整采集时间。检索请求失败仍会触发 `source-health` 告警。
+
 PMLR/CVF 默认**先筛标题、再抓候选详情**，因此可能漏掉标题不含关键词、但摘要相关的工作。`fetch.title_prefilter: false` 可关闭初筛，对已发现会集分批读取全部摘要；每会集每次默认 60 个详情页面，初次回填需要多次运行。`data/state.json` 保存队列进度。arXiv/OpenReview/ACL 的主题判断使用元数据中的标题和摘要；RSS/Crossref 没有摘要时只能按标题筛。
 
 官方文档：

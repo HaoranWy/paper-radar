@@ -66,7 +66,8 @@ def build_jobs(cfg: dict, http: collect.HTTP, state: dict):
         for offset in spec["year_offsets"]:
             for template in spec["venue_templates"]:
                 venue = template.format(year=year + offset)
-                jobs.append((venue, lambda v=venue: collect.openreview(http, cfg, v)))
+                jobs.append((venue, lambda v=venue: collect.openreview(
+                    http, cfg, v, cursor=state.get("cursors", {}).get(v))))
     if sources["pmlr"].get("enabled"):
         jobs.append(("PMLR", lambda: collect.pmlr(http, cfg, state)))
     spec = sources["acl"]
@@ -151,6 +152,11 @@ def run_live(args, archive, store, state, cfg, overrides):
             if result.failed:
                 errors += 1
             new_count, change_count = store.ingest(result.records, attempted_at)
+            # Advance pagination only after ingest, in the same checkpoint as the records.
+            if result.cursor:
+                state.setdefault("cursors", {})[name] = result.cursor
+            elif not result.failed:
+                state.get("cursors", {}).pop(name, None)
             added += new_count
             changed += change_count
             status = "ok" if result.complete else "partial"

@@ -4,6 +4,7 @@ import calendar
 import re
 import time
 import xml.etree.ElementTree as ET
+from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -32,6 +33,7 @@ class Result:
     note: str = ""
     available: bool = True
     failed: bool = False  # Preserve partial records while still failing source-health.
+    cursor: dict | None = None
 
 class HTTP:
     """Serial, per-host throttled requests; no CAPTCHA/paywall bypass."""
@@ -42,7 +44,8 @@ class HTTP:
         self.last: dict[str, float] = {}
         self.robots: dict[str, RobotFileParser | None] = {}
 
-    def get(self, url: str, params: dict | None = None, html_page: bool = False) -> requests.Response:
+    def get(self, url: str, params: dict | None = None, html_page: bool = False,
+            *, retry_deadline: float | None = None) -> requests.Response:
         host = urlparse(url).netloc
         if html_page:
             origin = f"{urlparse(url).scheme}://{host}"
@@ -66,21 +69,26 @@ class HTTP:
             self.last[host] = time.monotonic()
             try:
                 response = self.session.get(url, params=params, timeout=self.config["fetch"]["timeout_seconds"])
-                if response.status_code in {429, 500, 502, 503, 504}:
-                    retry = response.headers.get("Retry-After", "")
-                    time.sleep(min(90, float(retry)) if retry.isdigit() else min(45, 2 ** (attempt + 1)))
-                    response.raise_for_status()
                 response.raise_for_status()
                 if len(response.content) > 100_000_000:
                     raise RuntimeError(f"响应过大，停止处理: {host}")
                 return response
             except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as exc:
+                backoff = 2 ** (attempt + 1)
                 if isinstance(exc, requests.HTTPError) and exc.response is not None:
                     if exc.response.status_code not in {429, 500, 502, 503, 504}:
                         raise
+                    retry = exc.response.headers.get("Retry-After", "")
+                    wait = min(90, float(retry)) if retry.isdigit() else min(45, backoff)
+                    if retry_deadline is not None and time.monotonic() + wait + backoff >= retry_deadline:
+                        raise
+                    time.sleep(wait)
                 if attempt + 1 == self.config["fetch"]["retries"]:
                     raise
-                time.sleep(2 ** (attempt + 1))
+                # Do not retry early or mask the original failure when a wait won't fit.
+                if retry_deadline is not None and time.monotonic() + backoff >= retry_deadline:
+                    raise
+                time.sleep(backoff)
         raise RuntimeError("request failed")
 
 def local(tag: str) -> str:
@@ -311,92 +319,91 @@ def parse_openreview(note: dict, venue_id: str) -> dict | None:
                 submitted_at=iso(note.get("cdate", "")))
 
 def openreview_search(http: HTTP, cfg: dict, venue: str, reason: str,
-                      previous: list[dict] | None = None) -> Result:
-    """Documented public search endpoint; not an exhaustive venue listing.
-
-    Search is a degraded metadata source, NOT an acceptance signal. The existing
-    exact content.venueid check is still required for every record.
-    """
+                      previous: list[dict] | None = None, *, cursor: dict | None = None) -> Result:
+    """Round-robin public search. Only an exact venueid confirms acceptance."""
     spec = cfg["sources"]["openreview"]
     size = max(1, min(100, int(spec.get("search_page_size", 100))))
-    max_requests = max(1, int(spec.get("search_max_requests", 120)))
+    max_requests = max(1, int(spec.get("search_max_requests", 24)))
+    deadline = time.monotonic() + max(1, int(spec.get("search_budget_seconds", 90)))
     max_pages = max(1, int(cfg["fetch"]["max_pages"]))
     terms = source_terms(cfg)
     if not terms:
         raise ValueError("OpenReview fallback requires nonempty topic terms")
     rows = {record["url"]: record for record in (previous or [])}
-    warnings = []
-    requests_used = finished_terms = 0
-    failed = False
-    stop = False
     previous_deny = getattr(http, "_paper_radar_openreview_search_denied", None)
     if previous_deny:
         return Result(records=list(rows.values()), complete=False, failed=True,
                       note="本次运行搜索接口已拒绝访问，不重复请求。" + previous_deny)
-    for term in terms:
-        if stop or requests_used >= max_requests:
+
+    # Resume by keyword. Only reuse offsets that still fall on a valid page.
+    cursor = cursor or {}
+    pending = deque(terms)
+    if cursor.get("next_term") in terms:
+        pending.rotate(-terms.index(cursor["next_term"]))
+    offsets = {term: offset for term, offset in cursor.get("offsets", {}).items()
+               if term in terms and 0 < offset < size * max_pages and offset % size == 0}
+    requests_used = finished_terms = 0
+    error = ""
+    while pending and requests_used < max_requests and time.monotonic() < deadline:
+        term = pending[0]
+        start = offsets.get(term, 0)
+        requests_used += 1
+        try:
+            payload = http.get("https://api2.openreview.net/notes/search", params={
+                "term": term, "content": "all", "group": venue,
+                "source": "all", "limit": size, "offset": start}, retry_deadline=deadline).json()
+            if not isinstance(payload, dict) or not isinstance(payload.get("notes"), list):
+                raise ValueError("OpenReview search response has no notes list")
+            notes = payload["notes"]
+            for note in notes:
+                if not isinstance(note, dict):
+                    raise ValueError("OpenReview search returned an invalid note")
+                # No replies, reviews, private items, or unaccepted submissions.
+                if note.get("replyto"):
+                    continue
+                if "readers" in note and "everyone" not in note["readers"]:
+                    continue
+                if record := parse_openreview(note, venue):
+                    prior = rows.get(record["url"])
+                    if prior is None or record["updated_at"] >= prior["updated_at"]:
+                        rows[record["url"]] = record
+        except (requests.RequestException, ValueError, RuntimeError, KeyError, TypeError) as exc:
+            error = f"搜索请求失败: {source_error(exc)}"
+            response = getattr(exc, "response", None)
+            if response is not None and response.status_code in {401, 403, 429}:
+                http._paper_radar_openreview_search_denied = error
+            # Retain this offset but don't let one bad query block the others every day.
+            pending.rotate(-1)
             break
-        start = 0
-        ended = False
-        for _ in range(max_pages):
-            if requests_used >= max_requests:
-                break
-            requests_used += 1
-            try:
-                payload = http.get("https://api2.openreview.net/notes/search", params={
-                    "term": term, "content": "all", "group": venue,
-                    "source": "all", "limit": size, "offset": start}).json()
-                if not isinstance(payload, dict) or not isinstance(payload.get("notes"), list):
-                    raise ValueError("OpenReview search response has no notes list")
-                notes = payload["notes"]
-                for note in notes:
-                    if not isinstance(note, dict):
-                        raise ValueError("OpenReview search returned an invalid note")
-                    # No replies, reviews, private items, or unaccepted submissions.
-                    if note.get("replyto"):
-                        continue
-                    if "readers" in note and "everyone" not in note["readers"]:
-                        continue
-                    if record := parse_openreview(note, venue):
-                        prior = rows.get(record["url"])
-                        if prior is None or record["updated_at"] >= prior["updated_at"]:
-                            rows[record["url"]] = record
-                start += len(notes)
-                if len(notes) < size:
-                    ended = True
-                    break
-            except (requests.RequestException, ValueError, RuntimeError, KeyError, TypeError) as exc:
-                failed = True
-                warnings.append(f"搜索请求失败: {source_error(exc)}")
-                response = getattr(exc, "response", None)
-                if response is not None and response.status_code in {401, 403}:
-                    http._paper_radar_openreview_search_denied = warnings[-1]
-                # Avoid flooding an unavailable service; retry on the next daily run.
-                stop = True
-                break
-        if ended:
+
+        pending.popleft()
+        offsets.pop(term, None)
+        if len(notes) < size:
             finished_terms += 1
-        elif not stop:
-            warnings.append("达到检索分页或请求预算，部分关键词未完成")
-    if finished_terms < len(terms) and not warnings:
-        warnings.append("达到请求预算，部分关键词未完成")
+        elif start + size < max_pages * size:
+            offsets[term] = start + size
+            pending.append(term)
+
     note = (f"/notes 不可用 ({reason})；使用官方 /notes/search 主题检索。"
-            f"完成 {finished_terms}/{len(terms)} 个关键词；仅保留 venueid 精确匹配的公开已录用论文。"
+            f"本次请求 {requests_used} 页，完成 {finished_terms}/{len(terms)} 个关键词；仅保留 venueid 精确匹配的公开已录用论文。"
             "这是降级检索，不是完整会集，时间水位不前移。")
     if not rows:
         note += " 当前未检索到可确认录用的论文；不能据此断言该会议没有论文。"
-    if warnings:
-        note += " | " + " | ".join(warnings)
-    return Result(records=list(rows.values()), complete=False, note=note, failed=failed)
+    if error:
+        note += " " + error
+    elif finished_terms < len(terms):
+        note += " 达到分页上限或检索预算，部分关键词未完成。"
+    next_cursor = {"next_term": pending[0], "offsets": offsets} if pending else None
+    return Result(records=list(rows.values()), complete=False, note=note, failed=bool(error), cursor=next_cursor)
 
 
-def openreview(http: HTTP, cfg: dict, venue: str) -> Result:
+def openreview(http: HTTP, cfg: dict, venue: str, *, cursor: dict | None = None) -> Result:
     result = Result()
     spec = cfg["sources"]["openreview"]
     size = max(1, min(1000, int(spec.get("page_size", 1000))))
     denied = getattr(http, "_paper_radar_openreview_notes_denied", None)
     if denied and spec.get("search_fallback", True):
-        return openreview_search(http, cfg, venue, denied)
+        return openreview_search(http, cfg, venue, denied, cursor=cursor)
     for page in range(max(1, int(cfg["fetch"]["max_pages"]))):
         try:
             payload = http.get("https://api2.openreview.net/notes", params={
@@ -416,7 +423,7 @@ def openreview(http: HTTP, cfg: dict, venue: str) -> Result:
                 reason = source_error(exc)
                 http._paper_radar_openreview_notes_denied = reason
                 print(f"[OpenReview] {reason}; trying documented public search", flush=True)
-                return openreview_search(http, cfg, venue, reason, result.records)
+                return openreview_search(http, cfg, venue, reason, result.records, cursor=cursor)
             result.complete = False
             result.failed = True
             result.note = source_error(exc)
