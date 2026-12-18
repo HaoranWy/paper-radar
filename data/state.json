@@ -1,72 +1,72 @@
 {
   "sources": {
     "arXiv": {
-      "status": "partial",
-      "attempted_at": "2026-12-17T10:50:35+00:00",
+      "status": "error",
+      "attempted_at": "2026-12-18T02:03:39+00:00",
       "last_success_at": "",
-      "fetched": 6605,
+      "fetched": 0,
       "added": 0,
       "changed": 0,
-      "note": "分批检索 9/9，每批最多 8 个词，每页最多 100 条。批次 1 达到分页上限；保留时间水位"
+      "note": "分批检索 1/9，每批最多 8 个词，每页最多 100 条。批次 1: HTTP 429 from export.arxiv.org | arXiv 持续限流，本次停止请求，保留未完成批次的时间水位"
     },
     "Nature": {
       "status": "ok",
-      "attempted_at": "2026-12-17T10:57:55+00:00",
-      "last_success_at": "2026-12-17T10:57:55+00:00",
-      "fetched": 356,
+      "attempted_at": "2026-12-18T02:05:27+00:00",
+      "last_success_at": "2026-12-18T02:05:27+00:00",
+      "fetched": 363,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Nature Machine Intelligence": {
       "status": "ok",
-      "attempted_at": "2026-12-17T10:58:02+00:00",
-      "last_success_at": "2026-12-17T10:58:02+00:00",
-      "fetched": 17,
+      "attempted_at": "2026-12-18T02:05:35+00:00",
+      "last_success_at": "2026-12-18T02:05:35+00:00",
+      "fetched": 28,
       "added": 0,
-      "changed": 0,
+      "changed": 3,
       "note": ""
     },
     "Nature Computational Science": {
       "status": "ok",
-      "attempted_at": "2026-12-17T10:58:06+00:00",
-      "last_success_at": "2026-12-17T10:58:06+00:00",
-      "fetched": 18,
+      "attempted_at": "2026-12-18T02:05:41+00:00",
+      "last_success_at": "2026-12-18T02:05:41+00:00",
+      "fetched": 20,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Nature Communications": {
       "status": "ok",
-      "attempted_at": "2026-12-17T10:58:10+00:00",
-      "last_success_at": "2026-12-17T10:58:10+00:00",
-      "fetched": 426,
-      "added": 0,
+      "attempted_at": "2026-12-18T02:05:45+00:00",
+      "last_success_at": "2026-12-18T02:05:45+00:00",
+      "fetched": 489,
+      "added": 1,
       "changed": 0,
       "note": ""
     },
     "Science": {
       "status": "ok",
-      "attempted_at": "2026-12-17T10:58:16+00:00",
-      "last_success_at": "2026-12-17T10:58:16+00:00",
-      "fetched": 71,
+      "attempted_at": "2026-12-18T02:05:57+00:00",
+      "last_success_at": "2026-12-18T02:05:57+00:00",
+      "fetched": 128,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Science Advances": {
       "status": "ok",
-      "attempted_at": "2026-12-17T10:58:25+00:00",
-      "last_success_at": "2026-12-17T10:58:25+00:00",
-      "fetched": 148,
+      "attempted_at": "2026-12-18T02:06:05+00:00",
+      "last_success_at": "2026-12-18T02:06:05+00:00",
+      "fetched": 150,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Science Robotics": {
       "status": "ok",
-      "attempted_at": "2026-12-17T10:58:33+00:00",
-      "last_success_at": "2026-12-17T10:58:33+00:00",
+      "attempted_at": "2026-12-18T02:06:11+00:00",
+      "last_success_at": "2026-12-18T02:06:11+00:00",
       "fetched": 4,
       "added": 0,
       "changed": 0,
@@ -74,62 +74,62 @@
     },
     "ICLR.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-17T10:58:35+00:00",
+      "attempted_at": "2026-12-18T02:06:17+00:00",
       "last_success_at": "",
-      "fetched": 47,
-      "added": 29,
-      "changed": 2,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 1/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+      "fetched": 59,
+      "added": 40,
+      "changed": 0,
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "ICML.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-17T10:59:47+00:00",
+      "attempted_at": "2026-12-18T02:07:30+00:00",
       "last_success_at": "",
-      "fetched": 650,
-      "added": 74,
-      "changed": 75,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 1/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+      "fetched": 729,
+      "added": 54,
+      "changed": 43,
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "NeurIPS.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-17T11:01:00+00:00",
+      "attempted_at": "2026-12-18T02:08:42+00:00",
       "last_success_at": "",
-      "fetched": 584,
-      "added": 61,
-      "changed": 78,
+      "fetched": 696,
+      "added": 50,
+      "changed": 45,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 1/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "ICLR.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-17T11:02:12+00:00",
+      "attempted_at": "2026-12-18T02:09:55+00:00",
       "last_success_at": "",
-      "fetched": 66,
-      "added": 37,
+      "fetched": 35,
+      "added": 17,
       "changed": 0,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 1/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "ICML.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-17T11:03:23+00:00",
+      "attempted_at": "2026-12-18T02:11:06+00:00",
       "last_success_at": "",
-      "fetched": 491,
-      "added": 54,
-      "changed": 3,
+      "fetched": 577,
+      "added": 19,
+      "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "NeurIPS.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-17T11:04:36+00:00",
+      "attempted_at": "2026-12-18T02:12:18+00:00",
       "last_success_at": "",
-      "fetched": 558,
-      "added": 76,
-      "changed": 0,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+      "fetched": 565,
+      "added": 77,
+      "changed": 1,
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 3/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "PMLR": {
       "status": "ok",
-      "attempted_at": "2026-12-17T11:05:48+00:00",
-      "last_success_at": "2026-12-17T11:05:48+00:00",
+      "attempted_at": "2026-12-18T02:13:30+00:00",
+      "last_success_at": "2026-12-18T02:13:30+00:00",
       "fetched": 537,
       "added": 0,
       "changed": 0,
@@ -137,8 +137,8 @@
     },
     "2026.acl": {
       "status": "ok",
-      "attempted_at": "2026-12-17T11:05:57+00:00",
-      "last_success_at": "2026-12-17T11:05:57+00:00",
+      "attempted_at": "2026-12-18T02:13:40+00:00",
+      "last_success_at": "2026-12-18T02:13:40+00:00",
       "fetched": 2296,
       "added": 0,
       "changed": 0,
@@ -146,8 +146,8 @@
     },
     "2026.emnlp": {
       "status": "ok",
-      "attempted_at": "2026-12-17T11:06:01+00:00",
-      "last_success_at": "2026-12-17T11:06:01+00:00",
+      "attempted_at": "2026-12-18T02:13:44+00:00",
+      "last_success_at": "2026-12-18T02:13:44+00:00",
       "fetched": 2704,
       "added": 0,
       "changed": 0,
@@ -155,7 +155,7 @@
     },
     "2026.naacl": {
       "status": "unavailable",
-      "attempted_at": "2026-12-17T11:06:05+00:00",
+      "attempted_at": "2026-12-18T02:13:49+00:00",
       "last_success_at": "",
       "fetched": 0,
       "added": 0,
@@ -164,8 +164,8 @@
     },
     "CVPR2026": {
       "status": "ok",
-      "attempted_at": "2026-12-17T11:06:06+00:00",
-      "last_success_at": "2026-12-17T11:06:06+00:00",
+      "attempted_at": "2026-12-18T02:13:49+00:00",
+      "last_success_at": "2026-12-18T02:13:49+00:00",
       "fetched": 108,
       "added": 0,
       "changed": 0,
@@ -173,8 +173,8 @@
     },
     "CVPR2025": {
       "status": "ok",
-      "attempted_at": "2026-12-17T11:06:25+00:00",
-      "last_success_at": "2026-12-17T11:06:25+00:00",
+      "attempted_at": "2026-12-18T02:14:09+00:00",
+      "last_success_at": "2026-12-18T02:14:09+00:00",
       "fetched": 38,
       "added": 0,
       "changed": 0,
@@ -182,21 +182,219 @@
     },
     "ICCV2025": {
       "status": "ok",
-      "attempted_at": "2026-12-17T11:06:37+00:00",
-      "last_success_at": "2026-12-17T11:06:37+00:00",
+      "attempted_at": "2026-12-18T02:14:19+00:00",
+      "last_success_at": "2026-12-18T02:14:19+00:00",
       "fetched": 29,
       "added": 0,
       "changed": 0,
       "note": "会集 2701 篇；标题初筛 29 篇；待抓详情 0 篇。 仅标题初筛不保证语义召回完整。"
+    },
+    "公司报告 · OpenAI": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:24+00:00",
+      "last_success_at": "2026-12-18T02:03:24+00:00",
+      "fetched": 24,
+      "added": 24,
+      "changed": 0,
+      "note": "按来源日期选取近期 24 条，保留历史归档。"
+    },
+    "公司报告 · Anthropic": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:24+00:00",
+      "last_success_at": "2026-12-18T02:03:24+00:00",
+      "fetched": 19,
+      "added": 19,
+      "changed": 0,
+      "note": "按来源日期选取近期 19 条，保留历史归档。"
+    },
+    "公司报告 · DeepSeek": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:25+00:00",
+      "last_success_at": "2026-12-18T02:03:25+00:00",
+      "fetched": 9,
+      "added": 9,
+      "changed": 0,
+      "note": "按来源日期选取近期 9 条，保留历史归档。"
+    },
+    "公司报告 · 月之暗面 Kimi": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:27+00:00",
+      "last_success_at": "2026-12-18T02:03:27+00:00",
+      "fetched": 10,
+      "added": 10,
+      "changed": 0,
+      "note": "按来源日期选取近期 10 条，保留历史归档。"
+    },
+    "公司报告 · Google DeepMind": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:28+00:00",
+      "last_success_at": "2026-12-18T02:03:28+00:00",
+      "fetched": 24,
+      "added": 24,
+      "changed": 0,
+      "note": "按来源日期选取近期 24 条，保留历史归档。"
+    },
+    "公司报告 · Google DeepMind 模型卡": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:29+00:00",
+      "last_success_at": "2026-12-18T02:03:29+00:00",
+      "fetched": 24,
+      "added": 24,
+      "changed": 0,
+      "note": "按来源日期选取近期 24 条，保留历史归档。"
+    },
+    "公司报告 · Google Research": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:31+00:00",
+      "last_success_at": "2026-12-18T02:03:31+00:00",
+      "fetched": 24,
+      "added": 24,
+      "changed": 0,
+      "note": "按来源日期选取近期 24 条，保留历史归档。"
+    },
+    "公司报告 · Microsoft Research": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:31+00:00",
+      "last_success_at": "2026-12-18T02:03:31+00:00",
+      "fetched": 6,
+      "added": 6,
+      "changed": 0,
+      "note": "按来源日期选取近期 6 条，保留历史归档。"
+    },
+    "公司报告 · Apple Machine Learning Research": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:35+00:00",
+      "last_success_at": "2026-12-18T02:03:35+00:00",
+      "fetched": 10,
+      "added": 10,
+      "changed": 0,
+      "note": "按来源日期选取近期 10 条，保留历史归档。"
+    },
+    "公司报告 · Amazon Science": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:35+00:00",
+      "last_success_at": "2026-12-18T02:03:35+00:00",
+      "fetched": 23,
+      "added": 23,
+      "changed": 0,
+      "note": "按来源日期选取近期 23 条，保留历史归档。"
+    },
+    "专家博客 · Lilian Weng": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:35+00:00",
+      "last_success_at": "2026-12-18T02:03:35+00:00",
+      "fetched": 24,
+      "added": 24,
+      "changed": 0,
+      "note": "按来源日期选取近期 24 条，保留历史归档。"
+    },
+    "专家博客 · Andrej Karpathy": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:35+00:00",
+      "last_success_at": "2026-12-18T02:03:35+00:00",
+      "fetched": 10,
+      "added": 10,
+      "changed": 0,
+      "note": "按来源日期选取近期 10 条，保留历史归档。"
+    },
+    "专家博客 · Shunyu Yao": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:35+00:00",
+      "last_success_at": "2026-12-18T02:03:35+00:00",
+      "fetched": 4,
+      "added": 4,
+      "changed": 0,
+      "note": "按来源日期选取近期 4 条，保留历史归档。"
+    },
+    "专家博客 · Jason Wei": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:36+00:00",
+      "last_success_at": "2026-12-18T02:03:36+00:00",
+      "fetched": 16,
+      "added": 16,
+      "changed": 0,
+      "note": "按来源日期选取近期 16 条，保留历史归档。"
+    },
+    "专家博客 · Sebastian Raschka": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:36+00:00",
+      "last_success_at": "2026-12-18T02:03:36+00:00",
+      "fetched": 24,
+      "added": 24,
+      "changed": 0,
+      "note": "按来源日期选取近期 24 条，保留历史归档。"
+    },
+    "专家博客 · Nathan Lambert": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:36+00:00",
+      "last_success_at": "2026-12-18T02:03:36+00:00",
+      "fetched": 20,
+      "added": 20,
+      "changed": 0,
+      "note": "按来源日期选取近期 20 条，保留历史归档。"
+    },
+    "专家博客 · Chip Huyen": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:37+00:00",
+      "last_success_at": "2026-12-18T02:03:37+00:00",
+      "fetched": 10,
+      "added": 10,
+      "changed": 0,
+      "note": "按来源日期选取近期 10 条，保留历史归档。"
+    },
+    "专家博客 · Eugene Yan": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:38+00:00",
+      "last_success_at": "2026-12-18T02:03:38+00:00",
+      "fetched": 24,
+      "added": 24,
+      "changed": 0,
+      "note": "按来源日期选取近期 24 条，保留历史归档。"
+    },
+    "专家博客 · Hamel Husain": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:38+00:00",
+      "last_success_at": "2026-12-18T02:03:38+00:00",
+      "fetched": 13,
+      "added": 13,
+      "changed": 0,
+      "note": "按来源日期选取近期 13 条，保留历史归档。"
+    },
+    "专家博客 · Tim Dettmers": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:38+00:00",
+      "last_success_at": "2026-12-18T02:03:38+00:00",
+      "fetched": 10,
+      "added": 10,
+      "changed": 0,
+      "note": "按来源日期选取近期 10 条，保留历史归档。"
+    },
+    "专家博客 · Sebastian Ruder": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:39+00:00",
+      "last_success_at": "2026-12-18T02:03:39+00:00",
+      "fetched": 15,
+      "added": 15,
+      "changed": 0,
+      "note": "按来源日期选取近期 15 条，保留历史归档。"
+    },
+    "专家博客 · Sander Dieleman": {
+      "status": "ok",
+      "attempted_at": "2026-12-18T02:03:39+00:00",
+      "last_success_at": "2026-12-18T02:03:39+00:00",
+      "fetched": 10,
+      "added": 10,
+      "changed": 0,
+      "note": "按来源日期选取近期 10 条，保留历史归档。"
     }
   },
   "last_run": {
-    "started_at": "2026-12-17T10:50:35+00:00",
-    "finished_at": "2026-12-17T11:06:51+00:00",
-    "attempted_sources": 21,
-    "failed_sources": 0,
-    "added": 331,
-    "changed": 158
+    "started_at": "2026-12-18T02:03:24+00:00",
+    "finished_at": "2026-12-18T02:14:33+00:00",
+    "attempted_sources": 43,
+    "failed_sources": 1,
+    "added": 611,
+    "changed": 92
   },
   "detail_cache": {
     "https://proceedings.mlr.press/v337/kazantsev26a.html": {
@@ -21054,7 +21252,7 @@
   },
   "cursors": {
     "ICLR.cc/2026/Conference": {
-      "next_term": "calibration",
+      "next_term": "autonomous discovery",
       "offsets": {
         "llm agent": 100,
         "llm agents": 100,
@@ -21096,11 +21294,29 @@
         "stopping rule": 100,
         "sequential testing": 100,
         "confidence sequence": 100,
-        "conformal": 100
+        "conformal": 100,
+        "calibration": 100,
+        "test-time scaling": 100,
+        "test time scaling": 100,
+        "adaptive computation": 100,
+        "reasoning budget": 100,
+        "compute budget": 100,
+        "budget-aware": 100,
+        "budget aware": 100,
+        "reasoning tokens": 100,
+        "tool-augmented": 100,
+        "multi-hop reasoning": 100,
+        "deep research": 100,
+        "ai for science": 100,
+        "ai scientist": 100,
+        "ai co-scientist": 100,
+        "scientific discovery": 100,
+        "scientific agent": 100,
+        "scientific agents": 100
       }
     },
     "ICML.cc/2026/Conference": {
-      "next_term": "calibration",
+      "next_term": "autonomous discovery",
       "offsets": {
         "llm agent": 100,
         "llm agents": 100,
@@ -21138,11 +21354,27 @@
         "stopping rule": 100,
         "sequential testing": 100,
         "confidence sequence": 100,
-        "conformal": 100
+        "conformal": 100,
+        "calibration": 100,
+        "test-time scaling": 100,
+        "test time scaling": 100,
+        "adaptive computation": 100,
+        "reasoning budget": 100,
+        "compute budget": 100,
+        "budget aware": 100,
+        "reasoning tokens": 100,
+        "multi-hop reasoning": 100,
+        "deep research": 100,
+        "ai for science": 100,
+        "ai scientist": 100,
+        "ai co-scientist": 100,
+        "scientific discovery": 100,
+        "scientific agent": 100,
+        "scientific agents": 100
       }
     },
     "NeurIPS.cc/2026/Conference": {
-      "next_term": "calibration",
+      "next_term": "autonomous discovery",
       "offsets": {
         "llm agent": 100,
         "llm agents": 100,
@@ -21183,11 +21415,28 @@
         "stopping rule": 100,
         "sequential testing": 100,
         "confidence sequence": 100,
-        "conformal": 100
+        "conformal": 100,
+        "calibration": 100,
+        "test-time scaling": 100,
+        "test time scaling": 100,
+        "adaptive computation": 100,
+        "reasoning budget": 100,
+        "compute budget": 100,
+        "budget aware": 100,
+        "reasoning tokens": 100,
+        "tool-augmented": 100,
+        "multi-hop reasoning": 100,
+        "deep research": 100,
+        "ai for science": 100,
+        "ai scientist": 100,
+        "ai co-scientist": 100,
+        "scientific discovery": 100,
+        "scientific agent": 100,
+        "scientific agents": 100
       }
     },
     "ICLR.cc/2025/Conference": {
-      "next_term": "calibration",
+      "next_term": "autonomous discovery",
       "offsets": {
         "llm agent": 100,
         "llm agents": 100,
@@ -21227,11 +21476,27 @@
         "stopping rule": 100,
         "sequential testing": 100,
         "confidence sequence": 100,
-        "conformal": 100
+        "conformal": 100,
+        "calibration": 100,
+        "test-time scaling": 100,
+        "test time scaling": 100,
+        "adaptive computation": 100,
+        "reasoning budget": 100,
+        "compute budget": 100,
+        "budget aware": 100,
+        "reasoning tokens": 100,
+        "multi-hop reasoning": 100,
+        "deep research": 100,
+        "ai for science": 100,
+        "ai scientist": 100,
+        "ai co-scientist": 100,
+        "scientific discovery": 100,
+        "scientific agent": 100,
+        "scientific agents": 100
       }
     },
     "ICML.cc/2025/Conference": {
-      "next_term": "calibration",
+      "next_term": "autonomous discovery",
       "offsets": {
         "llm agent": 100,
         "llm agents": 100,
@@ -21266,11 +21531,27 @@
         "stopping rule": 100,
         "sequential testing": 100,
         "confidence sequence": 100,
-        "conformal": 100
+        "conformal": 100,
+        "calibration": 100,
+        "test-time scaling": 100,
+        "test time scaling": 100,
+        "adaptive computation": 100,
+        "reasoning budget": 100,
+        "compute budget": 100,
+        "budget aware": 100,
+        "reasoning tokens": 100,
+        "multi-hop reasoning": 100,
+        "deep research": 100,
+        "ai for science": 100,
+        "ai scientist": 100,
+        "ai co-scientist": 100,
+        "scientific discovery": 100,
+        "scientific agent": 100,
+        "scientific agents": 100
       }
     },
     "NeurIPS.cc/2025/Conference": {
-      "next_term": "confidence sequence",
+      "next_term": "scientific discovery",
       "offsets": {
         "llm agent": 100,
         "llm agents": 100,
@@ -21304,7 +21585,22 @@
         "optimal stopping": 100,
         "adaptive stopping": 100,
         "stopping rule": 100,
-        "sequential testing": 100
+        "sequential testing": 100,
+        "confidence sequence": 100,
+        "conformal": 100,
+        "calibration": 100,
+        "test-time scaling": 100,
+        "test time scaling": 100,
+        "adaptive computation": 100,
+        "reasoning budget": 100,
+        "compute budget": 100,
+        "budget aware": 100,
+        "reasoning tokens": 100,
+        "multi-hop reasoning": 100,
+        "deep research": 100,
+        "ai for science": 100,
+        "ai scientist": 100,
+        "ai co-scientist": 100
       }
     },
     "arXiv": {
