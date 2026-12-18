@@ -115,6 +115,14 @@ class DeploymentTests(unittest.TestCase):
         self.assertTrue(any('python run.py --build-only' in s for s in builds))
         self.assertFalse(any('--preview' in s for s in builds))
 
+    def test_deploy_reuses_the_specific_build_attempt_artifact(self):
+        jobs = yaml.safe_load((d.ROOT / '.github/workflows/daily.yml').read_text())['jobs']
+        upload = next(s for s in jobs['build']['steps'] if s.get('uses', '').startswith('actions/upload-pages-artifact@'))
+        deploy = next(s for s in jobs['deploy']['steps'] if s.get('id') == 'deployment')
+        self.assertIn('github.run_attempt', upload['with']['name'])
+        self.assertEqual(jobs['build']['outputs']['pages_artifact'], upload['with']['name'])
+        self.assertEqual(deploy['with']['artifact_name'], '${{ needs.build.outputs.pages_artifact }}')
+
     def test_contact_redacted_before_truncation(self):
         contact = 'private+radar@example.org'
         with patch.dict(os.environ, {'CROSSREF_MAILTO': contact}):

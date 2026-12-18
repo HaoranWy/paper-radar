@@ -31,6 +31,8 @@ jobs:
     permissions:
       contents: write
     outputs:
+      # A deployment-only retry must reuse the artifact from the successful build.
+      pages_artifact: github-pages-${{ github.run_attempt }}
       collection: ${{ steps.prepare.outputs.migrated == 'true' && 'success' || steps.collect.outcome }}
       archive: ${{ steps.archive.outcome }}
     steps:
@@ -104,6 +106,7 @@ jobs:
       - name: Package website only
         uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: site
 
   deploy:
@@ -123,6 +126,8 @@ jobs:
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.pages_artifact }}
 
   source-health:
     needs: [build, deploy]
