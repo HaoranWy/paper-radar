@@ -3,8 +3,65 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light"><title>论文雷达 · Paper Radar</title>
-<meta name="description" content="按研究主题筛选的每日论文雷达，区分预印本与正式发表，所有条目可追溯到原始来源。">
+<meta name="description" content="追踪研究论文、顶级公司的研究报告与顶级大牛的博客，按研究主题和来源筛选，直达原文。">
 <style>:root{--ink:#182b2b;--muted:#71807e;--line:#e2e9e5;--accent:#187261;--soft:#edf6f0;--paper:#fff;--bg:#f5f7f4;--side:#152e2b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:14px;line-height:1.65}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #88bca8;outline-offset:3px}a{color:inherit;text-decoration:none}.layout{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100vh}.sidebar{padding:31px 21px;background:var(--side);color:#d4e1dc;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}.brand{display:flex;gap:11px;align-items:center;color:white;font-size:16px;letter-spacing:1.4px;font-weight:700;margin-bottom:47px}.brand-icon{display:grid;place-items:center;width:37px;height:37px;background:#b4d8a5;border-radius:11px;color:#203e2e;font-size:28px;line-height:1}.brand small{display:block;font-weight:400;letter-spacing:2px;font-size:10px;color:#95b0a7;margin-top:3px}.side-label{font-size:10px;letter-spacing:1.6px;color:#8aa79d;margin:0 12px 12px}.sidebar nav{margin-bottom:28px}.nav-item{border:0;display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;margin-bottom:5px;color:#c9d8d2;background:transparent;border-radius:7px;text-align:left;font-size:12px}.nav-item span{font-size:19px;line-height:1;width:19px;text-align:center}.nav-item.active{background:#d9e8d2;color:#1a3930;font-weight:650}.nav-item b{margin-left:auto;font-size:10px;opacity:.7}.side-topic{display:block;color:#c0d2c8;font-size:12px;padding:8px 12px;background:none;border:0;text-align:left;width:100%}.side-topic::before{content:'·';color:#a3c491;font-size:19px;margin-right:12px}.side-note{font-size:11px;margin:34px 12px 16px;color:#a4bfb2}.side-note p{font-size:11px;color:#82a094;margin-top:9px}.tiny-dot{display:inline-block;background:#adc995;border-radius:50%;width:6px;height:6px;margin-right:6px}.health-trigger{border:1px solid #426257;color:#cce1d3;background:transparent;border-radius:6px;padding:10px;margin-top:auto;font-size:11px}.health-trigger span{float:right}main{padding:0 46px;max-width:1620px;width:100%;margin:auto}.topbar{height:79px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted)}.breadcrumb span{margin:0 12px;color:#bac5bf}.breadcrumb b{font-weight:500;color:#435b52}.top-actions{display:flex;gap:15px;align-items:center}.button{border:1px solid #d9e2da;padding:8px 13px;background:white;border-radius:6px;color:#435d50;font-size:11px}.button:hover{background:var(--soft)}#mode-badge{font-size:10px;background:#e7eee4;color:#53694d;padding:4px 9px;border-radius:4px}.hero{display:flex;align-items:center;justify-content:space-between;padding:40px 0 25px}.eyebrow{font-size:10px;letter-spacing:2px;font-weight:650;color:#748b7b}.hero h1{font-size:32px;font-weight:650;letter-spacing:-.7px;margin:10px 0 10px;line-height:1.4}.hero p{margin:0;color:var(--muted);font-size:12px;letter-spacing:.3px}.hero-meta{text-align:right;color:#829081;display:flex;flex-direction:column;gap:4px;font-size:10px}.hero-meta strong{font-size:13px;color:#42584a;font-weight:500}.notice{border:1px solid #e6ddbf;border-left:3px solid #aa8d45;background:#fbf8ed;color:#7d692d;border-radius:5px;padding:10px 13px;font-size:11px;margin-bottom:20px}.notice.live{background:#edf5ef;border-color:#cfe0d1;color:#4e6f50}.notice.error{background:#fcf0ea;border-color:#e4c7b6;color:#8d4930}.stats{display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--line);border-radius:8px;padding:22px 0;margin-bottom:34px}.stats>div{padding:0 23px;display:flex;flex-direction:column;border-right:1px solid var(--line)}.stats>div:last-child{border-right:0}.stats span{font-size:11px;color:#627b6c}.stats strong{font-size:30px;font-weight:550;line-height:1.6;letter-spacing:-1px}.stats small{font-size:10px;color:#96a196}.feed-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.feed-header h2{font-size:19px;margin:0;font-weight:600}.feed-header p{font-size:11px;color:var(--muted);margin:5px 0 0}#result-count{font-size:11px;color:#859185}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters select{border:1px solid var(--line);border-radius:6px;background:white;padding:9px 24px 9px 11px;color:#607164;font-size:11px;max-width:180px}.search-wrap{position:relative;flex:1;min-width:230px}.search-wrap span{position:absolute;left:11px;top:3px;font-size:25px;color:#8ca28d}.search-wrap input{width:100%;height:40px;border:1px solid var(--line);background:white;border-radius:6px;padding:0 12px 0 35px;font-size:11px;color:#374e40}.chips{display:flex;gap:7px;flex-wrap:wrap;padding:15px 0 21px}.chip{font-size:10px;border:1px solid #dce5db;color:#748573;background:transparent;padding:4px 10px;border-radius:20px}.chip.active{background:#e3eddd;color:#41643c;border-color:#c8d9bf}.paper-list{display:flex;flex-direction:column;gap:13px}.paper{background:white;border:1px solid var(--line);border-radius:8px;padding:22px 24px;position:relative}.paper-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px;padding-right:35px}.badge{display:inline-flex;font-size:9px;font-weight:550;padding:3px 7px;background:#f0f3f0;color:#657364;border-radius:4px;white-space:normal;max-width:520px}.badge.preprint{background:#edf0f9;color:#586899}.badge.formal{background:#eaf4ed;color:#4c7755}.badge.verified{background:#eaf3e3;color:#5f7d40}.paper-head .score{margin-left:auto;color:#849780;font-size:10px;white-space:nowrap}.paper h3{margin:0 40px 7px 0;font-size:17px;font-weight:600;line-height:1.55;letter-spacing:-.25px}.paper h3 a:hover{color:var(--accent)}.authors{font-size:10px;color:#8a9388;margin:0 0 12px}.abstract{font-size:12px;line-height:1.85;color:#566851;margin:10px 0 13px}.abstract summary{cursor:pointer;color:#698561;font-size:10px;margin-top:7px}.abstract .abstract-full{margin-top:9px}.match{display:flex;gap:8px;align-items:flex-start;font-size:10px;color:#85917d;background:#f7f9f5;padding:8px 10px;border-radius:5px}.match strong{font-weight:500;color:#67805b;white-space:nowrap}.paper-bottom{display:flex;gap:7px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}.paper-meta{font-size:9px;color:#96a18e;display:flex;flex-wrap:wrap;gap:12px}.paper-links{display:flex;gap:13px;font-size:10px;color:#58724b}.paper-links a{border-bottom:1px solid #ccd9c3}.save{position:absolute;top:20px;right:21px;width:28px;height:28px;display:grid;place-items:center;border:0;background:transparent;color:#acb8a4;font-size:22px}.save.saved{color:#759751}.load-area{text-align:center;margin:23px 0}.empty{padding:70px 25px;text-align:center;background:#fff;border:1px dashed #dce4d7;border-radius:8px;color:#899782}.empty strong{display:block;color:#56704b;font-size:16px;margin-bottom:12px}.empty p{font-size:12px;margin:8px}.empty button{margin-top:12px}footer{color:#8f9b89;text-align:center;font-size:9px;padding:20px 0 30px;line-height:1.9}dialog{border:1px solid #d6e2d0;box-shadow:0 25px 90px #142d2540;border-radius:12px;padding:28px;max-width:900px;width:calc(100% - 40px);max-height:85vh;color:var(--ink)}dialog::backdrop{background:#152d2577;backdrop-filter:blur(3px)}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h2{font-size:23px;margin:8px 0}.close{border:0;background:none;color:#798973;font-size:28px}.dialog-desc{font-size:11px;color:#87917f;margin-bottom:22px}.health-row{display:grid;grid-template-columns:1fr 100px;gap:4px 18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px}.health-row .health-status{text-align:right}.health-row small{grid-column:1 / -1;color:#8a977f;overflow-wrap:anywhere;line-height:1.75}.health-row .ok{color:#42884c}.health-row .error,.health-row .partial{color:#ab653c}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1d392ce8;color:white;font-size:12px;padding:10px 18px;border-radius:7px;display:none;z-index:20}@media(min-width:1600px){main{padding:0 65px}}@media(max-width:1200px){main{padding:0 25px}.layout{grid-template-columns:215px minmax(0,1fr)}.stats>div{padding:0 16px}.filters select{flex:1;max-width:none}.search-wrap{min-width:100%}.hero h1{font-size:28px}}@media(max-width:850px){.layout{display:block}.sidebar{position:static;height:auto;padding:18px 20px;display:block}.brand{margin:0 0 15px;font-size:14px}.brand small{display:none}.sidebar .side-label,.sidebar #side-topics,.side-note,.health-trigger{display:none}.sidebar nav{margin:0;display:flex;overflow:auto;gap:5px}.nav-item{flex:0 0 auto;width:auto;margin:0;padding:9px 10px;font-size:10px}.nav-item span{font-size:14px;width:auto}.nav-item b{display:none}.topbar{height:62px}.hero{padding:25px 0 20px}.hero h1{font-size:26px}.hero-meta{display:none}.stats{grid-template-columns:1fr 1fr;padding:5px 0;margin-bottom:25px}.stats>div{padding:16px 20px;border:0}.stats strong{font-size:26px}.stats>div:nth-child(odd){border-right:1px solid var(--line)}.stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats small{font-size:9px}.paper{padding:19px}.paper h3{font-size:16px}.paper-head .score{margin-left:0}.notice{font-size:10px}.top-actions{gap:7px}main{padding:0 18px}.breadcrumb{font-size:10px}.topbar .button{font-size:10px;padding:7px 9px}}@media(prefers-reduced-motion:no-preference){.button,.nav-item,.chip{transition:background .15s}.paper{animation:appear .2s ease-out}@keyframes appear{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Keep all three content categories visible even on a narrow screen. */
+.sidebar{overflow-y:auto}
+.sidebar>*{flex-shrink:0}
+.primary-nav{border-bottom:1px solid #35504a;padding-bottom:9px;margin-bottom:13px}
+.nav-item .nav-label{width:auto;font:inherit;line-height:inherit}
+.nav-label i{font-style:normal}
+.nav-item:hover:not(.active){background:#ffffff0d;color:#fff}
+.badge.company_report{background:#e9effa;color:#425f8b}
+.badge.expert_blog{background:#f8eee1;color:#865a29}
+.paper,.health-row,.stats>div,.feed-header>div{min-width:0;overflow-wrap:anywhere}
+.paper-links,.paper-head,.match{flex-wrap:wrap}
+.paper-links{row-gap:5px}
+#result-count{flex-shrink:0;margin-left:10px}
+@media(min-width:851px) and (max-height:950px){
+ .sidebar{padding-top:20px;padding-bottom:18px}
+ .brand{margin-bottom:24px}
+ .sidebar nav{margin-bottom:16px}
+ .side-label{margin-bottom:6px}
+ .side-topic{padding:3px 12px}
+ .nav-item{padding:9px 12px;margin-bottom:3px}
+ .side-note{margin:18px 12px 10px}
+}
+@media(min-width:851px) and (max-height:825px){.side-note{display:none}}
+@media(min-width:851px) and (max-width:1200px){
+ .brand{font-size:14px;letter-spacing:1px}
+ .nav-item{padding-inline:9px;gap:7px}
+}
+@media(max-width:850px){
+ .sidebar nav{display:block;overflow:visible}
+ .primary-nav,.secondary-nav{display:grid;gap:4px}
+ .primary-nav{grid-template-columns:repeat(3,1fr);padding-bottom:10px;margin-bottom:9px}
+ .secondary-nav{grid-template-columns:repeat(4,1fr)}
+ .nav-item{justify-content:center;gap:5px;padding:8px 2px;white-space:nowrap}
+ .primary-nav .nav-item{font-size:12px}
+ .secondary-nav .nav-item{padding-block:5px}
+ .breadcrumb>span{margin:0 4px}
+ .feed-header{align-items:start;flex-wrap:wrap;gap:5px}
+ #result-count{margin-left:0}
+}
+@media(max-width:520px){
+ .nav-label i,.secondary-nav .nav-item>span,.breadcrumb>span{display:none}
+ .primary-nav{grid-template-columns:1fr 1.28fr 1fr}
+ .secondary-nav{grid-template-columns:1fr 1.32fr 1.24fr 1fr}
+ .sidebar{padding-inline:14px}
+ .breadcrumb{font-size:0}
+ .breadcrumb b{font-size:11px}
+ .filters select{min-width:calc(50% - 4px);max-width:calc(50% - 4px)}
+ .paper h3{margin-right:0}
+}
+@media(max-width:359px){
+ .primary-nav .nav-item>span:first-child{display:none}
+ .top-actions{gap:4px}
+ .topbar .button{padding:5px}
+ .breadcrumb b{font-size:10px}
+ .stats>div{padding:12px}
+}
 </style>
 </head>
 <body>
@@ -12,12 +69,18 @@
 <aside class="sidebar">
  <a class="brand" href="#"><span class="brand-icon">↗</span><span>PAPER RADAR<small>个人研究观察站</small></span></a>
  <div class="side-label">研究工作台</div>
- <nav id="main-nav" aria-label="论文视图">
+ <nav id="main-nav" aria-label="研究内容">
+  <div class="primary-nav">
   <button data-view="all" class="nav-item active"><span>◈</span>全部论文 <b id="nav-all"></b></button>
+  <button data-view="reports" class="nav-item" aria-label="顶级公司的研究报告"><span>▥</span><span class="nav-label"><i>顶级</i>公司研究报告</span> <b id="nav-reports"></b></button>
+  <button data-view="blogs" class="nav-item" aria-label="顶级大牛的博客"><span>✎</span><span class="nav-label"><i>顶级</i>大牛博客</span> <b id="nav-blogs"></b></button>
+  </div>
+  <div class="secondary-nav">
   <button data-view="preprint" class="nav-item"><span>◇</span>最新预印本</button>
   <button data-view="published" class="nav-item"><span>▤</span>已录用 / 已发表</button>
   <button data-view="strict" class="nav-item"><span>✓</span>严选对比方法</button>
   <button data-view="saved" class="nav-item"><span>☆</span>我的收藏 <b id="nav-saved"></b></button>
+  </div>
  </nav>
  <div class="side-label">关注的研究方向</div>
  <div id="side-topics"></div>
@@ -26,40 +89,56 @@
 </aside>
 <main>
  <header class="topbar"><div class="breadcrumb">研究工作台 <span>/</span> <b id="breadcrumb-view">全部论文</b></div><div class="top-actions"><button id="mode-badge" class="button" aria-label="查看数据来源与状态"></button><button id="export" class="button">导出当前结果 ↓</button></div></header>
- <section class="hero"><div><div class="eyebrow">YOUR RESEARCH, IN FOCUS</div><h1>把新论文，放在一起。</h1><p id="subtitle">智能体 · 自进化 · 不确定性 · AI for Science</p></div><div class="hero-meta"><span id="update-label">最近数据检查</span><strong id="updated">尚未抓取</strong><span id="timezone"></span></div></section>
+ <section class="hero"><div><div class="eyebrow">YOUR RESEARCH, IN FOCUS</div><h1 id="hero-title">把新论文，放在一起。</h1><p id="subtitle">智能体 · 自进化 · 不确定性 · AI for Science</p></div><div class="hero-meta"><span id="update-label">最近数据检查</span><strong id="updated">尚未抓取</strong><span id="timezone"></span></div></section>
  <div class="notice" id="notice" role="status"></div>
  <section class="stats" aria-label="数据库统计">
   <div><span>相关论文总量</span><strong id="stat-total">0</strong><small>当前网页中可检索的记录</small></div>
-  <div><span>最近一次新收录</span><strong id="stat-new">—</strong><small>与论文首次发表时间不同</small></div>
+  <div><span>最近一次新收录</span><strong id="stat-new">—</strong><small>含论文、报告与博客</small></div>
   <div><span>已录用 / 已发表</span><strong id="stat-published">0</strong><small>以官方会集或出版记录为依据</small></div>
   <div><span>官方代码有核验依据</span><strong id="stat-code">0</strong><small>不等于已验证可复现</small></div>
  </section>
  <section class="feed-header"><div><h2 id="view-title">论文动态</h2><p id="view-help">先看与你的研究相关的，再看来源。</p></div><span id="result-count"></span></section>
  <section class="filters" aria-label="检索与筛选">
-  <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="搜索标题、作者、摘要或关键词…" aria-label="搜索论文"></div>
+  <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="搜索标题、作者、摘要或关键词…" aria-label="搜索标题、作者、摘要或关键词"></div>
   <select id="source" aria-label="来源"><option value="">全部来源</option></select>
   <select id="period" aria-label="时间范围"><option value="all">全部时间</option><option value="1">最近 24 小时</option><option value="7">最近 7 天</option><option value="30">最近 30 天</option><option value="90">最近 90 天</option></select>
-  <select id="date-field" aria-label="筛选日期类型"><option value="record_changed_at">按收录 / 记录更新</option><option value="published_at">按发表日期</option></select>
-  <select id="sort" aria-label="排序"><option value="relevance">相关度优先</option><option value="new">收录更新优先</option><option value="published">发表时间优先</option></select>
+  <select id="date-field" aria-label="筛选日期类型"><option value="record_changed_at">按收录 / 记录更新</option><option value="published_at">按发布日期</option></select>
+  <select id="sort" aria-label="排序"><option value="relevance">相关度优先</option><option value="new">收录更新优先</option><option value="published">发布时间优先</option></select>
  </section>
  <div class="chips" id="topic-chips" aria-label="研究主题"></div>
  <section id="papers" class="paper-list" aria-live="polite"></section>
  <div class="load-area"><button id="load-more" class="button">加载更多</button></div>
- <footer>公开元数据聚合 · 关键词匹配分数不是论文质量评分 · 收藏仅保存在当前浏览器<br><span id="footer-meta"></span></footer>
+ <footer>公开元数据聚合 · 匹配分仅反映关键词相关度 · 收藏仅保存在当前浏览器<br><span id="footer-meta"></span></footer>
 </main>
 </div>
 <dialog id="health-dialog"><div class="dialog-head"><div><div class="eyebrow">SOURCE HEALTH</div><h2>每个来源，都有状态。</h2></div><button id="close-health" class="close" aria-label="关闭">×</button></div><p class="dialog-desc">“页面构建成功”不代表全部来源抓取成功。时间水位仅在完整抓取后前移；失败时保留旧记录。</p><div id="health-list"></div><p class="dialog-desc">PMLR / CVF 默认按标题初筛，可能漏掉仅在摘要中命中主题的论文。可在配置中关闭初筛，分批读取全部摘要。</p></dialog>
 <div id="toast" role="status"></div>
-<script>window.PAPER_DATA={"meta": {"title": "论文雷达", "subtitle": "智能体 · 自进化 · 不确定性 · AI for Science", "timezone": "Asia/Shanghai", "generated_at": "2026-10-16T02:19:49+00:00", "mode": "preview", "displayed": 6, "total_in_store": 6, "display_truncated": false, "last_run": {"mode": "preview", "checked_at": "2026-10-16"}, "sources": {"arXiv": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature Machine Intelligence": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature Computational Science": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature Communications": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Science": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Science Advances": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Science Robotics": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICLR.cc/2026/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICML.cc/2026/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "NeurIPS.cc/2026/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICLR.cc/2025/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICML.cc/2025/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "NeurIPS.cc/2025/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "PMLR": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "2026.acl": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "2026.emnlp": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "2026.naacl": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "CVPR2026": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "CVPR2025": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICCV2025": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}}}, "topics": [{"id": "agents", "label": "智能体与工具使用"}, {"id": "evolution", "label": "自进化与可靠采用"}, {"id": "uncertainty", "label": "不确定性与可靠停止"}, {"id": "reasoning", "label": "推理与计算预算"}, {"id": "science", "label": "AI for Science"}, {"id": "vision_robotics", "label": "视觉与机器人"}], "papers": [{"id": "33c31a7acc6bb037", "first_seen_at": "2026-10-16", "record_changed_at": "2026-10-16", "title": "A Society of Researchers: Designing Institutions for Populations of Autonomous Research Agents", "authors": ["Ali Asaria", "Deep Gandhi", "Tony Salomone"], "status": "preprint", "venue": "arXiv", "url": "https://arxiv.org/abs/2610.10468", "document_type": "research_article", "abstract": "关注大规模研究智能体如何共享计算资源、分配预算、独立评审和累积研究经验。其核心是为 autonomous research agents 设计组织制度，而不只是增加单个智能体的提示指令。", "abstract_source": "https://arxiv.org/abs/2610.10468", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "", "arxiv_id": "2610.10468", "pdf_url": "", "published_at": "2026-10-07T00:00:00+00:00", "preprint_at": "2026-10-07T00:00:00+00:00", "source_updated_at": "", "sources": ["arXiv"], "families": ["arXiv"], "source_urls": ["https://arxiv.org/abs/2610.10468"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 12, "topics": ["science"], "matched_terms": ["autonomous research", "research agents"]}, {"id": "45a00286230c27a0", "first_seen_at": "2026-10-16", "record_changed_at": "2026-10-16", "title": "From Uncertainty to Action: Learning to Steer LLM Agents", "authors": ["Hanwen Li", "Jinhao Duan", "Guanhua Zhu", "Junchi Lu", "Bo Shen", "Chenxi Yuan", "Kaidi Xu"], "status": "preprint", "venue": "arXiv", "url": "https://arxiv.org/abs/2610.09115", "document_type": "research_article", "abstract": "区分“发现智能体可能失败”和“找到干预真正有用的时刻”。作者用反事实续跑结果学习干预价值（value of steering），并通过干预预算限制对原本成功轨迹的扰动。与不确定性驱动的行动调度直接相关。", "abstract_source": "https://arxiv.org/abs/2610.09115", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "", "arxiv_id": "2610.09115", "pdf_url": "", "published_at": "2026-10-06T00:00:00+00:00", "preprint_at": "2026-10-06T00:00:00+00:00", "source_updated_at": "", "sources": ["arXiv"], "families": ["arXiv"], "source_urls": ["https://arxiv.org/abs/2610.09115"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 10, "topics": ["agents", "uncertainty"], "matched_terms": ["llm agents", "value of steering"]}, {"id": "5dcdc8ccd2412d7f", "first_seen_at": "2026-10-16", "record_changed_at": "2026-10-16", "title": "Large language models discover complementary heuristics for combinatorial optimization", "authors": ["Huatian Gong", "Shuaian Wang", "Dongping Song", "Jiuh-Biing Sheu", "Ran Yan"], "status": "published", "venue": "Nature Machine Intelligence", "url": "https://www.nature.com/articles/s42256-026-01307-8", "document_type": "research_article", "abstract": "LACE 先明确可核验的问题约束，再演化互补的启发式算法组合。它强调多个策略之间的互补性，可作为思考候选生成、组合选择与评测预算的参考。出版方明确提供作者代码与 MIT 许可信息。", "abstract_source": "https://www.nature.com/articles/s42256-026-01307-8", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "10.1038/s42256-026-01307-8", "arxiv_id": "", "pdf_url": "", "published_at": "2026-10-01T00:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Nature Machine Intelligence"], "families": ["Nature"], "source_urls": ["https://www.nature.com/articles/s42256-026-01307-8"], "code_links": ["https://github.com/PJ-NTU/LACE"], "code_status": "verified", "code_evidence": "https://www.nature.com/articles/s42256-026-01307-8#code-availability", "score": 8, "topics": ["evolution"], "matched_terms": ["complementary heuristics"], "code_checked_at": "2026-10-16", "code_verification_note": "出版方 Code availability 明确列出作者代码及 MIT 许可；未运行代码或验证复现结果。"}, {"id": "52d42a5ed5d7dc9c", "first_seen_at": "2026-10-16", "record_changed_at": "2026-10-16", "title": "Reimagining research papers as interactive and reliable AI agents", "authors": ["Jiacheng Miao", "Joe R. Davis", "Yaohui Zhang", "Jonathan K. Pritchard", "James Zou"], "status": "published", "venue": "Nature", "url": "https://www.nature.com/articles/s41586-026-11044-y", "document_type": "research_article", "abstract": "Paper2Agent 将论文、代码和数据组织成可交互的 AI agents，并通过生成与运行测试改进工具接口。它把文献阅读扩展为方法调用，适合关注科学智能体与研究成果复用的读者。", "abstract_source": "https://www.nature.com/articles/s41586-026-11044-y", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "10.1038/s41586-026-11044-y", "arxiv_id": "", "pdf_url": "", "published_at": "2026-09-16T00:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Nature"], "families": ["Nature"], "source_urls": ["https://www.nature.com/articles/s41586-026-11044-y"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 6, "topics": ["agents"], "matched_terms": ["ai agents"]}, {"id": "572e9c3bbc2f5725", "first_seen_at": "2026-10-16", "record_changed_at": "2026-10-16", "title": "OctoTools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning", "authors": ["Pan Lu", "Bowen Chen", "Sheng Liu", "Rahul Thapa", "Joseph Boen", "James Zou"], "status": "published", "venue": "ACL 2026", "url": "https://aclanthology.org/2026.acl-long.1/", "document_type": "research_article", "abstract": "通过标准化工具卡、规划器和执行器，组织无需额外训练的多工具推理流程。该 multi-agent 框架研究工具扩展、任务规划和多步问题求解；这张卡片依据 ACL 官方出版记录，不依据预印本自述判断录用。", "abstract_source": "https://aclanthology.org/2026.acl-long.1/", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "10.18653/v1/2026.acl-long.1", "arxiv_id": "", "pdf_url": "https://aclanthology.org/2026.acl-long.1.pdf", "published_at": "2026-07", "preprint_at": "", "source_updated_at": "", "sources": ["ACL Anthology"], "families": ["会议"], "source_urls": ["https://aclanthology.org/2026.acl-long.1/"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 6, "topics": ["agents"], "matched_terms": ["multi-agent"]}, {"id": "57533696d0c80bea", "first_seen_at": "2026-10-16", "record_changed_at": "2026-10-16", "title": "Why Self-Distillation Helps and Hurts: Denoising vs. Signal Forgetting", "authors": ["Mingqi Wu", "Archer Yi Yang", "Qiang Sun"], "status": "published", "venue": "ICML 2026", "url": "https://proceedings.mlr.press/v306/wu26bs.html", "document_type": "research_article", "abstract": "分析反复自蒸馏中的去噪收益与信号遗忘，并研究最优停止（optimal stopping）与数据驱动的停止规则。它不是智能体停止方法，但可能为“迭代何时应当停止”提供可迁移的理论视角。", "abstract_source": "https://proceedings.mlr.press/v306/wu26bs.html", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2026-07", "preprint_at": "", "source_updated_at": "", "sources": ["PMLR"], "families": ["会议"], "source_urls": ["https://proceedings.mlr.press/v306/wu26bs.html"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 4, "topics": ["uncertainty"], "matched_terms": ["optimal stopping"]}]};</script><script>'use strict';
+<script>window.PAPER_DATA={"meta": {"title": "论文雷达", "subtitle": "智能体 · 自进化 · 不确定性 · AI for Science", "timezone": "Asia/Shanghai", "generated_at": "2026-12-18T02:01:02+00:00", "mode": "preview", "displayed": 12, "total_in_store": 12, "display_truncated": false, "last_run": {"mode": "preview", "checked_at": "2026-12-18"}, "sources": {"公司报告 · OpenAI": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · Anthropic": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · DeepSeek": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · 月之暗面 Kimi": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · Google DeepMind": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · Google DeepMind 模型卡": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · Google Research": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · Microsoft Research": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · Apple Machine Learning Research": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "公司报告 · Amazon Science": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Lilian Weng": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Andrej Karpathy": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Shunyu Yao": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Jason Wei": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Sebastian Raschka": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Nathan Lambert": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Chip Huyen": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Eugene Yan": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Hamel Husain": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Tim Dettmers": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Sebastian Ruder": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "专家博客 · Sander Dieleman": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "arXiv": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature Machine Intelligence": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature Computational Science": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Nature Communications": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Science": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Science Advances": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "Science Robotics": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICLR.cc/2026/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICML.cc/2026/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "NeurIPS.cc/2026/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICLR.cc/2025/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICML.cc/2025/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "NeurIPS.cc/2025/Conference": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "PMLR": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "2026.acl": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "2026.emnlp": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "2026.naacl": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "CVPR2026": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "CVPR2025": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}, "ICCV2025": {"status": "untested", "note": "已实现适配器；当前环境未完成在线端到端测试。"}}}, "topics": [{"id": "agents", "label": "智能体与工具使用"}, {"id": "evolution", "label": "自进化与可靠采用"}, {"id": "uncertainty", "label": "不确定性与可靠停止"}, {"id": "reasoning", "label": "推理与计算预算"}, {"id": "science", "label": "AI for Science"}, {"id": "vision_robotics", "label": "视觉与机器人"}], "papers": [{"id": "33c31a7acc6bb037", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "A Society of Researchers: Designing Institutions for Populations of Autonomous Research Agents", "authors": ["Ali Asaria", "Deep Gandhi", "Tony Salomone"], "status": "preprint", "venue": "arXiv", "url": "https://arxiv.org/abs/2610.10468", "document_type": "research_article", "abstract": "关注大规模研究智能体如何共享计算资源、分配预算、独立评审和累积研究经验。其核心是为 autonomous research agents 设计组织制度，而不只是增加单个智能体的提示指令。", "abstract_source": "https://arxiv.org/abs/2610.10468", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "", "arxiv_id": "2610.10468", "pdf_url": "", "published_at": "2026-10-07T00:00:00+00:00", "preprint_at": "2026-10-07T00:00:00+00:00", "source_updated_at": "", "sources": ["arXiv"], "families": ["arXiv"], "source_urls": ["https://arxiv.org/abs/2610.10468"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 12, "topics": ["science"], "matched_terms": ["autonomous research", "research agents"]}, {"id": "45a00286230c27a0", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "From Uncertainty to Action: Learning to Steer LLM Agents", "authors": ["Hanwen Li", "Jinhao Duan", "Guanhua Zhu", "Junchi Lu", "Bo Shen", "Chenxi Yuan", "Kaidi Xu"], "status": "preprint", "venue": "arXiv", "url": "https://arxiv.org/abs/2610.09115", "document_type": "research_article", "abstract": "区分“发现智能体可能失败”和“找到干预真正有用的时刻”。作者用反事实续跑结果学习干预价值（value of steering），并通过干预预算限制对原本成功轨迹的扰动。与不确定性驱动的行动调度直接相关。", "abstract_source": "https://arxiv.org/abs/2610.09115", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "", "arxiv_id": "2610.09115", "pdf_url": "", "published_at": "2026-10-06T00:00:00+00:00", "preprint_at": "2026-10-06T00:00:00+00:00", "source_updated_at": "", "sources": ["arXiv"], "families": ["arXiv"], "source_urls": ["https://arxiv.org/abs/2610.09115"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 10, "topics": ["agents", "uncertainty"], "matched_terms": ["llm agents", "value of steering"]}, {"id": "5dcdc8ccd2412d7f", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "Large language models discover complementary heuristics for combinatorial optimization", "authors": ["Huatian Gong", "Shuaian Wang", "Dongping Song", "Jiuh-Biing Sheu", "Ran Yan"], "status": "published", "venue": "Nature Machine Intelligence", "url": "https://www.nature.com/articles/s42256-026-01307-8", "document_type": "research_article", "abstract": "LACE 先明确可核验的问题约束，再演化互补的启发式算法组合。它强调多个策略之间的互补性，可作为思考候选生成、组合选择与评测预算的参考。出版方明确提供作者代码与 MIT 许可信息。", "abstract_source": "https://www.nature.com/articles/s42256-026-01307-8", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "10.1038/s42256-026-01307-8", "arxiv_id": "", "pdf_url": "", "published_at": "2026-10-01T00:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Nature Machine Intelligence"], "families": ["Nature"], "source_urls": ["https://www.nature.com/articles/s42256-026-01307-8"], "code_links": ["https://github.com/PJ-NTU/LACE"], "code_status": "verified", "code_evidence": "https://www.nature.com/articles/s42256-026-01307-8#code-availability", "score": 8, "topics": ["evolution"], "matched_terms": ["complementary heuristics"], "code_checked_at": "2026-10-16", "code_verification_note": "出版方 Code availability 明确列出作者代码及 MIT 许可；未运行代码或验证复现结果。"}, {"id": "52d42a5ed5d7dc9c", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "Reimagining research papers as interactive and reliable AI agents", "authors": ["Jiacheng Miao", "Joe R. Davis", "Yaohui Zhang", "Jonathan K. Pritchard", "James Zou"], "status": "published", "venue": "Nature", "url": "https://www.nature.com/articles/s41586-026-11044-y", "document_type": "research_article", "abstract": "Paper2Agent 将论文、代码和数据组织成可交互的 AI agents，并通过生成与运行测试改进工具接口。它把文献阅读扩展为方法调用，适合关注科学智能体与研究成果复用的读者。", "abstract_source": "https://www.nature.com/articles/s41586-026-11044-y", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "10.1038/s41586-026-11044-y", "arxiv_id": "", "pdf_url": "", "published_at": "2026-09-16T00:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Nature"], "families": ["Nature"], "source_urls": ["https://www.nature.com/articles/s41586-026-11044-y"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 6, "topics": ["agents"], "matched_terms": ["ai agents"]}, {"id": "572e9c3bbc2f5725", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "OctoTools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning", "authors": ["Pan Lu", "Bowen Chen", "Sheng Liu", "Rahul Thapa", "Joseph Boen", "James Zou"], "status": "published", "venue": "ACL 2026", "url": "https://aclanthology.org/2026.acl-long.1/", "document_type": "research_article", "abstract": "通过标准化工具卡、规划器和执行器，组织无需额外训练的多工具推理流程。该 multi-agent 框架研究工具扩展、任务规划和多步问题求解；这张卡片依据 ACL 官方出版记录，不依据预印本自述判断录用。", "abstract_source": "https://aclanthology.org/2026.acl-long.1/", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "10.18653/v1/2026.acl-long.1", "arxiv_id": "", "pdf_url": "https://aclanthology.org/2026.acl-long.1.pdf", "published_at": "2026-07", "preprint_at": "", "source_updated_at": "", "sources": ["ACL Anthology"], "families": ["会议"], "source_urls": ["https://aclanthology.org/2026.acl-long.1/"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 6, "topics": ["agents"], "matched_terms": ["multi-agent"]}, {"id": "57533696d0c80bea", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "Why Self-Distillation Helps and Hurts: Denoising vs. Signal Forgetting", "authors": ["Mingqi Wu", "Archer Yi Yang", "Qiang Sun"], "status": "published", "venue": "ICML 2026", "url": "https://proceedings.mlr.press/v306/wu26bs.html", "document_type": "research_article", "abstract": "分析反复自蒸馏中的去噪收益与信号遗忘，并研究最优停止（optimal stopping）与数据驱动的停止规则。它不是智能体停止方法，但可能为“迭代何时应当停止”提供可迁移的理论视角。", "abstract_source": "https://proceedings.mlr.press/v306/wu26bs.html", "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2026-07", "preprint_at": "", "source_updated_at": "", "sources": ["PMLR"], "families": ["会议"], "source_urls": ["https://proceedings.mlr.press/v306/wu26bs.html"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 4, "topics": ["uncertainty"], "matched_terms": ["optimal stopping"]}, {"id": "e4d652f598c457db", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "The political economy of multi-agent governance", "authors": [], "status": "posted", "venue": "Anthropic", "url": "https://www.anthropic.com/research/multi-agent-governance", "document_type": "company_report", "abstract": "Anthropic 讨论多个 AI 智能体共同执行任务时，个体激励与集体目标之间可能出现的冲突。", "abstract_source": "https://www.anthropic.com/research/multi-agent-governance", "abstract_note": "人工整理的预览导读，详情见原文。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2026-12-09T00:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Anthropic"], "families": ["公司报告"], "source_urls": ["https://www.anthropic.com/research/multi-agent-governance"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 12, "topics": ["agents"], "matched_terms": ["multi-agent", "agent"]}, {"id": "0b61db4e9f4c07f7", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient", "authors": ["Aaron J. Li, Weijia Xu, Chandan Singh, Jeevana Priya Inala, Bin Yu, Ion Stoica, Michel Galley, Jianfeng Gao"], "status": "posted", "venue": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/", "document_type": "company_report", "abstract": "微软研究团队考察编程智能体如何复用过去的经验，减少重复探索带来的时间与词元消耗。", "abstract_source": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/", "abstract_note": "人工整理的预览导读，详情见原文。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2026-11-16T17:01:35+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Microsoft Research"], "families": ["公司报告"], "source_urls": ["https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 20, "topics": ["agents", "evolution"], "matched_terms": ["agents", "coding agents", "learning from experience"]}, {"id": "7f81c052cacb5ede", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence", "authors": [], "status": "posted", "venue": "DeepSeek", "url": "https://arxiv.org/abs/2606.19348", "document_type": "company_report", "abstract": "DeepSeek 研究索引收录的长上下文技术报告，关注百万词元规模下的计算效率。", "abstract_source": "https://arxiv.org/abs/2606.19348", "abstract_note": "人工整理的预览导读，详情见原文。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2026-06-24T00:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["DeepSeek"], "families": ["公司报告"], "source_urls": ["https://arxiv.org/abs/2606.19348"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 0, "topics": [], "matched_terms": []}, {"id": "fdee40757906ce63", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "Harness Engineering for Self-Improvement", "authors": ["Lilian Weng"], "status": "posted", "venue": "Lilian Weng", "url": "https://lilianweng.github.io/posts/2026-07-04-harness/", "document_type": "expert_blog", "abstract": "Lilian Weng 讨论模型如何借助外部工具与反馈改进自身，以及如何评估这类改进。", "abstract_source": "https://lilianweng.github.io/posts/2026-07-04-harness/", "abstract_note": "人工整理的预览导读，详情见原文。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2026-07-04T00:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Lilian Weng"], "families": ["专家博客"], "source_urls": ["https://lilianweng.github.io/posts/2026-07-04-harness/"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 8, "topics": ["evolution"], "matched_terms": ["self-improvement"]}, {"id": "8ef9f008b913c323", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "microgpt", "authors": ["Andrej Karpathy"], "status": "posted", "venue": "Andrej Karpathy", "url": "https://karpathy.github.io/2026/02/12/microgpt/", "document_type": "expert_blog", "abstract": "Andrej Karpathy 用一个简短的 Python 程序，串起 GPT 模型的训练与推理过程。", "abstract_source": "https://karpathy.github.io/2026/02/12/microgpt/", "abstract_note": "人工整理的预览导读，详情见原文。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2026-02-12T07:00:00+00:00", "preprint_at": "", "source_updated_at": "", "sources": ["Andrej Karpathy"], "families": ["专家博客"], "source_urls": ["https://karpathy.github.io/2026/02/12/microgpt/"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 0, "topics": [], "matched_terms": []}, {"id": "ca7befaefd6e444e", "first_seen_at": "2026-12-18", "record_changed_at": "2026-12-18", "title": "The Second Half", "authors": ["Shunyu Yao"], "status": "posted", "venue": "Shunyu Yao", "url": "https://ysymyth.github.io/The-Second-Half/", "document_type": "expert_blog", "abstract": "姚顺雨讨论 AI 研究中如何选定有意义的问题，以及如何衡量模型是否真正解决了问题。", "abstract_source": "https://ysymyth.github.io/The-Second-Half/", "abstract_note": "人工整理的预览导读，详情见原文。", "doi": "", "arxiv_id": "", "pdf_url": "", "published_at": "2025-04-10T00:00:00+00:00", "preprint_at": "", "source_updated_at": "2025-04-10T00:00:00+00:00", "sources": ["Shunyu Yao"], "families": ["专家博客"], "source_urls": ["https://ysymyth.github.io/The-Second-Half/"], "code_links": [], "code_status": "unknown", "code_evidence": "", "score": 0, "topics": [], "matched_terms": []}]};</script><script>'use strict';
 const D=window.PAPER_DATA, $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=s=>{try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
-const views={all:['论文动态','先看与你的研究相关的，再看来源。'],preprint:['最新预印本','快速发现新方向；未经同行评审的条目不作为正式录用证据。'],published:['已录用 / 已发表','由公开已录用会集或正式出版记录支持；文献类型不明时单独标注。'],strict:['严选对比方法','正式录用 / 发表 + 研究论文 + 有官方开源代码核验依据；不是复现成功保证。'],saved:['我的收藏','收藏仅保存在当前浏览器，清理浏览器数据会丢失；可导出备份。']};
-const state={view:'all',topic:'',limit:25};
+const views={
+ all:['论文动态','先看与你的研究相关的，再看来源。'],
+ reports:['公司研究报告','收录企业研究团队的技术报告、模型卡和研究解读。点击标题查看原文。','顶级公司的研究报告'],
+ blogs:['大牛博客','来自研究者的个人博客，点击标题阅读作者原文。','顶级大牛的博客'],
+ preprint:['最新预印本','快速发现新方向；未经同行评审的条目不作为正式录用证据。'],
+ published:['已录用 / 已发表','由公开已录用会集或正式出版记录支持；文献类型不明时单独标注。'],
+ strict:['严选对比方法','正式录用 / 发表 + 研究论文 + 有官方开源代码核验依据；不是复现成功保证。'],
+ saved:['我的收藏','论文、报告与博客都可收藏，收藏仅保存在当前浏览器。','我的研究收藏']
+};
+const state={view:'',topic:'',limit:25};
+const sectionOf=p=>p.document_type==='company_report'?'reports':p.document_type==='expert_blog'?'blogs':'all';
+// Some company model cards carry an update date only. Keep the original date semantics for papers.
+const articleDate=p=>p.published_at||(sectionOf(p)==='all'?'':p.source_updated_at)||'';
+const sectionFor=view=>['reports','blogs','saved'].includes(view)?view:'all';
+const sections={all:[],reports:[],blogs:[],saved:D.papers};
+for(const p of D.papers)sections[sectionOf(p)].push(p);
+const filterIds=['search','source','period','date-field','sort'];
+const filtersBySection=new Map();
 let saved;
 try{saved=new Set(JSON.parse(localStorage.getItem('paper-radar-saved-v1')||'[]'))}catch{saved=new Set()}
 const preview=D.meta.mode==='preview';
-const formal=p=>['published','accepted'].includes(p.status);
+const formal=p=>sectionOf(p)==='all'&&['published','accepted'].includes(p.status);
 const strict=p=>formal(p)&&p.document_type==='research_article'&&p.code_status==='verified';
 function dateLabel(s){
  if(!s)return '未提供';
@@ -84,19 +163,56 @@ function compactVenue(p){
  }
  return v.length>85?v.slice(0,82)+'…':v;
 }
+function renderSources(section){
+ const items=sections[section];
+ const options=(type,names)=>[...new Set(names)].sort().map(name=>{
+  const label=type==='family'&&['Nature','Science'].includes(name)?name+' 系列':name;
+  return `<option value="${type}:${esc(name)}">${esc(label)}</option>`;
+ }).join('');
+ const familyOptions=['all','saved'].includes(section)?options('family',items.flatMap(p=>p.families)):'';
+ const sourceOptions=options('source',items.flatMap(p=>p.sources));
+ const label=section==='reports'?'全部公司':section==='blogs'?'全部博主':'全部来源';
+ $('source').innerHTML=`<option value="">${label}</option>`+
+  (familyOptions?`<optgroup label="来源系列">${familyOptions}</optgroup>`:'')+
+  (sourceOptions?`<optgroup label="具体来源">${sourceOptions}</optgroup>`:'');
+}
+function activateView(){
+ const hash=location.hash.slice(1);
+ const view=Object.hasOwn(views,hash)?hash:'all';
+ if(view===state.view)return;
+ const section=sectionFor(view), previous=sectionFor(state.view);
+ // A paper-only source or a publication-date filter should never hide a new section.
+ if(!state.view||section!==previous){
+  if(state.view){
+   const values=Object.fromEntries(filterIds.map(id=>[id,$(id).value]));
+   filtersBySection.set(previous,{...values,topic:state.topic});
+  }
+  const byDate=section==='reports'||section==='blogs';
+  const filters=filtersBySection.get(section)||{topic:'',search:'',source:'',period:'all',
+   'date-field':byDate?'published_at':'record_changed_at',sort:byDate?'published':'relevance'};
+  renderSources(section);
+  $('date-field').querySelector('[value="published_at"]').textContent=section==='all'?'按发表日期':'按发布 / 更新';
+  $('sort').querySelector('[value="published"]').textContent=section==='all'?'发表时间优先':'发布 / 更新优先';
+  state.topic=filters.topic;
+  for(const id of filterIds)$(id).value=filters[id];
+ }
+ state.view=view;
+ state.limit=25;
+ render();
+}
 function selectedPapers(){
  const needle=$('search').value.trim().toLocaleLowerCase(), source=$('source').value;
  const days=$('period').value, dateField=$('date-field').value;
- let rows=D.papers.filter(p=>{
+ let rows=sections[sectionFor(state.view)].filter(p=>{
   if(state.view==='preprint'&&p.status!=='preprint')return false;
   if(state.view==='published'&&!formal(p))return false;
   if(state.view==='strict'&&!strict(p))return false;
   if(state.view==='saved'&&!saved.has(p.id))return false;
   if(state.topic&&!p.topics.includes(state.topic))return false;
   if(source){let [type,...parts]=source.split(':');let value=parts.join(':');if(!(type==='family'?p.families:p.sources).includes(value))return false}
-  if(needle&&!([p.title,p.authors.join(' '),p.abstract,p.venue,...p.matched_terms].join(' ').toLocaleLowerCase().includes(needle)))return false;
+  if(needle&&!([p.title,p.authors.join(' '),p.abstract,p.venue,...p.sources,...p.matched_terms].join(' ').toLocaleLowerCase().includes(needle)))return false;
   if(days!=='all'){
-   let d=p[dateField];
+   const d=dateField==='published_at'?articleDate(p):p[dateField];
    // Unknown day precision must not silently masquerade as a specific recent day.
    if(!d||d.length<10)return false;
    let t=timestamp(d), now=Date.now();
@@ -105,35 +221,83 @@ function selectedPapers(){
   return true;
  });
  const sort=$('sort').value;
- rows.sort((a,b)=>sort==='new'?timestamp(b.record_changed_at)-timestamp(a.record_changed_at):sort==='published'?timestamp(b.published_at)-timestamp(a.published_at):(b.score-a.score||timestamp(b.record_changed_at)-timestamp(a.record_changed_at)));
+ rows.sort((a,b)=>sort==='new'?timestamp(b.record_changed_at)-timestamp(a.record_changed_at):sort==='published'?timestamp(articleDate(b))-timestamp(articleDate(a)):(b.score-a.score||timestamp(b.record_changed_at)-timestamp(a.record_changed_at)));
  return rows;
 }
 function renderCard(p){
- const saveText=saved.has(p.id)?'取消收藏':'收藏论文';
- const status=p.status==='preprint'?'预印本':p.status==='accepted'?'已录用':'已发表';
- const shortAbstract=p.abstract?(p.abstract.length>240?p.abstract.slice(0,240)+'…':p.abstract):'来源未提供摘要。可打开原文查看；本条目的相关性可能仅由标题命中。';
+ const section=sectionOf(p), article=section!=='all';
+ const kind=section==='reports'?'研究报告':section==='blogs'?'个人博客':'论文';
+ const saveText=saved.has(p.id)?'取消收藏':'收藏'+kind;
+ const status=article?kind:p.status==='preprint'?'预印本':p.status==='accepted'?'已录用':'已发表';
+ const statusClass=article?p.document_type:p.status==='preprint'?'preprint':'formal';
  const code=p.code_status==='verified'?badge('官方代码有核验依据','verified'):p.code_links.length?badge('代码链接待核验'):'';
- const links=[['来源原文 ↗',p.url],['PDF ↗',p.pdf_url],...(p.code_links.length?[['代码 ↗',p.code_links[0]]]:[]),...(p.code_evidence?[['核验依据 ↗',p.code_evidence]]:[])].filter(x=>url(x[1]));
- const abstract=p.abstract.length>240?`<div>${esc(shortAbstract)}</div><details><summary>展开来源摘要</summary><div class="abstract-full">${esc(p.abstract)}</div><small>${esc(p.abstract_note)}</small></details>`:`<div>${esc(shortAbstract)}</div>${p.abstract_note&&preview?`<small>${esc(p.abstract_note)}</small>`:''}`;
+ const linkLabel=section==='reports'?'阅读报告':section==='blogs'?'阅读博客':'来源原文';
+ const links=[[linkLabel+' ↗',p.url],['PDF ↗',p.pdf_url],['代码 ↗',p.code_links[0]],['核验依据 ↗',p.code_evidence]].filter(x=>url(x[1]));
+ const shortAbstract=p.abstract.length>240?p.abstract.slice(0,240)+'…':p.abstract;
+ const abstract=p.abstract.length>240?`<div>${esc(shortAbstract)}</div><details><summary>展开来源摘要</summary><div class="abstract-full">${esc(p.abstract)}</div><small>${esc(p.abstract_note)}</small></details>`:
+  `<div>${esc(shortAbstract||'来源未提供摘要，可打开原文查看。')}</div>${p.abstract_note&&preview?`<small>${esc(p.abstract_note)}</small>`:''}`;
+ const authors=p.authors.slice(0,6).join(' · ')+(p.authors.length>6?' · 等':'');
+ const venue=compactVenue(p);
+ const dateTitle=article?(p.published_at?'发布于':p.source_updated_at?'更新于':'发布日期'):p.status==='preprint'?'预印本提交':'来源发表日期';
+ const matched=p.matched_terms.length>0;
+ const score=matched||!article?`<span class="score" title="关键词匹配分，不代表质量、创新性或统计概率">匹配分 ${Number(p.score)||0}</span>`:'';
  return `<article class="paper" data-id="${esc(p.id)}">
   <button class="save ${saved.has(p.id)?'saved':''}" data-save="${esc(p.id)}" aria-label="${saveText}" aria-pressed="${saved.has(p.id)}" title="${saveText}">${saved.has(p.id)?'★':'☆'}</button>
-  <div class="paper-head">${badge(compactVenue(p))}${badge(status,p.status==='preprint'?'preprint':'formal')}${p.document_type==='unspecified'?badge('文献类型待确认'):''}${p.document_type==='review'?badge('综述'):''}${code}<span class="score" title="关键词匹配分，不代表质量、创新性或统计概率">匹配分 ${Number(p.score)||0}</span></div>
-  <h3><a href="${esc(url(p.url))}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h3>
-  <div class="authors">${esc(p.authors.slice(0,6).join(' · '))}${p.authors.length>6?' · 等':''}</div>
-  <div class="abstract">${abstract}</div>
-  <div class="match"><strong>相关线索</strong><span>${esc(p.matched_terms.slice(0,7).join(' / ')||'请核查主题匹配')} ${p.matched_terms.length>7?'…':''}</span></div>
-  <div class="paper-bottom"><div class="paper-meta"><span>${p.status==='preprint'?'预印本提交':'来源发表日期'} ${esc(dateLabel(p.published_at))}</span><span>${preview?'样例收录':'首次收录'} ${esc(dateLabel(p.first_seen_at))}</span>${p.preprint_at&&formal(p)?`<span>预印本首发 ${esc(dateLabel(p.preprint_at))}</span>`:''}</div><div class="paper-links">${links.map(([name,link])=>`<a href="${esc(url(link))}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}</div></div>
+  <div class="paper-head">${badge(venue)}${badge(status,statusClass)}${p.document_type==='unspecified'?badge('文献类型待确认'):''}${p.document_type==='review'?badge('综述'):''}${code}${score}</div>
+  <h3>${url(p.url)?`<a href="${esc(url(p.url))}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`:esc(p.title)}</h3>
+  ${authors&&authors!==venue?`<div class="authors">${esc(authors)}</div>`:''}
+  ${p.abstract||!article?`<div class="abstract">${abstract}</div>`:''}
+  ${matched?`<div class="match"><strong>相关线索</strong><span>${esc(p.matched_terms.slice(0,7).join(' / '))}${p.matched_terms.length>7?'…':''}</span></div>`:''}
+  <div class="paper-bottom"><div class="paper-meta"><span>${dateTitle} ${esc(dateLabel(articleDate(p)))}</span><span>${preview?'样例收录':'首次收录'} ${esc(dateLabel(p.first_seen_at))}</span>${p.preprint_at&&formal(p)?`<span>预印本首发 ${esc(dateLabel(p.preprint_at))}</span>`:''}</div><div class="paper-links">${links.map(([name,link])=>`<a href="${esc(url(link))}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}</div></div>
  </article>`;
+}
+function renderStats(){
+ const section=sectionFor(state.view), items=sections[section];
+ const setStat=(id,title,value,hint)=>{
+  const node=$('stat-'+id);
+  node.previousElementSibling.textContent=title;
+  node.textContent=value;
+  node.nextElementSibling.textContent=hint;
+ };
+ if(section==='reports'||section==='blogs'){
+  const names=new Set(items.flatMap(p=>p.sources));
+  const now=Date.now();
+  const recent=items.filter(p=>{
+   const date=articleDate(p), t=timestamp(date);
+   return date.length>=10&&t>=now-30*86400000&&t<=now;
+  });
+  setStat('total',section==='reports'?'研究报告':'博客文章',items.length,'当前网页中可检索的记录');
+  setStat('new','近 30 天发布或更新',recent.length,'缺少发布日期时采用更新日期');
+  setStat('published',section==='reports'?'研究机构':'博客作者',names.size,'按当前收录来源统计');
+  setStat('code','已收藏',items.filter(p=>saved.has(p.id)).length,'当前分类下的收藏');
+ }else if(section==='saved'){
+  const count=rows=>rows.filter(p=>saved.has(p.id)).length;
+  setStat('total','全部收藏',count(items),'当前网页可查看的收藏');
+  setStat('new','论文',count(sections.all),'含预印本和正式发表的论文');
+  setStat('published','研究报告',count(sections.reports),'来自企业官方研究团队');
+  setStat('code','博客文章',count(sections.blogs),'来自研究者个人博客');
+ }else{
+  setStat('total','相关论文总量',sections.all.length,'当前网页中可检索的论文');
+  setStat('new','最近一次新收录',preview?'—':D.meta.last_run.added??'—','含论文、报告与博客');
+  setStat('published','已录用 / 已发表',sections.all.filter(formal).length,'以官方会集或出版记录为依据');
+  setStat('code','官方代码有核验依据',sections.all.filter(p=>p.code_status==='verified').length,'不等于已验证可复现');
+ }
 }
 function render(){
  const rows=selectedPapers();
- $('papers').innerHTML=rows.length?rows.slice(0,state.limit).map(renderCard).join(''):`<div class="empty"><strong>这里暂时没有匹配的论文。</strong><p>${state.view==='strict'?'尚未满足正式发表、研究论文和官方代码核验三个条件；不会用未核验记录填充。':'尝试扩大时间范围，或清除主题与来源筛选。'}</p><button class="button" id="clear-filters">清除筛选</button></div>`;
+ $('papers').innerHTML=rows.length?rows.slice(0,state.limit).map(renderCard).join(''):`<div class="empty"><strong>这里暂时没有匹配的内容。</strong><p>${state.view==='strict'?'尚未满足正式发表、研究论文和官方代码核验三个条件；不会用未核验记录填充。':'尝试扩大时间范围，或清除主题与来源筛选。'}</p><button class="button" id="clear-filters">清除筛选</button></div>`;
  $('result-count').textContent=`${rows.length} 篇匹配 · 显示 ${Math.min(rows.length,state.limit)} 篇`;
+ $('hero-title').textContent=views[state.view][2]||'把新论文，放在一起。';
  $('view-title').textContent=views[state.view][0];$('view-help').textContent=views[state.view][1];
  $('breadcrumb-view').textContent=state.view==='all'?'全部论文':views[state.view][0];
+ renderStats();
  $('nav-saved').textContent=D.papers.filter(p=>saved.has(p.id)).length;
  $('load-more').style.display=rows.length>state.limit?'inline-block':'none';
- document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));
+ document.querySelectorAll('[data-view]').forEach(b=>{
+  const active=b.dataset.view===state.view;
+  b.classList.toggle('active',active);
+  b.setAttribute('aria-pressed',String(active));
+ });
  document.querySelectorAll('[data-topic]').forEach(b=>b.classList.toggle('active',b.dataset.topic===state.topic));
  const clear=$('clear-filters');if(clear)clear.onclick=()=>{state.topic='';$('search').value='';$('source').value='';$('period').value='all';render()};
 }
@@ -146,32 +310,29 @@ $('health-button').onclick=showHealth;$('mode-badge').onclick=showHealth;$('clos
 $('health-dialog').addEventListener('click',event=>{if(event.target===$('health-dialog')){let r=$('health-dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)$('health-dialog').close()}});
 document.addEventListener('click',event=>{
  const save=event.target.closest('[data-save]');if(save){let id=save.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);storeSaved();render();return}
- const view=event.target.closest('[data-view]');if(view){state.view=view.dataset.view;state.limit=25;render();return}
+ const view=event.target.closest('[data-view]');if(view){location.hash=view.dataset.view;activateView();return}
  const topic=event.target.closest('[data-topic]');if(topic){state.topic=topic.dataset.topic;state.limit=25;render()}
 });
 for(const id of ['source','period','sort','date-field'])$(id).onchange=()=>{state.limit=25;render()};
 $('search').oninput=()=>{state.limit=25;render()};$('load-more').onclick=()=>{state.limit+=25;render()};
 $('export').onclick=()=>{
  const rows=selectedPapers();const payload={exported_at:new Date().toISOString(),mode:D.meta.mode,papers:rows,bookmarked_ids:[...saved]};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`paper-radar-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);notify(`已导出 ${rows.length} 篇论文`);
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`paper-radar-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);notify(`已导出 ${rows.length} 条记录`);
 };
 $('side-topics').innerHTML=D.topics.map(t=>`<button class="side-topic" data-topic="${esc(t.id)}">${esc(t.label)}</button>`).join('');
 $('topic-chips').innerHTML=`<button class="chip active" data-topic="">全部主题</button>`+D.topics.map(t=>`<button class="chip" data-topic="${esc(t.id)}">${esc(t.label)}</button>`).join('');
-const families=['arXiv','Nature','Science','会议'];
-$('source').innerHTML='<option value="">全部来源</option><optgroup label="来源系列">'+families.map(f=>`<option value="family:${esc(f)}">${esc(f==='Nature'||f==='Science'?f+' 系列':f)}</option>`).join('')+'</optgroup><optgroup label="具体来源">'+[...new Set(D.papers.flatMap(p=>p.sources))].sort().map(s=>`<option value="source:${esc(s)}">${esc(s)}</option>`).join('')+'</optgroup>';
+for(const section of ['all','reports','blogs'])$('nav-'+section).textContent=sections[section].length;
 $('subtitle').textContent=D.meta.subtitle;$('timezone').textContent=D.meta.timezone;
-$('nav-all').textContent=D.papers.length;$('stat-total').textContent=D.papers.length;
-$('stat-new').textContent=preview?'—':D.meta.last_run.added??'—';
-$('stat-published').textContent=D.papers.filter(formal).length;$('stat-code').textContent=D.papers.filter(p=>p.code_status==='verified').length;
 $('updated').textContent=timeLabel(preview?D.meta.last_run.checked_at:D.meta.last_run.finished_at);$('update-label').textContent=preview?'人工样例核对日期':'最近采集运行结束';
 const health=Object.values(D.meta.sources),bad=health.filter(s=>s.status==='error').length,partial=health.filter(s=>s.status==='partial').length;
 $('mode-badge').textContent=preview?'离线样例 · 来源状态 ↗':`来源状态 ${bad?'⚠':'↗'}`;
-if(preview){$('notice').textContent='当前是离线预览：仅展示少量已核对来源的真实论文样例，不是今日全量抓取结果。每日任务尚未部署；示例中文说明为人工整理，实时采集保留来源摘要。'}
+if(preview){$('notice').textContent='当前为离线预览，展示少量论文、研究报告和博客样例。生产页面按来源提供的标题、简介与日期更新。'}
 else if(!D.meta.last_run.finished_at){$('notice').textContent='尚未采集数据。请运行 python run.py 或启用 GitHub Actions；重新打开网页不会触发抓取。'}
 else if(Date.now()-timestamp(D.meta.last_run.finished_at)>36*3600000){$('notice').classList.add('error');$('notice').textContent='超过 36 小时没有新的采集运行记录。页面仍显示上次数据，请检查定时任务。'}
-else if(bad||partial){$('notice').classList.add('error');$('notice').textContent=`最近运行有 ${bad} 个来源失败、${partial} 个来源部分完成。已保留旧数据，请查看来源状态；不能视为全量更新成功。`}
-else{$('notice').classList.add('live');$('notice').textContent='已完成最近一次采集。公开会集尚未发布的来源会单独标注；每日检查不代表每日都有新论文。'}
+else if(bad||partial){$('notice').classList.add('error');$('notice').textContent=`全站最近一次采集有 ${[bad&&bad+' 个来源失败',partial&&partial+' 个来源部分完成'].filter(Boolean).join('、')}。历史记录已保留，详情见来源状态。`}
+else{$('notice').classList.add('live');$('notice').textContent='已完成最近一次采集。公开会集尚未发布的来源会单独标注；每日检查不代表每日都有新内容。'}
 $('footer-meta').textContent=`页面构建 ${timeLabel(D.meta.generated_at)} · ${D.meta.display_truncated?'当前网页已截断，更多历史记录在数据文件中':'所有摘要和状态均附来源链接'} · 不自动下载付费全文`;
-render();
+window.addEventListener('hashchange',activateView);
+activateView();
 </script>
 </body></html>

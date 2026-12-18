@@ -8,31 +8,43 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 import yaml
-from radar import collect
+from radar import collect, reading
 from radar.archive import Archive, archive_lock
-from radar.core import Store, load_json, now_iso, save_json
+from radar.core import READING_TYPES, Store, load_json, now_iso, save_json
 
 ROOT = Path(__file__).resolve().parent
 
 def build_site(store: Store, cfg: dict, state: dict, preview: bool = False) -> Path:
     papers = []
+    sections = {kind: [] for kind in sorted(READING_TYPES)}
     for p in store.papers.values():
+        if p.get("document_type") in sections:
+            sections[p["document_type"]].append(p)
+            continue
         if p.get("score", 0) < cfg["site"]["minimum_score"]:
             continue
         if cfg["site"].get("hide_nonresearch", True) and p.get("document_type") == "commentary":
             continue
-        papers.append({k: v for k, v in p.items() if k not in {"records", "aliases"}})
+        papers.append(p)
     # Keep ordering explicit: record change is discovery time, not publication time.
     papers.sort(key=lambda p: (p.get("record_changed_at", ""), p.get("score", 0)), reverse=True)
     limit = cfg["site"].get("max_display", 12000)
+    visible = papers[:limit]
+    truncated = len(papers) > limit
+    # Keep the existing paper quota independent of the two curated collections.
+    for section in sections.values():
+        section.sort(key=lambda p: p.get("published_at") or p.get("source_updated_at") or "", reverse=True)
+        cap = cfg["site"].get("max_per_reading_section", 500)
+        visible.extend(section[:cap])
+        truncated |= len(section) > cap
     payload = {
         "meta": {"title": cfg["site"]["title"], "subtitle": cfg["site"]["subtitle"],
                  "timezone": cfg["site"]["timezone"], "generated_at": now_iso(),
-                 "mode": "preview" if preview else "live", "displayed": min(len(papers), limit),
-                 "total_in_store": len(store.papers), "display_truncated": len(papers) > limit,
+                 "mode": "preview" if preview else "live", "displayed": len(visible),
+                 "total_in_store": len(store.papers), "display_truncated": truncated,
                  "last_run": state.get("last_run", {}), "sources": state.get("sources", {})},
         "topics": [{"id": t["id"], "label": t["label"]} for t in cfg["topics"]],
-        "papers": papers[:limit]
+        "papers": [{k: v for k, v in p.items() if k not in {"records", "aliases"}} for p in visible]
     }
     # Raw external text is never trusted as HTML/JS. Escape script delimiters in JSON.
     packed = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
@@ -56,6 +68,10 @@ def build_jobs(cfg: dict, http: collect.HTTP, state: dict):
             return (datetime.fromisoformat(prior) - timedelta(days=cfg["fetch"]["overlap_days"])).isoformat(timespec="seconds")
         return (datetime.now(timezone.utc) - timedelta(days=cfg["fetch"]["bootstrap_days"])).isoformat(timespec="seconds")
     sources = cfg["sources"]
+    for kind, label in reading.SECTIONS.items():
+        for spec in sources.get(kind + "s", []):
+            if spec.get("enabled", True):
+                jobs.append((f"{label} · {spec['name']}", lambda k=kind, s=spec: reading.collect(http, k, s)))
     if sources["arxiv"].get("enabled"):
         jobs.append(("arXiv", lambda: collect.arxiv(
             http, cfg, since("arXiv"), cursor=state.get("cursors", {}).get("arXiv"))))

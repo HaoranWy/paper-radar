@@ -1,16 +1,22 @@
 # 论文雷达 · Paper Radar
 
-**GitHub Pages 用户先读 [`START_HERE.md`](START_HERE.md)**：附账号核对、公开发布授权与首次部署脚本。当前压缩包尚未部署远程仓库。
+[论文](https://haoranwy.github.io/paper-radar/) · [顶级公司的研究报告](https://haoranwy.github.io/paper-radar/#reports) · [顶级大牛的博客](https://haoranwy.github.io/paper-radar/#blogs)
 
-每日运行 Python 采集器，生成一个无需前端框架的中文论文网页。默认面向智能体、自进化、不确定性量化、可靠停止、推理预算与 AI for Science。
+每日自动更新，关注智能体、自进化、不确定性量化、可靠停止、推理预算与 AI for Science。三个入口独立筛选，收藏夹支持跨分类查看和导出。
 
-**交付状态：可部署的第一版项目，而不是已经上线的服务。** 已通过离线单元测试和桌面/移动端页面交互检查。当前运行环境无法解析外部域名，因此采集适配器没有完成真实网络端到端联调；部署后必须查看首次运行日志与网页“来源状态”。样例论文的来源页面由浏览工具核对，但这不等于采集器已在线验证。
+## 公司报告与个人博客
+
+- **公司报告**涵盖 OpenAI、Anthropic、Google DeepMind、Google Research、Microsoft Research、Apple Machine Learning Research、Amazon Science、DeepSeek 和月之暗面 Kimi。来源包括官方研究索引、技术报告、模型卡和团队研究文章。混合新闻源会按栏目、路径或标题筛选。
+- **个人博客**涵盖 Lilian Weng、Andrej Karpathy、Shunyu Yao、Jason Wei、Sebastian Raschka、Nathan Lambert、Chip Huyen、Eugene Yan、Hamel Husain、Tim Dettmers、Sebastian Ruder 和 Sander Dieleman。名单为人工选取，按作者原始订阅源更新。
+- 在 `config.yaml` 的 `sources.company_reports` 和 `sources.expert_blogs` 中管理来源。RSS 或 Atom 只需配置 `name` 和 `url`。可用 `path_prefix`、`categories`、`title_pattern`、`exclude_title` 筛选内容，用 `extra_hosts` 允许其他原文域名。HTML 目录依照 robots.txt 访问，按 `layout` 选择解析器。禁用某个来源可设置 `enabled: false`，原有归档仍保留。
+- 每个订阅或目录默认选取最近 24 条符合条件的记录，可用 `limit` 调整。低频博客保留旧文的真实日期。每条记录按内容类型和原文网址去重，只保存公开元数据及简短节选。每日重读最新列表，不保证回填所有历史文章。新分类按来源日期排序，只有更新日期时标明“更新于”。
+- 公司报告与博客的 `document_type` 分别为 `company_report`、`expert_blog`，状态为 `posted`。两类记录独立于论文录用状态，均可按研究主题筛选。`topics[].reading_terms` 只补充这两类的匹配词。论文仍按原有的最低匹配分筛选，网页最多展示 12,000 篇论文，报告和博客分别另有 500 条名额，可通过 `site.max_per_reading_section` 调整。
 
 ## 先看页面
 
 直接打开根目录的 `preview.html`。这是单文件离线预览；部分浏览器或企业管理策略可能阻止本地脚本，此时按下面方法启动本地 HTTP 服务。
 
-预览包含 6 篇有原始来源的真实论文样例，并清楚标注为人工样例，不代表 2026-10-16 的最新或完整检索结果。预览中的简短中文导读是人工整理，生产采集保留来源摘要，不会自动翻译。`data/preview.json` 不会被每日生产任务导入。
+预览包含 6 篇论文、3 篇公司研究报告和 3 篇个人博客样例。预览中的简短中文导读是人工整理，生产采集保留来源摘要，不会自动翻译。`data/preview.json` 不会被每日生产任务导入。
 
 ## 本地运行
 
@@ -49,6 +55,8 @@ python run.py
 python run.py --source arxiv
 python run.py --source Science
 python run.py --source ICLR.cc
+python run.py --source 公司报告 --source 专家博客
+python run.py --source "Lilian Weng"
 python run.py --build-only
 ```
 
@@ -58,7 +66,7 @@ python run.py --build-only
 
 这里会创建公开可访问的网站，默认仓库也可设为公开。`data/` 中的论文元数据、研究关键词和核验配置会随仓库公开；不要放未公开手稿、账户凭据或个人敏感材料。是否使用私有仓库及对应 Pages 能力，应以你的 GitHub 计划与组织设置为准。
 
-1. 创建你授权发布的仓库，默认分支使用 `main`，上传项目文件；务必包含隐藏目录 `.github/workflows/`。仓库创建与公开发布尚未由本项目执行。
+1. 创建你授权发布的仓库，默认分支使用 `main`，上传项目文件；务必包含隐藏目录 `.github/workflows/`。
 2. 在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
 3. 确认仓库允许 Actions 运行，以及工作流具有写入 `contents` 和部署 Pages 的权限；组织限制或受保护分支可能阻止机器人保存数据。
 4. 可在 **Settings → Secrets and variables → Actions** 添加 `CROSSREF_MAILTO`，值为真实联系邮箱。不需要付费大模型 API Key。
@@ -77,7 +85,7 @@ GitHub 官方明确说明：定时工作流可能延迟，繁忙时可能被丢�
 - https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
 - https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
-工作流使用独立 build、deploy 和 source-health 作业，先从正式档案重建网页，网页构建和发布不导入预览数据。它会在部署后报告采集失败，因此网页可保留旧记录并呈现失败来源，而不是直接消失。定时任务、Pages 本身和完整源站连接尚未在线联调。
+工作流使用独立 build、deploy 和 source-health 作业，先从正式档案重建网页，网页构建和发布不导入预览数据。它会在部署后报告采集失败，因此网页可保留旧记录并呈现失败来源，而不是直接消失。
 
 ## 已配置的来源与边界
 
@@ -149,10 +157,6 @@ PMLR/CVF 默认**先筛标题、再抓候选详情**，因此可能漏掉标题�
 
 用系统的 cron 或 systemd timer 执行同一个 `python run.py` 即可。示例见 `deploy/README.md`。网页可由你已有的静态站点服务提供，不需要数据库服务器、Node 构建系统或大型 Agent 框架。文件存储采用 JSON，适合个人中小规模档案；大规模长期采集需另行规划存储、分页与索引。
 
-## 测试与尚未验证部分
+## 测试
 
-`python -m unittest discover -s tests -v` 包含原有 20 项采集测试及新增 13 项部署/脱敏测试，覆盖 Atom/RDF/XML/HTML 解析、状态分类、版本合并、日期精度、异常保留与脚本转义。测试使用小型人工构造 fixture，**不能证明当前源站的所有响应结构和网络权限都可用**。
-
-浏览器检查覆盖桌面 1440px / 手机 390px、搜索/来源筛选、预印本/发表/严选视图、收藏交互、来源状态对话框和无页面横向溢出。由于测试浏览器禁止本地 URL，采用内存 HTML 渲染；跨刷新收藏持久性、真实下载传输未在该浏览器验证，详见 `TEST_REPORT.json`。
-
-源站在线联调、GitHub 工作流首次运行及公网部署仍待完成。生产摘要来自来源元数据；只提供原文链接，不绕过付费墙，不抓取未经授权全文。公开部署前还应核对所用元数据许可和源站政策。
+执行 `python -m unittest discover -s tests -v` 检查解析、来源筛选、日期标记、分类隔离、去重、归档与部署配置。离线测试使用固定样例，线上来源可用性见网页的“来源状态”和 GitHub Actions 运行记录。首次搭建自己的站点时可参考 [部署说明](START_HERE.md)。

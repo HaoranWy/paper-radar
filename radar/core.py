@@ -13,6 +13,7 @@ from bs4 import BeautifulSoup
 from dateutil.parser import parse as parse_date
 
 UTC = timezone.utc
+READING_TYPES = {"company_report", "expert_blog"}
 
 def now_iso() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
@@ -69,12 +70,15 @@ def classify(kind: str, title: str = "", doi: str = "") -> str:
         return "research_article"
     return "unspecified"
 
-def rank(title: str, abstract: str, config: dict) -> tuple[int, list[str], list[str]]:
+def rank(title: str, abstract: str, config: dict, *, reading: bool = False) -> tuple[int, list[str], list[str]]:
     title_n, body_n = f" {norm(title)} ", f" {norm(abstract)} "
     score, tags, hits = 0, [], []
     for topic in config["topics"]:
         local = []
-        for term in topic["terms"]:
+        terms = topic["terms"]
+        if reading:
+            terms = terms + topic.get("reading_terms", [])
+        for term in terms:
             term_n = f" {norm(term)} "
             if term_n in title_n or term_n in body_n:
                 local.append(term)
@@ -121,6 +125,9 @@ class Store:
                 self.index[a] = pid
 
     def aliases(self, r: dict) -> list[str]:
+        if r.get("document_type") in READING_TYPES:
+            # A technical report or essay can discuss a paper with the same title.
+            return [f'{r["document_type"]}:url:{r["url"]}']
         keys = ["url:" + r["url"]] if r.get("url") else []
         if r.get("doi"):
             keys.append("doi:" + r["doi"])
@@ -141,7 +148,8 @@ class Store:
             # Existing DOI/arXiv is stronger than a title match. Merge bridged entries.
             pid = next((self.index[a] for a in aliases if a in self.index and a.startswith(("doi:", "arxiv:"))), None)
             pid = pid or next(iter(sorted(existing)), None)
-            if pid is None and score < self.config["site"]["minimum_score"]:
+            if (pid is None and r.get("document_type") not in READING_TYPES
+                    and score < self.config["site"]["minimum_score"]):
                 continue
             if pid is None:
                 pid = hashlib.sha256((aliases[0] if aliases else r["title"]).encode()).hexdigest()[:16]
@@ -196,7 +204,8 @@ class Store:
         p["code_links"] = sorted(set(u for r in recs for u in r.get("code_links", []) if safe_url(u)))
         p["code_status"] = "candidate" if p["code_links"] else "unknown"
         p["code_evidence"] = ""
-        p["score"], p["topics"], p["matched_terms"] = rank(p["title"], p["abstract"], self.config)
+        p["score"], p["topics"], p["matched_terms"] = rank(
+            p["title"], p["abstract"], self.config, reading=p["document_type"] in READING_TYPES)
 
     def apply_overrides(self, overrides: list[dict]) -> None:
         for patch in overrides:

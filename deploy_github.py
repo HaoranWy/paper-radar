@@ -21,9 +21,9 @@ STATE_NAME = '.deploy-state.json'
 UPLOAD_PATHS = (
     '.github/workflows/daily.yml', '.gitignore', 'README.md', 'START_HERE.md',
     'config.yaml', 'overrides.yaml', 'requirements.txt', 'run.py',
-    'deploy_github.py', 'radar/__init__.py', 'radar/collect.py', 'radar/core.py', 'radar/archive.py',
+    'deploy_github.py', 'radar/__init__.py', 'radar/collect.py', 'radar/reading.py', 'radar/core.py', 'radar/archive.py',
     'web/index.html', 'web/style.css', 'web/app.js', 'tests/test_radar.py',
-    'tests/test_deploy.py', 'tests/test_archive.py', 'tests/test_source_hotfix.py', 'data/state.json', 'data/preview.json',
+    'tests/test_deploy.py', 'tests/test_reading.py', 'tests/test_archive.py', 'tests/test_source_hotfix.py', 'data/state.json', 'data/preview.json',
     'deploy/README.md', 'preview.html', 'TEST_REPORT.json', 'DEPLOY_TEST_REPORT.json',
 )
 

@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-10-16",
-  "notice": "人工核对的真实样例，只用于页面预览；并非最新论文全集，实时采集不会导入此文件。",
+  "checked_at": "2026-12-18",
+  "notice": "离线预览包含真实来源的人工选例，正式采集独立运行。",
   "records": [
     {
       "source": "arXiv",
@@ -146,6 +146,122 @@
       "venue": "ICML 2026",
       "code_links": [],
       "abstract_note": "人工整理的样例导读，非论文原文摘要；请以来源页面为准。"
+    },
+    {
+      "source": "Anthropic",
+      "family": "公司报告",
+      "url": "https://www.anthropic.com/research/multi-agent-governance",
+      "title": "The political economy of multi-agent governance",
+      "authors": [],
+      "abstract": "Anthropic 讨论多个 AI 智能体共同执行任务时，个体激励与集体目标之间可能出现的冲突。",
+      "published_at": "2026-12-09T00:00:00+00:00",
+      "updated_at": "",
+      "status": "posted",
+      "document_type": "company_report",
+      "doi": "",
+      "arxiv_id": "",
+      "pdf_url": "",
+      "venue": "Anthropic",
+      "code_links": [],
+      "abstract_note": "人工整理的预览导读，详情见原文。"
+    },
+    {
+      "source": "Microsoft Research",
+      "family": "公司报告",
+      "url": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+      "title": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+      "authors": [
+        "Aaron J. Li, Weijia Xu, Chandan Singh, Jeevana Priya Inala, Bin Yu, Ion Stoica, Michel Galley, Jianfeng Gao"
+      ],
+      "abstract": "微软研究团队考察编程智能体如何复用过去的经验，减少重复探索带来的时间与词元消耗。",
+      "published_at": "2026-11-16T17:01:35+00:00",
+      "updated_at": "",
+      "status": "posted",
+      "document_type": "company_report",
+      "doi": "",
+      "arxiv_id": "",
+      "pdf_url": "",
+      "venue": "Microsoft Research",
+      "code_links": [],
+      "abstract_note": "人工整理的预览导读，详情见原文。"
+    },
+    {
+      "source": "DeepSeek",
+      "family": "公司报告",
+      "url": "https://arxiv.org/abs/2606.19348",
+      "title": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence",
+      "authors": [],
+      "abstract": "DeepSeek 研究索引收录的长上下文技术报告，关注百万词元规模下的计算效率。",
+      "published_at": "2026-06-24T00:00:00+00:00",
+      "updated_at": "",
+      "status": "posted",
+      "document_type": "company_report",
+      "doi": "",
+      "arxiv_id": "",
+      "pdf_url": "",
+      "venue": "DeepSeek",
+      "code_links": [],
+      "abstract_note": "人工整理的预览导读，详情见原文。"
+    },
+    {
+      "source": "Lilian Weng",
+      "family": "专家博客",
+      "url": "https://lilianweng.github.io/posts/2026-07-04-harness/",
+      "title": "Harness Engineering for Self-Improvement",
+      "authors": [
+        "Lilian Weng"
+      ],
+      "abstract": "Lilian Weng 讨论模型如何借助外部工具与反馈改进自身，以及如何评估这类改进。",
+      "published_at": "2026-07-04T00:00:00+00:00",
+      "updated_at": "",
+      "status": "posted",
+      "document_type": "expert_blog",
+      "doi": "",
+      "arxiv_id": "",
+      "pdf_url": "",
+      "venue": "Lilian Weng",
+      "code_links": [],
+      "abstract_note": "人工整理的预览导读，详情见原文。"
+    },
+    {
+      "source": "Andrej Karpathy",
+      "family": "专家博客",
+      "url": "https://karpathy.github.io/2026/02/12/microgpt/",
+      "title": "microgpt",
+      "authors": [
+        "Andrej Karpathy"
+      ],
+      "abstract": "Andrej Karpathy 用一个简短的 Python 程序，串起 GPT 模型的训练与推理过程。",
+      "published_at": "2026-02-12T07:00:00+00:00",
+      "updated_at": "",
+      "status": "posted",
+      "document_type": "expert_blog",
+      "doi": "",
+      "arxiv_id": "",
+      "pdf_url": "",
+      "venue": "Andrej Karpathy",
+      "code_links": [],
+      "abstract_note": "人工整理的预览导读，详情见原文。"
+    },
+    {
+      "source": "Shunyu Yao",
+      "family": "专家博客",
+      "url": "https://ysymyth.github.io/The-Second-Half/",
+      "title": "The Second Half",
+      "authors": [
+        "Shunyu Yao"
+      ],
+      "abstract": "姚顺雨讨论 AI 研究中如何选定有意义的问题，以及如何衡量模型是否真正解决了问题。",
+      "published_at": "2025-04-10T00:00:00+00:00",
+      "updated_at": "2025-04-10T00:00:00+00:00",
+      "status": "posted",
+      "document_type": "expert_blog",
+      "doi": "",
+      "arxiv_id": "",
+      "pdf_url": "",
+      "venue": "Shunyu Yao",
+      "code_links": [],
+      "abstract_note": "人工整理的预览导读，详情见原文。"
     }
   ]
 }

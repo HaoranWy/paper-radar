@@ -5,6 +5,7 @@ site:
   minimum_score: 3
   hide_nonresearch: true
   max_display: 12000
+  max_per_reading_section: 500
 fetch:
   bootstrap_days: 30
   overlap_days: 7
@@ -19,27 +20,34 @@ fetch:
   title_prefilter: true
 
 topics:
+  # reading_terms 只为研究报告和博客补充主题标签，不改变论文查询。
   - id: agents
+    reading_terms: ["agent", "agents", "coding agent", "coding agents", "computer use", "agent swarm"]
     label: 智能体与工具使用
     weight: 3
     terms: ["llm agent", "llm agents", "language agent", "language agents", "agentic", "tool use", "tool-use", "tool calling", "multi-agent", "autonomous agent", "autonomous agents", "ai agent", "ai agents", "agent reliability", "theory of agents"]
   - id: evolution
+    reading_terms: ["self learning", "self training", "self play", "self refinement", "recursive improvement", "continual learning", "learning from experience", "automated research"]
     label: 自进化与可靠采用
     weight: 4
     terms: ["self-evolving", "self evolving", "self-improving", "self improving", "agent evolution", "self-evolution", "self-improvement", "candidate selection", "minimax regret", "best arm identification", "best-arm identification", "safe policy improvement", "heuristic evolution", "complementary heuristics"]
   - id: uncertainty
+    reading_terms: ["uncertainty", "hallucination", "hallucinations", "confidence", "early stopping", "verification", "verifier", "reliability", "reward hacking"]
     label: 不确定性与可靠停止
     weight: 4
     terms: ["uncertainty quantification", "uncertainty-aware", "uncertainty aware", "value of information", "value of computation", "value of steering", "optimal stopping", "adaptive stopping", "stopping rule", "sequential testing", "confidence sequence", "conformal", "metareasoning", "calibration"]
   - id: reasoning
+    reading_terms: ["reasoning", "chain of thought", "inference", "inference time", "scaling laws", "reinforcement learning", "token efficiency", "speculative decoding"]
     label: 推理与计算预算
     weight: 3
     terms: ["test-time scaling", "test time scaling", "adaptive computation", "reasoning budget", "compute budget", "budget-aware", "budget aware", "reasoning tokens", "tool-augmented", "multi-hop reasoning", "deep research"]
   - id: science
+    reading_terms: ["scientific", "scientists", "AI for biology", "AI for mathematics", "AlphaFold", "AlphaGenome", "weather forecasting", "AI for health"]
     label: AI for Science
     weight: 3
     terms: ["ai for science", "ai scientist", "ai co-scientist", "scientific discovery", "scientific agent", "scientific agents", "autonomous discovery", "autonomous research", "research agent", "research agents", "biomedical ai"]
   - id: vision_robotics
+    reading_terms: ["robot", "robots", "robotics", "computer vision", "visual reasoning", "multimodal", "image generation", "video generation", "image segmentation", "diffusion models"]
     label: 视觉与机器人
     weight: 1
     terms: ["embodied agent", "embodied agents", "vision-language-action", "robot learning", "visual tracking", "panoptic segmentation"]
@@ -80,3 +88,51 @@ sources:
     enabled: true
     year_offsets: [0, -1]
     conferences: [CVPR, ICCV]
+
+  # 每个来源只读一次公开目录或订阅，保留原文链接。混合资讯流须按栏目或标题筛选。
+  company_reports:
+    - name: OpenAI
+      url: https://openai.com/news/rss.xml
+      path_prefix: /index/
+      categories: [Research, Publication, Science]
+      title_pattern: '\b(system card|technical report|evaluating|measuring|benchmark|how we measure alignment)\b'
+      exclude_title: 'our new blog|broadening access|bringing .* to academic|working with academic communities'
+    - {name: Anthropic, url: "https://www.anthropic.com/research", layout: anthropic, exclude_title: "disclosure policy|^Migrating our .* API|^Looking back on"}
+    - {name: DeepSeek, url: "https://www.deepseek.com/news/", layout: deepseek, extra_hosts: [arxiv.org]}
+    - {name: "月之暗面 Kimi", url: "https://www.kimi.com/blog/", layout: kimi}
+    - name: Google DeepMind
+      url: https://deepmind.google/blog/rss.xml
+      path_prefix: /blog/
+      title_pattern: '\b(research|agents?|agentic|algorithms?|models?|verification|reasoning|benchmark\w*|evaluat\w*|robotics|learning|datasets?|alignment|Alpha\w+)\b'
+      exclude_title: 'partnership|collaborate|now available|announcing'
+    - name: Google DeepMind 模型卡
+      publisher: Google DeepMind
+      url: https://deepmind.google/models/model-cards/
+      layout: deepmind_cards
+      extra_hosts: [storage.googleapis.com]
+    - name: Google Research
+      url: https://research.google/blog/rss/
+      path_prefix: /blog/
+      categories: [Machine Intelligence, Generative AI, Natural Language Processing, Algorithms & Theory, Open Source Models & Datasets, Computer Vision, Robotics]
+      exclude_title: 'Google Research 20[0-9]{2}|Research@|^Google at |^Google Research at '
+    - name: Microsoft Research
+      url: https://www.microsoft.com/en-us/research/feed/
+      categories: [Research Blog]
+      exclude_title: 'Microsoft at (NeurIPS|ICML|ICLR|CVPR|ACL|KDD|AAAI)'
+    - {name: Apple Machine Learning Research, url: "https://machinelearning.apple.com/rss.xml", path_prefix: /research/}
+    - {name: Amazon Science, url: "https://www.amazon.science/index.rss", path_prefix: /blog/, exclude_title: "wins .* award|^Meet our|^Announcing"}
+
+  # 个人博客按原作者归类，低频作者也保留最近文章。
+  expert_blogs:
+    - {name: Lilian Weng, url: "https://lilianweng.github.io/index.xml", path_prefix: /posts/}
+    - {name: Andrej Karpathy, url: "https://karpathy.github.io/feed.xml"}
+    - {name: Shunyu Yao, url: "https://ysymyth.github.io/feed.xml"}
+    - {name: Jason Wei, url: "https://www.jasonwei.net/blog?format=rss", path_prefix: /blog/}
+    - {name: Sebastian Raschka, url: "https://sebastianraschka.com/rss_feed.xml", extra_hosts: [magazine.sebastianraschka.com]}
+    - {name: Nathan Lambert, url: "https://www.interconnects.ai/feed", path_prefix: /p/}
+    - {name: Chip Huyen, url: "https://huyenchip.com/feed.xml"}
+    - {name: Eugene Yan, url: "https://eugeneyan.com/rss/", path_prefix: /writing/}
+    - {name: Hamel Husain, url: "https://hamel.dev/index.xml", path_prefix: /blog/}
+    - {name: Tim Dettmers, url: "https://timdettmers.com/feed/"}
+    - {name: Sebastian Ruder, url: "https://www.ruder.io/rss/"}
+    - {name: Sander Dieleman, url: "https://sander.ai/feed.xml"}

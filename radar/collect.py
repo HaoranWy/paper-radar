@@ -121,13 +121,17 @@ def first(node: ET.Element, *names: str) -> str:
             return vv[0]
     return ""
 
-def parse_feed(content: bytes, source: str, family: str, is_arxiv: bool = False) -> tuple[list[dict], int]:
+def feed_entries(content: bytes) -> tuple[ET.Element, list[ET.Element]]:
     if b"<!ENTITY" in content or b"<!DOCTYPE" in content:
         raise ValueError("XML DTD/entity is not supported")
     root = ET.fromstring(content)
     entries = [x for x in root.iter() if local(x.tag) in {"item", "entry"}]
     if not entries and local(root.tag) not in {"feed", "rss", "rdf"}:
         raise ValueError("响应不是 RSS/Atom；可能返回了登录或验证码页面")
+    return root, entries
+
+def parse_feed(content: bytes, source: str, family: str, is_arxiv: bool = False) -> tuple[list[dict], int]:
+    root, entries = feed_entries(content)
     total = int(first(root, "totalresults") or len(entries))
     records = []
     for e in entries:
