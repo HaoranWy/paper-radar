@@ -2,26 +2,26 @@
   "sources": {
     "arXiv": {
       "status": "partial",
-      "attempted_at": "2026-12-19T05:21:42+00:00",
+      "attempted_at": "2026-12-20T05:11:33+00:00",
       "last_success_at": "",
-      "fetched": 3655,
+      "fetched": 3566,
       "added": 0,
       "changed": 0,
       "note": "分批检索 9/9，每批最多 8 个词，每页最多 100 条。批次 1 达到分页上限；保留时间水位"
     },
     "Nature": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:25:53+00:00",
-      "last_success_at": "2026-12-19T05:25:53+00:00",
-      "fetched": 333,
+      "attempted_at": "2026-12-20T05:15:37+00:00",
+      "last_success_at": "2026-12-20T05:15:37+00:00",
+      "fetched": 319,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Nature Machine Intelligence": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:25:55+00:00",
-      "last_success_at": "2026-12-19T05:25:55+00:00",
+      "attempted_at": "2026-12-20T05:15:40+00:00",
+      "last_success_at": "2026-12-20T05:15:40+00:00",
       "fetched": 28,
       "added": 0,
       "changed": 0,
@@ -29,44 +29,44 @@
     },
     "Nature Computational Science": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:25:55+00:00",
-      "last_success_at": "2026-12-19T05:25:55+00:00",
-      "fetched": 26,
+      "attempted_at": "2026-12-20T05:15:41+00:00",
+      "last_success_at": "2026-12-20T05:15:41+00:00",
+      "fetched": 24,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Nature Communications": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:25:56+00:00",
-      "last_success_at": "2026-12-19T05:25:56+00:00",
-      "fetched": 519,
-      "added": 1,
+      "attempted_at": "2026-12-20T05:15:43+00:00",
+      "last_success_at": "2026-12-20T05:15:43+00:00",
+      "fetched": 484,
+      "added": 0,
       "changed": 0,
       "note": ""
     },
     "Science": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:25:59+00:00",
-      "last_success_at": "2026-12-19T05:25:59+00:00",
-      "fetched": 80,
+      "attempted_at": "2026-12-20T05:15:45+00:00",
+      "last_success_at": "2026-12-20T05:15:45+00:00",
+      "fetched": 79,
       "added": 0,
       "changed": 0,
       "note": ""
     },
     "Science Advances": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:26:00+00:00",
-      "last_success_at": "2026-12-19T05:26:00+00:00",
-      "fetched": 231,
-      "added": 1,
-      "changed": 0,
+      "attempted_at": "2026-12-20T05:15:46+00:00",
+      "last_success_at": "2026-12-20T05:15:46+00:00",
+      "fetched": 185,
+      "added": 0,
+      "changed": 1,
       "note": ""
     },
     "Science Robotics": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:26:01+00:00",
-      "last_success_at": "2026-12-19T05:26:01+00:00",
+      "attempted_at": "2026-12-20T05:15:48+00:00",
+      "last_success_at": "2026-12-20T05:15:48+00:00",
       "fetched": 4,
       "added": 0,
       "changed": 0,
@@ -74,62 +74,62 @@
     },
     "ICLR.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-19T05:26:02+00:00",
+      "attempted_at": "2026-12-20T05:15:48+00:00",
       "last_success_at": "",
-      "fetched": 51,
-      "added": 15,
+      "fetched": 49,
+      "added": 9,
       "changed": 0,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 1/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "ICML.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-19T05:27:14+00:00",
+      "attempted_at": "2026-12-20T05:17:01+00:00",
       "last_success_at": "",
-      "fetched": 637,
-      "added": 16,
+      "fetched": 418,
+      "added": 2,
       "changed": 0,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 1/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "NeurIPS.cc/2026/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-19T05:28:27+00:00",
+      "attempted_at": "2026-12-20T05:18:13+00:00",
       "last_success_at": "",
-      "fetched": 532,
-      "added": 6,
-      "changed": 12,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+      "fetched": 508,
+      "added": 3,
+      "changed": 15,
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 0/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "ICLR.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-19T05:29:39+00:00",
+      "attempted_at": "2026-12-20T05:19:25+00:00",
       "last_success_at": "",
-      "fetched": 30,
-      "added": 2,
+      "fetched": 33,
+      "added": 1,
       "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
     "ICML.cc/2025/Conference": {
       "status": "partial",
-      "attempted_at": "2026-12-19T05:30:50+00:00",
+      "attempted_at": "2026-12-20T05:20:37+00:00",
       "last_success_at": "",
-      "fetched": 245,
+      "fetched": 309,
       "added": 0,
-      "changed": 0,
-      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
-    },
-    "NeurIPS.cc/2025/Conference": {
-      "status": "partial",
-      "attempted_at": "2026-12-19T05:32:02+00:00",
-      "last_success_at": "",
-      "fetched": 429,
-      "added": 12,
       "changed": 0,
       "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 3/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
     },
+    "NeurIPS.cc/2025/Conference": {
+      "status": "partial",
+      "attempted_at": "2026-12-20T05:21:49+00:00",
+      "last_success_at": "",
+      "fetched": 298,
+      "added": 2,
+      "changed": 0,
+      "note": "/notes 不可用 (HTTP 403 from api2.openreview.net (ChallengeRequiredError))；使用官方 /notes/search 主题检索。本次请求 18 页，完成 2/71 个关键词；仅保留 venueid 精确匹配的公开已录用论文。这是降级检索，不是完整会集，时间水位不前移。 达到分页上限或检索预算，部分关键词未完成。"
+    },
     "PMLR": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:33:14+00:00",
-      "last_success_at": "2026-12-19T05:33:14+00:00",
+      "attempted_at": "2026-12-20T05:23:01+00:00",
+      "last_success_at": "2026-12-20T05:23:01+00:00",
       "fetched": 597,
       "added": 0,
       "changed": 0,
@@ -137,8 +137,8 @@
     },
     "2026.acl": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:34:24+00:00",
-      "last_success_at": "2026-12-19T05:34:24+00:00",
+      "attempted_at": "2026-12-20T05:24:10+00:00",
+      "last_success_at": "2026-12-20T05:24:10+00:00",
       "fetched": 2296,
       "added": 0,
       "changed": 0,
@@ -146,8 +146,8 @@
     },
     "2026.emnlp": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:34:29+00:00",
-      "last_success_at": "2026-12-19T05:34:29+00:00",
+      "attempted_at": "2026-12-20T05:24:15+00:00",
+      "last_success_at": "2026-12-20T05:24:15+00:00",
       "fetched": 2704,
       "added": 0,
       "changed": 0,
@@ -155,7 +155,7 @@
     },
     "2026.naacl": {
       "status": "unavailable",
-      "attempted_at": "2026-12-19T05:34:33+00:00",
+      "attempted_at": "2026-12-20T05:24:19+00:00",
       "last_success_at": "",
       "fetched": 0,
       "added": 0,
@@ -164,17 +164,17 @@
     },
     "CVPR2026": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:34:33+00:00",
-      "last_success_at": "2026-12-19T05:34:33+00:00",
-      "fetched": 156,
+      "attempted_at": "2026-12-20T05:24:19+00:00",
+      "last_success_at": "2026-12-20T05:24:19+00:00",
+      "fetched": 108,
       "added": 0,
       "changed": 0,
       "note": "会集 4042 篇；标题初筛 108 篇；待抓详情 0 篇。 仅标题初筛不保证语义召回完整。"
     },
     "CVPR2025": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:35:42+00:00",
-      "last_success_at": "2026-12-19T05:35:42+00:00",
+      "attempted_at": "2026-12-20T05:24:39+00:00",
+      "last_success_at": "2026-12-20T05:24:39+00:00",
       "fetched": 38,
       "added": 0,
       "changed": 0,
@@ -182,8 +182,8 @@
     },
     "ICCV2025": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:35:54+00:00",
-      "last_success_at": "2026-12-19T05:35:54+00:00",
+      "attempted_at": "2026-12-20T05:24:50+00:00",
+      "last_success_at": "2026-12-20T05:24:50+00:00",
       "fetched": 29,
       "added": 0,
       "changed": 0,
@@ -191,26 +191,26 @@
     },
     "公司报告 · OpenAI": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:29+00:00",
-      "last_success_at": "2026-12-19T05:21:29+00:00",
+      "attempted_at": "2026-12-20T05:11:19+00:00",
+      "last_success_at": "2026-12-20T05:11:19+00:00",
       "fetched": 24,
-      "added": 1,
+      "added": 0,
       "changed": 0,
       "note": "按来源日期选取近期 24 条，保留历史归档。"
     },
     "公司报告 · Anthropic": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:29+00:00",
-      "last_success_at": "2026-12-19T05:21:29+00:00",
+      "attempted_at": "2026-12-20T05:11:19+00:00",
+      "last_success_at": "2026-12-20T05:11:19+00:00",
       "fetched": 19,
-      "added": 1,
+      "added": 0,
       "changed": 0,
       "note": "按来源日期选取近期 19 条，保留历史归档。"
     },
     "公司报告 · DeepSeek": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:31+00:00",
-      "last_success_at": "2026-12-19T05:21:31+00:00",
+      "attempted_at": "2026-12-20T05:11:20+00:00",
+      "last_success_at": "2026-12-20T05:11:20+00:00",
       "fetched": 9,
       "added": 0,
       "changed": 0,
@@ -218,8 +218,8 @@
     },
     "公司报告 · 月之暗面 Kimi": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:32+00:00",
-      "last_success_at": "2026-12-19T05:21:32+00:00",
+      "attempted_at": "2026-12-20T05:11:21+00:00",
+      "last_success_at": "2026-12-20T05:11:21+00:00",
       "fetched": 10,
       "added": 0,
       "changed": 0,
@@ -227,8 +227,8 @@
     },
     "公司报告 · Google DeepMind": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:33+00:00",
-      "last_success_at": "2026-12-19T05:21:33+00:00",
+      "attempted_at": "2026-12-20T05:11:23+00:00",
+      "last_success_at": "2026-12-20T05:11:23+00:00",
       "fetched": 24,
       "added": 0,
       "changed": 0,
@@ -236,26 +236,26 @@
     },
     "公司报告 · Google DeepMind 模型卡": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:34+00:00",
-      "last_success_at": "2026-12-19T05:21:34+00:00",
+      "attempted_at": "2026-12-20T05:11:23+00:00",
+      "last_success_at": "2026-12-20T05:11:23+00:00",
       "fetched": 24,
-      "added": 1,
+      "added": 0,
       "changed": 0,
       "note": "按来源日期选取近期 24 条，保留历史归档。"
     },
     "公司报告 · Google Research": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:36+00:00",
-      "last_success_at": "2026-12-19T05:21:36+00:00",
+      "attempted_at": "2026-12-20T05:11:25+00:00",
+      "last_success_at": "2026-12-20T05:11:25+00:00",
       "fetched": 24,
-      "added": 3,
+      "added": 0,
       "changed": 0,
       "note": "按来源日期选取近期 24 条，保留历史归档。"
     },
     "公司报告 · Microsoft Research": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:36+00:00",
-      "last_success_at": "2026-12-19T05:21:36+00:00",
+      "attempted_at": "2026-12-20T05:11:26+00:00",
+      "last_success_at": "2026-12-20T05:11:26+00:00",
       "fetched": 6,
       "added": 0,
       "changed": 0,
@@ -263,26 +263,26 @@
     },
     "公司报告 · Apple Machine Learning Research": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:39+00:00",
-      "last_success_at": "2026-12-19T05:21:39+00:00",
+      "attempted_at": "2026-12-20T05:11:30+00:00",
+      "last_success_at": "2026-12-20T05:11:30+00:00",
       "fetched": 10,
-      "added": 1,
+      "added": 0,
       "changed": 0,
       "note": "按来源日期选取近期 10 条，保留历史归档。"
     },
     "公司报告 · Amazon Science": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:39+00:00",
-      "last_success_at": "2026-12-19T05:21:39+00:00",
+      "attempted_at": "2026-12-20T05:11:30+00:00",
+      "last_success_at": "2026-12-20T05:11:30+00:00",
       "fetched": 23,
-      "added": 1,
+      "added": 0,
       "changed": 0,
       "note": "按来源日期选取近期 23 条，保留历史归档。"
     },
     "专家博客 · Lilian Weng": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:39+00:00",
-      "last_success_at": "2026-12-19T05:21:39+00:00",
+      "attempted_at": "2026-12-20T05:11:30+00:00",
+      "last_success_at": "2026-12-20T05:11:30+00:00",
       "fetched": 24,
       "added": 0,
       "changed": 0,
@@ -290,8 +290,8 @@
     },
     "专家博客 · Andrej Karpathy": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:39+00:00",
-      "last_success_at": "2026-12-19T05:21:39+00:00",
+      "attempted_at": "2026-12-20T05:11:30+00:00",
+      "last_success_at": "2026-12-20T05:11:30+00:00",
       "fetched": 10,
       "added": 0,
       "changed": 0,
@@ -299,8 +299,8 @@
     },
     "专家博客 · Shunyu Yao": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:40+00:00",
-      "last_success_at": "2026-12-19T05:21:40+00:00",
+      "attempted_at": "2026-12-20T05:11:30+00:00",
+      "last_success_at": "2026-12-20T05:11:30+00:00",
       "fetched": 4,
       "added": 0,
       "changed": 0,
@@ -308,8 +308,8 @@
     },
     "专家博客 · Jason Wei": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:40+00:00",
-      "last_success_at": "2026-12-19T05:21:40+00:00",
+      "attempted_at": "2026-12-20T05:11:30+00:00",
+      "last_success_at": "2026-12-20T05:11:30+00:00",
       "fetched": 16,
       "added": 0,
       "changed": 0,
@@ -317,8 +317,8 @@
     },
     "专家博客 · Sebastian Raschka": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:40+00:00",
-      "last_success_at": "2026-12-19T05:21:40+00:00",
+      "attempted_at": "2026-12-20T05:11:31+00:00",
+      "last_success_at": "2026-12-20T05:11:31+00:00",
       "fetched": 24,
       "added": 1,
       "changed": 0,
@@ -326,17 +326,17 @@
     },
     "专家博客 · Nathan Lambert": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:40+00:00",
-      "last_success_at": "2026-12-19T05:21:40+00:00",
+      "attempted_at": "2026-12-20T05:11:31+00:00",
+      "last_success_at": "2026-12-20T05:11:31+00:00",
       "fetched": 20,
-      "added": 0,
+      "added": 1,
       "changed": 0,
       "note": "按来源日期选取近期 20 条，保留历史归档。"
     },
     "专家博客 · Chip Huyen": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:41+00:00",
-      "last_success_at": "2026-12-19T05:21:41+00:00",
+      "attempted_at": "2026-12-20T05:11:31+00:00",
+      "last_success_at": "2026-12-20T05:11:31+00:00",
       "fetched": 10,
       "added": 0,
       "changed": 0,
@@ -344,8 +344,8 @@
     },
     "专家博客 · Eugene Yan": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:41+00:00",
-      "last_success_at": "2026-12-19T05:21:41+00:00",
+      "attempted_at": "2026-12-20T05:11:32+00:00",
+      "last_success_at": "2026-12-20T05:11:32+00:00",
       "fetched": 24,
       "added": 0,
       "changed": 0,
@@ -353,8 +353,8 @@
     },
     "专家博客 · Hamel Husain": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:41+00:00",
-      "last_success_at": "2026-12-19T05:21:41+00:00",
+      "attempted_at": "2026-12-20T05:11:32+00:00",
+      "last_success_at": "2026-12-20T05:11:32+00:00",
       "fetched": 13,
       "added": 0,
       "changed": 0,
@@ -362,8 +362,8 @@
     },
     "专家博客 · Tim Dettmers": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:41+00:00",
-      "last_success_at": "2026-12-19T05:21:41+00:00",
+      "attempted_at": "2026-12-20T05:11:33+00:00",
+      "last_success_at": "2026-12-20T05:11:33+00:00",
       "fetched": 10,
       "added": 0,
       "changed": 0,
@@ -371,8 +371,8 @@
     },
     "专家博客 · Sebastian Ruder": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:42+00:00",
-      "last_success_at": "2026-12-19T05:21:42+00:00",
+      "attempted_at": "2026-12-20T05:11:33+00:00",
+      "last_success_at": "2026-12-20T05:11:33+00:00",
       "fetched": 15,
       "added": 0,
       "changed": 0,
@@ -380,8 +380,8 @@
     },
     "专家博客 · Sander Dieleman": {
       "status": "ok",
-      "attempted_at": "2026-12-19T05:21:42+00:00",
-      "last_success_at": "2026-12-19T05:21:42+00:00",
+      "attempted_at": "2026-12-20T05:11:33+00:00",
+      "last_success_at": "2026-12-20T05:11:33+00:00",
       "fetched": 10,
       "added": 0,
       "changed": 0,
@@ -389,12 +389,12 @@
     }
   },
   "last_run": {
-    "started_at": "2026-12-19T05:21:29+00:00",
-    "finished_at": "2026-12-19T05:36:10+00:00",
+    "started_at": "2026-12-20T05:11:19+00:00",
+    "finished_at": "2026-12-20T05:25:03+00:00",
     "attempted_sources": 43,
     "failed_sources": 0,
-    "added": 62,
-    "changed": 12
+    "added": 19,
+    "changed": 16
   },
   "detail_cache": {
     "https://proceedings.mlr.press/v337/kazantsev26a.html": {
@@ -12195,7 +12195,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/bae26c.html": {
       "record": {
@@ -12222,7 +12222,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/bandel26a.html": {
       "record": {
@@ -12253,7 +12253,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/bao26e.html": {
       "record": {
@@ -12282,7 +12282,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/bian26c.html": {
       "record": {
@@ -12315,7 +12315,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/bridgeford26a.html": {
       "record": {
@@ -12341,7 +12341,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/bu26e.html": {
       "record": {
@@ -12376,7 +12376,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/bui26b.html": {
       "record": {
@@ -12402,7 +12402,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/cai26b.html": {
       "record": {
@@ -12436,7 +12436,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/carlsson26a.html": {
       "record": {
@@ -12464,7 +12464,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chen26cb.html": {
       "record": {
@@ -12495,7 +12495,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chen26dk.html": {
       "record": {
@@ -12523,7 +12523,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chen26en.html": {
       "record": {
@@ -12552,7 +12552,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chen26fs.html": {
       "record": {
@@ -12585,7 +12585,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chen26gh.html": {
       "record": {
@@ -12619,7 +12619,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chen26gp.html": {
       "record": {
@@ -12647,7 +12647,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chen26l.html": {
       "record": {
@@ -12680,7 +12680,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/cheng26e.html": {
       "record": {
@@ -12711,7 +12711,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/cheng26o.html": {
       "record": {
@@ -12740,7 +12740,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chi26a.html": {
       "record": {
@@ -12775,7 +12775,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/chiu26a.html": {
       "record": {
@@ -12802,7 +12802,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/datta26a.html": {
       "record": {
@@ -12833,7 +12833,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/deng26d.html": {
       "record": {
@@ -12871,7 +12871,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/deng26f.html": {
       "record": {
@@ -12913,7 +12913,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/deng26n.html": {
       "record": {
@@ -12942,7 +12942,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/deng26x.html": {
       "record": {
@@ -12969,7 +12969,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/ellis26a.html": {
       "record": {
@@ -12998,7 +12998,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/estevez26a.html": {
       "record": {
@@ -13025,7 +13025,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/fa26a.html": {
       "record": {
@@ -13053,7 +13053,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/feng26aa.html": {
       "record": {
@@ -13084,7 +13084,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/feng26i.html": {
       "record": {
@@ -13117,7 +13117,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/fioresi26a.html": {
       "record": {
@@ -13145,7 +13145,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/fu26k.html": {
       "record": {
@@ -13175,7 +13175,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/gao26ao.html": {
       "record": {
@@ -13207,7 +13207,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/gao26c.html": {
       "record": {
@@ -13238,7 +13238,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/gao26e.html": {
       "record": {
@@ -13267,7 +13267,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/gauthier26a.html": {
       "record": {
@@ -13294,7 +13294,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/guan26d.html": {
       "record": {
@@ -13327,7 +13327,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/guan26i.html": {
       "record": {
@@ -13357,7 +13357,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/guo26aj.html": {
       "record": {
@@ -13388,7 +13388,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/guo26t.html": {
       "record": {
@@ -13421,7 +13421,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/ha26a.html": {
       "record": {
@@ -13447,7 +13447,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hagag26a.html": {
       "record": {
@@ -13475,7 +13475,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/he26am.html": {
       "record": {
@@ -13512,7 +13512,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/he26i.html": {
       "record": {
@@ -13545,7 +13545,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/he26u.html": {
       "record": {
@@ -13577,7 +13577,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hong26l.html": {
       "record": {
@@ -13610,7 +13610,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hou26i.html": {
       "record": {
@@ -13637,7 +13637,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hu26al.html": {
       "record": {
@@ -13663,7 +13663,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hu26bg.html": {
       "record": {
@@ -13695,7 +13695,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hu26l.html": {
       "record": {
@@ -13727,7 +13727,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hua26c.html": {
       "record": {
@@ -13754,7 +13754,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/huang26by.html": {
       "record": {
@@ -13787,7 +13787,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hui26a.html": {
       "record": {
@@ -13813,7 +13813,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/hwang26i.html": {
       "record": {
@@ -13844,7 +13844,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/jeon26b.html": {
       "record": {
@@ -13871,7 +13871,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/ji26d.html": {
       "record": {
@@ -13897,7 +13897,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/jiang26as.html": {
       "record": {
@@ -13925,7 +13925,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/jiang26bd.html": {
       "record": {
@@ -13958,7 +13958,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/jiang26g.html": {
       "record": {
@@ -13985,7 +13985,7 @@
           "https://github.com/mlresearch/v306"
         ]
       },
-      "checked": "2026-11-19T08:13:43+00:00"
+      "checked": "2026-12-20T05:23:09+00:00"
     },
     "https://proceedings.mlr.press/v306/jiang26u.html": {
       "record": {
@@ -21252,26 +21252,8 @@
   },
   "cursors": {
     "ICLR.cc/2026/Conference": {
-      "next_term": "autonomous research",
+      "next_term": "multi-agent",
       "offsets": {
-        "autonomous research": 100,
-        "research agent": 100,
-        "research agents": 100,
-        "biomedical ai": 100,
-        "embodied agent": 100,
-        "embodied agents": 100,
-        "vision-language-action": 100,
-        "robot learning": 100,
-        "visual tracking": 100,
-        "panoptic segmentation": 100,
-        "llm agent": 200,
-        "llm agents": 200,
-        "language agent": 200,
-        "language agents": 200,
-        "agentic": 200,
-        "tool use": 200,
-        "tool-use": 200,
-        "tool calling": 200,
         "multi-agent": 200,
         "autonomous agent": 200,
         "autonomous agents": 200,
@@ -21322,30 +21304,30 @@
         "scientific discovery": 200,
         "scientific agent": 200,
         "scientific agents": 200,
-        "autonomous discovery": 200
+        "autonomous discovery": 200,
+        "autonomous research": 200,
+        "research agent": 200,
+        "research agents": 200,
+        "biomedical ai": 200,
+        "embodied agent": 200,
+        "embodied agents": 200,
+        "vision-language-action": 200,
+        "robot learning": 200,
+        "visual tracking": 200,
+        "panoptic segmentation": 200,
+        "llm agent": 300,
+        "llm agents": 300,
+        "language agent": 300,
+        "language agents": 300,
+        "agentic": 300,
+        "tool use": 300,
+        "tool-use": 300,
+        "tool calling": 300
       }
     },
     "ICML.cc/2026/Conference": {
-      "next_term": "autonomous research",
+      "next_term": "multi-agent",
       "offsets": {
-        "autonomous research": 100,
-        "research agent": 100,
-        "research agents": 100,
-        "biomedical ai": 100,
-        "embodied agent": 100,
-        "embodied agents": 100,
-        "vision-language-action": 100,
-        "robot learning": 100,
-        "visual tracking": 100,
-        "panoptic segmentation": 100,
-        "llm agent": 200,
-        "llm agents": 200,
-        "language agent": 200,
-        "language agents": 200,
-        "agentic": 200,
-        "tool use": 200,
-        "tool-use": 200,
-        "tool calling": 200,
         "multi-agent": 200,
         "autonomous agent": 200,
         "autonomous agents": 200,
@@ -21390,30 +21372,29 @@
         "scientific discovery": 200,
         "scientific agent": 200,
         "scientific agents": 200,
-        "autonomous discovery": 200
+        "autonomous discovery": 200,
+        "autonomous research": 200,
+        "research agent": 200,
+        "research agents": 200,
+        "biomedical ai": 200,
+        "embodied agent": 200,
+        "embodied agents": 200,
+        "vision-language-action": 200,
+        "robot learning": 200,
+        "visual tracking": 200,
+        "panoptic segmentation": 200,
+        "llm agent": 300,
+        "llm agents": 300,
+        "language agent": 300,
+        "language agents": 300,
+        "agentic": 300,
+        "tool use": 300,
+        "tool calling": 300
       }
     },
     "NeurIPS.cc/2026/Conference": {
-      "next_term": "autonomous research",
+      "next_term": "multi-agent",
       "offsets": {
-        "autonomous research": 100,
-        "research agent": 100,
-        "research agents": 100,
-        "biomedical ai": 100,
-        "embodied agent": 100,
-        "embodied agents": 100,
-        "vision-language-action": 100,
-        "robot learning": 100,
-        "visual tracking": 100,
-        "panoptic segmentation": 100,
-        "llm agent": 200,
-        "llm agents": 200,
-        "language agent": 200,
-        "language agents": 200,
-        "agentic": 200,
-        "tool use": 200,
-        "tool-use": 200,
-        "tool calling": 200,
         "multi-agent": 200,
         "autonomous agent": 200,
         "autonomous agents": 200,
@@ -21460,30 +21441,30 @@
         "scientific discovery": 200,
         "scientific agent": 200,
         "scientific agents": 200,
-        "autonomous discovery": 200
+        "autonomous discovery": 200,
+        "autonomous research": 200,
+        "research agent": 200,
+        "research agents": 200,
+        "biomedical ai": 200,
+        "embodied agent": 200,
+        "embodied agents": 200,
+        "vision-language-action": 200,
+        "robot learning": 200,
+        "visual tracking": 200,
+        "panoptic segmentation": 200,
+        "llm agent": 300,
+        "llm agents": 300,
+        "language agent": 300,
+        "language agents": 300,
+        "agentic": 300,
+        "tool use": 300,
+        "tool-use": 300,
+        "tool calling": 300
       }
     },
     "ICLR.cc/2025/Conference": {
-      "next_term": "autonomous research",
+      "next_term": "multi-agent",
       "offsets": {
-        "autonomous research": 100,
-        "research agent": 100,
-        "research agents": 100,
-        "biomedical ai": 100,
-        "embodied agent": 100,
-        "embodied agents": 100,
-        "vision-language-action": 100,
-        "robot learning": 100,
-        "visual tracking": 100,
-        "panoptic segmentation": 100,
-        "llm agent": 200,
-        "llm agents": 200,
-        "language agent": 200,
-        "language agents": 200,
-        "agentic": 200,
-        "tool use": 200,
-        "tool-use": 200,
-        "tool calling": 200,
         "multi-agent": 200,
         "autonomous agent": 200,
         "autonomous agents": 200,
@@ -21530,25 +21511,93 @@
         "scientific discovery": 200,
         "scientific agent": 200,
         "scientific agents": 200,
-        "autonomous discovery": 200
+        "autonomous discovery": 200,
+        "autonomous research": 200,
+        "research agent": 200,
+        "research agents": 200,
+        "biomedical ai": 200,
+        "embodied agent": 200,
+        "embodied agents": 200,
+        "robot learning": 200,
+        "visual tracking": 200,
+        "panoptic segmentation": 200,
+        "llm agent": 300,
+        "llm agents": 300,
+        "language agent": 300,
+        "language agents": 300,
+        "agentic": 300,
+        "tool use": 300,
+        "tool calling": 300
       }
     },
     "ICML.cc/2025/Conference": {
-      "next_term": "autonomous research",
+      "next_term": "multi-agent",
       "offsets": {
-        "autonomous research": 100,
-        "research agent": 100,
-        "research agents": 100,
-        "biomedical ai": 100,
-        "embodied agent": 100,
-        "embodied agents": 100,
-        "robot learning": 100,
-        "visual tracking": 100,
-        "panoptic segmentation": 100,
-        "llm agent": 200,
-        "llm agents": 200,
-        "language agent": 200,
-        "language agents": 200,
+        "multi-agent": 200,
+        "autonomous agent": 200,
+        "autonomous agents": 200,
+        "ai agent": 200,
+        "ai agents": 200,
+        "agent reliability": 200,
+        "theory of agents": 200,
+        "self evolving": 200,
+        "self improving": 200,
+        "agent evolution": 200,
+        "candidate selection": 200,
+        "minimax regret": 200,
+        "best arm identification": 200,
+        "best-arm identification": 200,
+        "safe policy improvement": 200,
+        "heuristic evolution": 200,
+        "complementary heuristics": 200,
+        "uncertainty quantification": 200,
+        "uncertainty aware": 200,
+        "value of information": 200,
+        "value of computation": 200,
+        "value of steering": 200,
+        "optimal stopping": 200,
+        "adaptive stopping": 200,
+        "stopping rule": 200,
+        "sequential testing": 200,
+        "confidence sequence": 200,
+        "conformal": 200,
+        "calibration": 200,
+        "test-time scaling": 200,
+        "test time scaling": 200,
+        "adaptive computation": 200,
+        "reasoning budget": 200,
+        "compute budget": 200,
+        "budget aware": 200,
+        "reasoning tokens": 200,
+        "multi-hop reasoning": 200,
+        "deep research": 200,
+        "ai for science": 200,
+        "ai scientist": 200,
+        "ai co-scientist": 200,
+        "scientific discovery": 200,
+        "scientific agent": 200,
+        "scientific agents": 200,
+        "autonomous discovery": 200,
+        "autonomous research": 200,
+        "research agent": 200,
+        "research agents": 200,
+        "biomedical ai": 200,
+        "embodied agent": 200,
+        "embodied agents": 200,
+        "robot learning": 200,
+        "visual tracking": 200,
+        "panoptic segmentation": 200,
+        "llm agent": 300,
+        "llm agents": 300,
+        "language agent": 300,
+        "language agents": 300,
+        "tool use": 300,
+        "tool calling": 300
+      }
+    },
+    "NeurIPS.cc/2025/Conference": {
+      "next_term": "tool use",
+      "offsets": {
         "tool use": 200,
         "tool calling": 200,
         "multi-agent": 200,
@@ -21595,86 +21644,32 @@
         "scientific discovery": 200,
         "scientific agent": 200,
         "scientific agents": 200,
-        "autonomous discovery": 200
-      }
-    },
-    "NeurIPS.cc/2025/Conference": {
-      "next_term": "scientific agent",
-      "offsets": {
-        "scientific agent": 100,
-        "scientific agents": 100,
-        "autonomous discovery": 100,
-        "autonomous research": 100,
-        "research agent": 100,
-        "research agents": 100,
-        "biomedical ai": 100,
-        "embodied agent": 100,
-        "embodied agents": 100,
-        "vision-language-action": 100,
-        "robot learning": 100,
-        "visual tracking": 100,
-        "panoptic segmentation": 100,
-        "llm agent": 200,
-        "llm agents": 200,
-        "language agent": 200,
-        "language agents": 200,
-        "agentic": 200,
-        "tool use": 200,
-        "tool calling": 200,
-        "multi-agent": 200,
-        "autonomous agent": 200,
-        "autonomous agents": 200,
-        "ai agent": 200,
-        "ai agents": 200,
-        "agent reliability": 200,
-        "theory of agents": 200,
-        "self evolving": 200,
-        "self improving": 200,
-        "agent evolution": 200,
-        "candidate selection": 200,
-        "minimax regret": 200,
-        "best arm identification": 200,
-        "best-arm identification": 200,
-        "safe policy improvement": 200,
-        "heuristic evolution": 200,
-        "complementary heuristics": 200,
-        "uncertainty quantification": 200,
-        "uncertainty aware": 200,
-        "value of information": 200,
-        "value of computation": 200,
-        "value of steering": 200,
-        "optimal stopping": 200,
-        "adaptive stopping": 200,
-        "stopping rule": 200,
-        "sequential testing": 200,
-        "confidence sequence": 200,
-        "conformal": 200,
-        "calibration": 200,
-        "test-time scaling": 200,
-        "test time scaling": 200,
-        "adaptive computation": 200,
-        "reasoning budget": 200,
-        "compute budget": 200,
-        "budget aware": 200,
-        "reasoning tokens": 200,
-        "multi-hop reasoning": 200,
-        "deep research": 200,
-        "ai for science": 200,
-        "ai scientist": 200,
-        "ai co-scientist": 200,
-        "scientific discovery": 200
+        "autonomous discovery": 200,
+        "autonomous research": 200,
+        "research agent": 200,
+        "research agents": 200,
+        "biomedical ai": 200,
+        "embodied agent": 200,
+        "embodied agents": 200,
+        "robot learning": 200,
+        "visual tracking": 200,
+        "panoptic segmentation": 200,
+        "llm agent": 300,
+        "llm agents": 300,
+        "language agent": 300,
+        "language agents": 300
       }
     },
     "arXiv": {
       "checked": {
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"multi-agent\" OR all:\"autonomous agent\" OR all:\"autonomous agents\" OR all:\"ai agent\" OR all:\"ai agents\" OR all:\"agent reliability\" OR all:\"theory of agents\" OR all:\"self-evolving\")": "2026-12-19T05:21:42+00:00",
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"self evolving\" OR all:\"self-improving\" OR all:\"self improving\" OR all:\"agent evolution\" OR all:\"self-evolution\" OR all:\"self-improvement\" OR all:\"candidate selection\" OR all:\"minimax regret\")": "2026-12-19T05:21:42+00:00",
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"best arm identification\" OR all:\"best-arm identification\" OR all:\"safe policy improvement\" OR all:\"heuristic evolution\" OR all:\"complementary heuristics\" OR all:\"uncertainty quantification\" OR all:\"uncertainty-aware\" OR all:\"uncertainty aware\")": "2026-12-19T05:21:42+00:00",
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"value of information\" OR all:\"value of computation\" OR all:\"value of steering\" OR all:\"optimal stopping\" OR all:\"adaptive stopping\" OR all:\"stopping rule\" OR all:\"sequential testing\" OR all:\"confidence sequence\")": "2026-12-19T05:21:42+00:00",
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"conformal\" OR all:\"metareasoning\" OR all:\"calibration\" OR all:\"test-time scaling\" OR all:\"test time scaling\" OR all:\"adaptive computation\" OR all:\"reasoning budget\" OR all:\"compute budget\")": "2026-12-19T05:21:42+00:00",
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"budget-aware\" OR all:\"budget aware\" OR all:\"reasoning tokens\" OR all:\"tool-augmented\" OR all:\"multi-hop reasoning\" OR all:\"deep research\" OR all:\"ai for science\" OR all:\"ai scientist\")": "2026-12-19T05:21:42+00:00",
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"ai co-scientist\" OR all:\"scientific discovery\" OR all:\"scientific agent\" OR all:\"scientific agents\" OR all:\"autonomous discovery\" OR all:\"autonomous research\" OR all:\"research agent\" OR all:\"research agents\")": "2026-12-19T05:21:42+00:00",
-        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"biomedical ai\" OR all:\"embodied agent\" OR all:\"embodied agents\" OR all:\"vision-language-action\" OR all:\"robot learning\" OR all:\"visual tracking\" OR all:\"panoptic segmentation\")": "2026-12-19T05:21:42+00:00"
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"multi-agent\" OR all:\"autonomous agent\" OR all:\"autonomous agents\" OR all:\"ai agent\" OR all:\"ai agents\" OR all:\"agent reliability\" OR all:\"theory of agents\" OR all:\"self-evolving\")": "2026-12-20T05:11:33+00:00",
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"self evolving\" OR all:\"self-improving\" OR all:\"self improving\" OR all:\"agent evolution\" OR all:\"self-evolution\" OR all:\"self-improvement\" OR all:\"candidate selection\" OR all:\"minimax regret\")": "2026-12-20T05:11:33+00:00",
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"best arm identification\" OR all:\"best-arm identification\" OR all:\"safe policy improvement\" OR all:\"heuristic evolution\" OR all:\"complementary heuristics\" OR all:\"uncertainty quantification\" OR all:\"uncertainty-aware\" OR all:\"uncertainty aware\")": "2026-12-20T05:11:33+00:00",
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"value of information\" OR all:\"value of computation\" OR all:\"value of steering\" OR all:\"optimal stopping\" OR all:\"adaptive stopping\" OR all:\"stopping rule\" OR all:\"sequential testing\" OR all:\"confidence sequence\")": "2026-12-20T05:11:33+00:00",
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"conformal\" OR all:\"metareasoning\" OR all:\"calibration\" OR all:\"test-time scaling\" OR all:\"test time scaling\" OR all:\"adaptive computation\" OR all:\"reasoning budget\" OR all:\"compute budget\")": "2026-12-20T05:11:33+00:00",
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"budget-aware\" OR all:\"budget aware\" OR all:\"reasoning tokens\" OR all:\"tool-augmented\" OR all:\"multi-hop reasoning\" OR all:\"deep research\" OR all:\"ai for science\" OR all:\"ai scientist\")": "2026-12-20T05:11:33+00:00",
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"ai co-scientist\" OR all:\"scientific discovery\" OR all:\"scientific agent\" OR all:\"scientific agents\" OR all:\"autonomous discovery\" OR all:\"autonomous research\" OR all:\"research agent\" OR all:\"research agents\")": "2026-12-20T05:11:33+00:00",
+        "(cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (all:\"biomedical ai\" OR all:\"embodied agent\" OR all:\"embodied agents\" OR all:\"vision-language-action\" OR all:\"robot learning\" OR all:\"visual tracking\" OR all:\"panoptic segmentation\")": "2026-12-20T05:11:33+00:00"
       }
     }
   }
