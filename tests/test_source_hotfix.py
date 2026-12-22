@@ -141,8 +141,8 @@ class ArxivHotfixTests(unittest.TestCase):
         with patch('radar.collect.now_iso', return_value='2026-10-11T00:00:00+00:00'):
             result = arxiv(h, CFG, SINCE, cursor=cursor)
         # The Oct 1 feed is outside the overlap of every previously scanned batch.
-        self.assertEqual([p['search_query'] for _, p in h.calls[:len(previous)]], previous)
-        extra = {p['search_query'] for _, p in h.calls[len(previous):]}
+        self.assertEqual([p['search_query'] for _, p in h.calls[-len(previous):]], previous)
+        extra = {p['search_query'] for _, p in h.calls[:-len(previous)]}
         self.assertTrue(set(previous).isdisjoint(extra))
         self.assertTrue(any('cat:cs.IT' in q and 'cat:math.IT' in q and 'mutual information' in q
                             for q in extra))
@@ -181,6 +181,63 @@ class ArxivHotfixTests(unittest.TestCase):
             second = arxiv(h, c, since, cursor=first.cursor)
         self.assertEqual(second.records, [])
         self.assertTrue(all(p['start'] == 0 for _, p in h.calls))
+
+    def test_shared_page_limit_rotates_to_pending_query_without_claiming_success(self):
+        c = config(["a", "b", "c"])
+        c["sources"]["arxiv"].update(query_batch_size=1, max_requests=2)
+        h = FakeHTTP(lambda u, params: feed())
+        first = arxiv(h, c, SINCE)
+        self.assertEqual(len(h.calls), 2)
+        self.assertFalse(first.complete)
+        self.assertFalse(first.failed)
+        self.assertIn('all:"c"', first.cursor["next_query"])
+        second = arxiv(h, c, SINCE, cursor=first.cursor)
+        self.assertEqual(h.calls[2][1]["search_query"], first.cursor["next_query"])
+        self.assertIn('all:"b"', second.cursor["next_query"])
+
+    def test_rescan_head_then_resume_only_if_old_tail_overlaps(self):
+        c = config()
+        c["sources"]["arxiv"]["page_size"] = 2
+        c["fetch"]["max_pages"] = 4
+        def callback(url, params):
+            day = 20 - params["start"]
+            page = feed(2, total=12, stamp=f"2026-10-{day - 1:02d}T00:00:00Z")
+            return page.replace(f"2026-10-{day - 1:02d}".encode(), f"2026-10-{day:02d}".encode(), 2)
+        with patch("radar.collect.now_iso", return_value="2026-10-29T00:00:00+00:00"):
+            first = arxiv(FakeHTTP(callback), c, SINCE)
+        self.assertFalse(first.complete)
+        self.assertEqual(next(iter(first.cursor["pending"].values()))["offset"], 8)
+        self.assertFalse(first.cursor["checked"])
+        h = FakeHTTP(callback)
+        second = arxiv(h, c, SINCE, cursor=first.cursor)
+        self.assertEqual([p["start"] for _, p in h.calls], [0, 6, 8, 10])
+        self.assertTrue(second.complete)
+        self.assertFalse(second.cursor["pending"])
+
+        def moved(url, params):
+            if params["start"] == 6:
+                return feed(2, total=12, stamp="2026-10-11T00:00:00Z")
+            return callback(url, params)
+        h = FakeHTTP(moved)
+        third = arxiv(h, c, SINCE, cursor=first.cursor)
+        self.assertEqual([p["start"] for _, p in h.calls], [0, 6, 2, 4])
+        self.assertFalse(third.complete)
+        self.assertFalse(third.cursor["checked"])
+
+    def test_rate_limit_preserves_failed_batch_priority_and_error(self):
+        c = config(["prior", "interrupted", "last"])
+        c["sources"]["arxiv"]["query_batch_size"] = 1
+        def fail(url, params):
+            if 'all:"interrupted"' in params["search_query"]:
+                raise http_error(429)
+            return feed()
+        first = arxiv(FakeHTTP(fail), c, SINCE)
+        self.assertTrue(first.failed)
+        self.assertIn('all:"interrupted"', first.cursor["next_query"])
+        h = FakeHTTP(lambda u, params: feed())
+        second = arxiv(h, c, SINCE, cursor=first.cursor)
+        self.assertEqual(h.calls[0][1]["search_query"], first.cursor["next_query"])
+        self.assertTrue(second.complete)
 
     def test_successful_batch_survives_another_failure(self):
         c = config([f'term {n}' for n in range(9)])

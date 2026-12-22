@@ -50,7 +50,7 @@ def retry_after_seconds(value: str) -> float:
 
 class HTTP:
     """Serial, per-host throttled requests; no CAPTCHA/paywall bypass."""
-    search_intervals = {"export.arxiv.org": 5.0, "api2.openreview.net": 4.0}
+    search_intervals = {"export.arxiv.org": 7.0, "api2.openreview.net": 4.0}
 
     def __init__(self, config: dict):
         self.config = config
@@ -219,8 +219,21 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
     batches = arxiv_batches(cfg, batch_size)
     # One broad query can hit max_pages for weeks. Keep independent progress for
     # exactly matching, fully scanned queries without advancing the source watermark.
-    prior_checks = (cursor or {}).get("checked", {})
+    cursor = cursor or {}
+    prior_checks = cursor.get("checked", {})
     checked = {q: prior_checks[q] for q, _, _ in batches if q in prior_checks}
+    pending = {q: cursor["pending"][q] for q, _, _ in batches if q in cursor.get("pending", {})}
+    # Resume an interrupted rotation before polling the same busy queries again.
+    resume = cursor.get("next_query")
+    if resume:
+        first = next((i for i, batch in enumerate(batches) if batch[0] == resume), 0)
+        batches = batches[first:] + batches[:first]
+    elif checked:
+        # New category scopes have no history and can otherwise starve behind a large AI query.
+        batches.sort(key=lambda batch: not (batch[2] and batch[0] not in checked))
+    budget = max(1, int(source.get("max_requests", max_pages * len(batches))))
+    pages = 0
+    next_query = None
     started = now_iso()
     result = Result()
     rows: dict[str, dict] = {}
@@ -230,7 +243,12 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
     # Avoid issuing every batch against an API that is consistently unavailable.
     consecutive_errors = 0
     for index, (query, size, expanded) in enumerate(batches, 1):
+        if pages >= budget:
+            result.complete = False
+            next_query = next_query or query
+            break
         if consecutive_errors >= 2:
+            next_query = query
             result.complete = False
             warnings.append(f"连续两个批次请求失败；本次停止其余 {len(batches) - index + 1} 个批次，保留时间水位")
             break
@@ -248,28 +266,50 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
         start = 0
         batch_failed = False
         rate_limited = False
-        for _ in range(max_pages):
+        # A capped scan covers a continuous prefix of lastUpdatedDate results.
+        # Re-read the overlap at the head. Only skip the middle if a page near the
+        # old tail still overlaps it in time, despite insertions or removals.
+        checkpoint = pending.get(query)
+        if checkpoint:
+            cutoff = min(cutoff, checkpoint["cutoff"])
+            overlap_start = datetime.fromisoformat(checkpoint["started"]) - timedelta(days=cfg["fetch"]["overlap_days"])
+        jump = None
+        oldest = ""
+        for _ in range(min(max_pages, budget - pages)):
             try:
+                pages += 1
                 response = http.get("https://export.arxiv.org/api/query", params={
                     "search_query": query, "start": start, "max_results": page_size,
                     "sortBy": "lastUpdatedDate", "sortOrder": "descending"})
                 records, total = parse_feed(response.content, "arXiv", "arXiv", True)
+                if jump is not None:
+                    first_stamp = (records[0]["updated_at"] or records[0]["published_at"]) if records else ""
+                    if first_stamp <= checkpoint["oldest"]:
+                        start = jump  # The tail moved. Resume sequentially, never skip a gap.
+                        jump = checkpoint = None
+                        continue
+                    jump = checkpoint = None
                 if not records and start < total:
                     raise ValueError("arXiv returned an empty page before totalResults was reached")
                 for record in records:
                     stamp = record["updated_at"] or record["published_at"]
                     if stamp >= cutoff:
                         key = record.get("arxiv_id") or record["url"]
-                        prior = rows.get(key)
-                        if prior is None or stamp > (prior["updated_at"] or prior["published_at"]):
+                        existing = rows.get(key)
+                        if existing is None or stamp > (existing["updated_at"] or existing["published_at"]):
                             rows[key] = record
                 start += len(records)
                 if not records or start >= total:
                     reached_end = True
                     break
-                if min(r["updated_at"] or r["published_at"] for r in records) < cutoff:
+                oldest = min(r["updated_at"] or r["published_at"] for r in records)
+                if oldest < cutoff:
                     reached_end = True
                     break
+                if checkpoint and oldest < overlap_start.isoformat(timespec="seconds"):
+                    probe = checkpoint["offset"] - page_size
+                    if start < probe < total:
+                        jump, start = start, probe
             except (requests.RequestException, ValueError, RuntimeError, ET.ParseError) as exc:
                 errors += 1
                 batch_failed = True
@@ -283,16 +323,25 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
             consecutive_errors = 0
         if reached_end:
             checked[query] = started
+            pending.pop(query, None)
         else:
             result.complete = False
-            if not batch_failed:
+            if oldest and (not checkpoint or oldest < checkpoint["oldest"]):
+                pending[query] = dict(started=started, oldest=oldest, cutoff=cutoff,
+                                      offset=jump if jump is not None else start)
+            if pages >= budget:
+                next_query = query
+            elif not batch_failed:
                 warnings.append(f"批次 {index} 达到分页上限；保留时间水位")
         if rate_limited:
+            next_query = query
             warnings.append("arXiv 持续限流，本次停止请求，保留未完成批次的时间水位")
             break
     # Keep completed keys even after a full scan to avoid re-bootstrapping new scopes.
-    if checked:
-        result.cursor = {"checked": checked}
+    if pages >= budget and not result.complete and next_query:
+        warnings.append(f"已用完 {budget} 页检索预算，下次从未完成的批次继续")
+    if checked or pending or next_query:
+        result.cursor = {"checked": checked, "pending": pending, "next_query": next_query}
     result.records = list(rows.values())
     result.failed = errors > 0
     result.note = (f"分批检索 {requested}/{len(batches)}，每批最多 {batch_size} 个词，每页最多 {page_size} 条。"

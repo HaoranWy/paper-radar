@@ -107,7 +107,8 @@ sources:
   arxiv:
     enabled: true
     categories: [cs.AI, cs.CL, cs.LG, stat.ML, cs.CV, cs.RO]
-    page_size: 200
+    page_size: 100
+    max_requests: 52  # 所有批次共享，达到上限时保存进度，下一次优先续查。
   journals:
     - {name: Nature, family: Nature, issn: "0028-0836", rss: "https://www.nature.com/nature.rss"}
     - {name: Nature Machine Intelligence, family: Nature, issn: "2522-5839", rss: "https://www.nature.com/natmachintell.rss"}

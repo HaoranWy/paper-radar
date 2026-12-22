@@ -102,7 +102,7 @@ GitHub 官方明确说明：定时工作流可能延迟，繁忙时可能被丢�
 
 | 来源 | 采集方式 | 默认范围与边界 |
 |---|---|---|
-| arXiv | 官方 Atom API | cs.AI / cs.CL / cs.LG / stat.ML / cs.CV / cs.RO，理论方向另含 cs.IT / math.IT / cs.GT，按主题查询、最近修改时间排序，单连接且请求间隔至少 5 秒 |
+| arXiv | 官方 Atom API | cs.AI / cs.CL / cs.LG / stat.ML / cs.CV / cs.RO，理论方向另含 cs.IT / math.IT / cs.GT，按主题查询、最近修改时间排序，单连接且请求间隔至少 7 秒 |
 | Nature 系列 | 官方 RSS + Crossref 增量 | Nature、Nature Machine Intelligence、Nature Computational Science、Nature Communications |
 | Science 系列 | 官方 RSS + Crossref 增量 | Science、Science Advances、Science Robotics |
 | OpenReview | API v2 公共已录用集合 | ICLR、ICML、NeurIPS；当前年和前一年，**只接受精确匹配的正式 venueid**，不把公开投稿当录用 |
@@ -114,7 +114,9 @@ GitHub 官方明确说明：定时工作流可能延迟，繁忙时可能被丢�
 
 arXiv 按查询批次保存进度。如果某一批达到分页上限或请求失败，已查完的批次下次只需回看上次成功时间前 7 天以来的记录。未完成的批次保留原来的采集范围。所有批次都完成后，才会更新整个来源的成功时间。
 
-arXiv 和 OpenReview 请求分别至少间隔 5 秒和 4 秒。收到 HTTP 429 后，默认等待 30 秒、60 秒再重试。若服务器要求更久，则按 `Retry-After` 等待。等待超过 120 秒或超出本次检索预算时停止重试并报告失败。
+arXiv 每批最多 30 页、所有批次每次合计最多 52 页（`sources.arxiv.max_requests`），每页最多 100 条。已知未完成的批次轮到下一次优先查询。新分类优先回填。大批次会保留已覆盖的时间范围和分页位置，下次先回看最新记录，再检查旧分页位置是否仍与已覆盖范围重叠。无法确认衔接时退回连续翻页。用完预算时标为部分完成，实际请求失败仍会触发来源告警。
+
+arXiv 和 OpenReview 请求分别至少间隔 7 秒和 4 秒。收到 HTTP 429 后，默认等待 30 秒、60 秒再重试。若服务器要求更久，则按 `Retry-After` 等待。等待超过 120 秒或超出本次检索预算时停止重试并报告失败。
 
 OpenReview 的 `/notes` 返回 401 或 403 时，采集器会改用公开的 `/notes/search`，每个关键词轮流查一页。每个会场每次最多查 18 页（`sources.openreview.search_max_requests`），经过 90 秒（`search_budget_seconds`）后停止发起新一页查询，已发出的请求可继续完成。采集器在 `data/state.json` 中按会场保存下一关键词和各词的分页位置。降级检索标记为 `partial`，保留上次完整采集时间。检索请求失败仍会触发 `source-health` 告警。
 
