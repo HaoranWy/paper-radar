@@ -23,6 +23,8 @@ UPLOAD_PATHS = (
     'config.yaml', 'overrides.yaml', 'requirements.txt', 'run.py',
     'deploy_github.py', 'radar/__init__.py', 'radar/collect.py', 'radar/reading.py', 'radar/core.py', 'radar/archive.py',
     'radar/trends.py', 'radar/page.py', 'tests/test_trends.py', 'tests/test_page.py',
+    'radar/insights.py', 'tests/test_insights.py', 'tests/test_research.py',
+    'web/reader.js', 'web/reader.css', 'web/research.js', 'web/research.css', 'web/theory.json', 'web/guides.json',
     'web/index.html', 'web/style.css', 'web/app.js', 'tests/test_radar.py',
     'tests/test_deploy.py', 'tests/test_reading.py', 'tests/test_archive.py', 'tests/test_source_hotfix.py', 'data/state.json', 'data/preview.json',
     'deploy/README.md', 'preview.html', 'TEST_REPORT.json', 'DEPLOY_TEST_REPORT.json',

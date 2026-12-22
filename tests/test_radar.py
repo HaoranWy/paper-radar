@@ -1,5 +1,6 @@
 import copy
 import json
+from shutil import copytree
 import tempfile
 import unittest
 from pathlib import Path
@@ -128,8 +129,8 @@ class BuildTests(unittest.TestCase):
         s.ingest([r],'2026-01-03')
         next(iter(s.papers.values()))['abstract']='</script><script>alert(1)</script>'
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);(root/'web').mkdir()
-            for f in ['index.html','style.css','app.js']:(root/'web'/f).write_text((ROOT/'web'/f).read_text())
+            root=Path(tmp)
+            copytree(ROOT/'web',root/'web')
             with patch.object(run,'ROOT',root):out=run.build_site(s,CFG,{'sources':{}})
             h=out.read_text()
             self.assertNotIn('</script><script>alert(1)</script>',h)

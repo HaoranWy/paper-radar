@@ -17,6 +17,12 @@
   <button data-view="reports" class="nav-item" aria-label="顶级公司的研究报告"><span>▥</span><span class="nav-label"><i>顶级</i>公司研究报告</span> <b id="nav-reports">/*__REPORTS__*/</b></button>
   <button data-view="blogs" class="nav-item" aria-label="顶级大牛的博客"><span>✎</span><span class="nav-label"><i>顶级</i>大牛博客</span> <b id="nav-blogs">/*__BLOGS__*/</b></button>
   </div>
+  <div class="research-nav" aria-label="研究工具">
+   <button data-view="cross" class="nav-item">交叉热点</button>
+   <button data-view="evolution" class="nav-item">趋势演化</button>
+   <button data-view="theory" class="nav-item">理论体系</button>
+   <button data-view="reading" class="nav-item">精读笔记</button>
+  </div>
   <div class="secondary-nav">
   <a href="#trends" class="nav-item trends-link"><span>↗</span>研究热点</a>
   <button data-view="preprint" class="nav-item"><span>◇</span>最新预印本</button>
@@ -48,12 +54,14 @@
    <button id="expand-trends" aria-expanded="false">展开全部 ↓</button>
   </div>
   <div id="trend-grid"></div>
+  <div class="trend-links"><a href="#cross">交叉研究热点 ↗</a><a href="#evolution">查看 90 天演化图 ↗</a><a href="#theory">学习相关理论 ↗</a><a href="#reading">精读与笔记 ↗</a></div>
   <details class="trend-help"><summary>热点如何计算？</summary>
    按标题和摘要中的关键词归类，每个方向内按本期篇数排序，同数时增量大的优先。右侧数字为较前一等长周期增减的篇数。点击主题可查看本期论文。<br>
    取最近一周内有论文的最后一个完整 UTC 日为截止日，按预印本与正式发表中较早的确切日期统计。每篇论文在同一专题只计一次，可跨专题。本期不足两篇的专题不展示。<br>
    范围限本站当前可检索的论文，来源延迟和回填会影响结果。未使用大模型，篇数不代表论文质量。
   </details>
  </section>
+ <section id="research-panel" hidden></section>
  <section class="feed-header" id="results"><div><h2 id="view-title">论文动态</h2><p id="view-help">先看与你的研究相关的，再看来源。</p></div><span id="result-count"></span></section>
  <div id="trend-selection" hidden><button id="reset-trend" title="清除热点筛选"></button><a href="#trends">返回热点 ↑</a></div>
  <div id="load-status" hidden><span role="status" id="load-message"></span> <button class="button" id="retry" hidden>重新加载</button></div>
@@ -65,6 +73,18 @@
   <select id="date-field" aria-label="筛选日期类型"><option value="record_changed_at">按收录 / 记录更新</option><option value="published_at">按发布日期</option></select>
   <select id="sort" aria-label="排序"><option value="relevance">相关度优先</option><option value="new">收录更新优先</option><option value="published">发布时间优先</option></select>
  </section>
+ <details id="precision" hidden>
+  <summary>精确筛选 <span id="precision-badge"></span></summary>
+  <div class="precise-fields">
+   <label>快速定位<select id="focus"><option value="">不限研究问题</option><option value="confidence">模型置信度</option><option value="cmi">条件互信息</option><option value="agent">智能体 Agent</option></select></label>
+   <label>附加研究方向<select id="also-topic"></select></label>
+   <label>搜索范围<select id="scope"><option value="any">全部字段</option><option value="title">仅标题</option><option value="abstract">标题和摘要</option></select></label>
+   <label>同时包含<input id="include" placeholder="例如 agent, regret"></label>
+   <label>排除词组<input id="exclude" placeholder="多个词组用逗号分隔"></label>
+   <button class="button" id="reset-precision">重置精确筛选</button>
+  </div>
+  <p id="precision-help"></p>
+ </details>
  <div class="chips" id="topic-chips" aria-label="研究主题"></div>
  <section id="papers" class="paper-list" aria-live="polite">/*__CARDS__*/</section>
  <div class="load-area"><button id="load-more" class="button">加载更多</button></div>
@@ -73,5 +93,6 @@
 </div>
 <dialog id="health-dialog"><div class="dialog-head"><div><div class="eyebrow">SOURCE HEALTH</div><h2>每个来源，都有状态。</h2></div><button id="close-health" class="close" aria-label="关闭">×</button></div><p class="dialog-desc">“页面构建成功”不代表全部来源抓取成功。时间水位仅在完整抓取后前移；失败时保留旧记录。</p><div id="health-list"></div><p class="dialog-desc">PMLR / CVF 默认按标题初筛，可能漏掉仅在摘要中命中主题的论文。可在配置中关闭初筛，分批读取全部摘要。</p></dialog>
 <div id="toast" role="status"></div>
+<div id="compare-bar" role="region" aria-label="论文对照" hidden></div>
 <script>/*__DATA__*/</script><script>/*__APP__*/</script>
 </body></html>

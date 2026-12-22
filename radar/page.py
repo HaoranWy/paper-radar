@@ -7,7 +7,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from .core import READING_TYPES, safe_url
+from .core import READING_TYPES, norm, safe_url
 
 
 def compact(value) -> str:
@@ -47,11 +47,31 @@ def write_parts(out: Path, remaining: list[dict]) -> list[dict]:
     return parts
 
 
-def publish(root: Path, payload: dict) -> Path:
+def index_concepts(items: list[dict], theory: list[dict]) -> None:
+    """Use the same whole-phrase index for the glossary and its reading list."""
+    aliases = {entry["id"]: tuple(f" {norm(term)} " for term in entry["terms"]) for entry in theory}
+    for p in items:
+        text = f" {norm(p['title'])}  {norm(p.get('abstract') or '')} "
+        p["concepts"] = [key for key, terms in aliases.items() if any(t in text for t in terms)]
+
+
+def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
     out = root / "site"
     out.mkdir(exist_ok=True)
     meta = payload["meta"]
     items = payload["papers"]
+    web = root / "web"
+    theory = json.loads((web / "theory.json").read_text(encoding="utf-8"))
+    guides = json.loads((web / "guides.json").read_text(encoding="utf-8"))
+    guide_ids = {article["id"] for group in guides for article in group["pair"]}
+    # Keep editorial examples readable if they age out of the public search quota.
+    # Never feed these extra records into aggregate statistics or search results.
+    references = []
+    if archive and meta["mode"] != "preview":
+        for key in sorted(guide_ids.difference(p["id"] for p in items)):
+            if key in archive:
+                references.append({k: v for k, v in archive[key].items() if k not in {"records", "aliases"}})
+    index_concepts(items + references, theory)
     papers = [p for p in items if p["document_type"] not in READING_TYPES]
     reports = [p for p in items if p["document_type"] == "company_report"]
     blogs = [p for p in items if p["document_type"] == "expert_blog"]
@@ -72,19 +92,25 @@ def publish(root: Path, payload: dict) -> Path:
             for group in window["groups"]:
                 for row in group["rows"]:
                     ids.update(row["ids"][:2])
+        ids.update(guide_ids)
+        for signal in payload["insights"]["series"]:
+            ids.update(signal["ids"][:2])
         initial = [p for p in items if p["id"] in ids]
         # Reading sections fit in the first part. Newest papers follow immediately.
         remaining = [p for p in reports + blogs + papers if p["id"] not in ids]
-    bootstrap = dict(payload, papers=initial, counts=counts, parts=write_parts(out, remaining))
+    bootstrap = dict(payload, papers=initial, counts=counts, parts=write_parts(out, remaining),
+                     theory=theory, guides=guides, references=references)
     packed = compact(bootstrap).replace("<", "\\u003c").replace(">", "\\u003e")
     packed = packed.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    web = root / "web"
+    def bundle(*files: str) -> str:
+        return "\n".join((web / file).read_text(encoding="utf-8") for file in files)
+
     last = meta["last_run"]
     updated = last.get("checked_at" if meta["mode"] == "preview" else "finished_at", "")
     values = {
-        "STYLE": (web / "style.css").read_text(encoding="utf-8"),
+        "STYLE": bundle("style.css", "research.css", "reader.css"),
         "DATA": "window.PAPER_DATA=" + packed + ";",
-        "APP": (web / "app.js").read_text(encoding="utf-8"),
+        "APP": bundle("app.js").replace("/*__MODULES__*/", bundle("research.js", "reader.js")),
         "CARDS": fallback_cards(ranked),
         "UPDATED": escape(updated[:10] or "暂无记录"),
         "SUBTITLE": escape(meta["subtitle"]),

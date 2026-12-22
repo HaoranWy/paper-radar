@@ -1,0 +1,748 @@
+[
+  {
+    "id": "entropy",
+    "group": "信息论",
+    "name": "香农熵",
+    "english": "Shannon entropy",
+    "terms": [
+      "shannon entropy",
+      "entropy",
+      "conditional entropy",
+      "predictive entropy",
+      "entropy regularization",
+      "entropy estimation",
+      "maximum entropy"
+    ],
+    "intuition": "猜一个结果有多难？概率越均匀，平均需要的提示就越多。",
+    "formula": "H(X) = −Σₓ p(x) log₂ p(x)",
+    "definition": "X 有 m 种可能取值，p(x) 是取到 x 的概率。零概率项计为 0，单位为比特。",
+    "theorem": "0 ≤ H(X) ≤ log₂ m。结果确定时取下界，所有结果等概率时取上界。",
+    "agent": "比较智能体选工具时的分布。高熵说明选择分散，是否选对还要看执行结果。",
+    "related": [
+      "mutual-information",
+      "kl",
+      "uncertainty"
+    ],
+    "quiz": {
+      "question": "四个工具各有四分之一的概率被选中，选择熵是多少？",
+      "choices": [
+        "1 比特",
+        "2 比特",
+        "4 比特"
+      ],
+      "correct": 1,
+      "explanation": "四种等概率结果达到熵的上界 log₂ 4 = 2。"
+    },
+    "source": {
+      "title": "MIT 6.441 · Entropy and divergence",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=17"
+    }
+  },
+  {
+    "id": "mutual-information",
+    "group": "信息论",
+    "name": "互信息",
+    "english": "Mutual information",
+    "terms": [
+      "mutual information",
+      "mutual information estimation",
+      "mutual information maximization",
+      "information gain"
+    ],
+    "intuition": "知道一个变量后，平均能少猜多少另一个变量？",
+    "formula": "I(X; Y) = H(X) − H(X | Y)",
+    "definition": "X、Y 是有限离散变量。H(X | Y) 是观察 Y 后对 X 的条件熵按 Y 取平均。",
+    "theorem": "互信息对称且非负，当且仅当 X 与 Y 独立时为 0。",
+    "agent": "估计工具返回值和任务成功之间的统计关联。单靠这种关联无法判断工具是否导致成功。",
+    "related": [
+      "entropy",
+      "conditional-mi",
+      "data-processing"
+    ],
+    "quiz": {
+      "question": "两次独立投掷公平硬币，已知第一次能提供多少关于第二次的信息？",
+      "choices": [
+        "0 比特",
+        "半比特",
+        "1 比特"
+      ],
+      "correct": 0,
+      "explanation": "第一次的结果不会改变第二次的概率分布。"
+    },
+    "source": {
+      "title": "MIT 6.441 · Mutual information",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=23"
+    }
+  },
+  {
+    "id": "conditional-mi",
+    "group": "信息论",
+    "name": "条件互信息",
+    "english": "Conditional mutual information",
+    "terms": [
+      "conditional mutual information",
+      "conditional information gain",
+      "conditional mutual information estimation"
+    ],
+    "intuition": "已有背景信息后，一条新证据还能增加多少信息？",
+    "formula": "I(X; Y | Z) = H(X | Z) − H(X | Y,Z)",
+    "definition": "对有限离散变量，Z 是已有背景，Y 是新增证据，X 是关心的目标。对所有背景取加权平均。",
+    "theorem": "由互信息链式法则，联合观察 Z 和 Y 提供的信息量，等于单看 Z 提供的信息量加上给定 Z 后 Y 的条件互信息。后者非负，可能比无条件互信息更大。",
+    "agent": "衡量已有检索记录下，第二个来源还能为答案提供多少信息。重复转载可能几乎没有增益。",
+    "related": [
+      "mutual-information",
+      "information-bottleneck",
+      "value-of-information"
+    ],
+    "quiz": {
+      "question": "如果第二次检索完全复制已有记录 Z，它对目标 X 的条件互信息是多少？",
+      "choices": [
+        "等于 X 的熵",
+        "等于 Z 的熵",
+        "恒为 0"
+      ],
+      "correct": 2,
+      "explanation": "给定 Z 后，复制出的证据已经确定，无法进一步降低条件熵。"
+    },
+    "source": {
+      "title": "MIT 6.441 · Conditional mutual information",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=27"
+    }
+  },
+  {
+    "id": "kl",
+    "group": "信息论",
+    "name": "KL 散度",
+    "english": "Kullback–Leibler divergence",
+    "terms": [
+      "kullback–leibler divergence",
+      "kl divergence",
+      "kl divergences",
+      "relative entropy",
+      "kl regularization",
+      "kl penalty",
+      "kl-regularized",
+      "kl-constrained",
+      "kullback leibler divergences"
+    ],
+    "intuition": "若真实结果服从 P，用 Q 预测时平均多付出多少对数损失？",
+    "formula": "Dₖₗ(P ∥ Q) = Σₓ P(x) log₂[P(x) / Q(x)]",
+    "definition": "P、Q 是同一有限集合上的分布。只计 P(x) > 0 的项，其中若有 Q(x) = 0，散度为正无穷。",
+    "theorem": "吉布斯不等式说明散度非负，恰在 P = Q 时为 0。交换两个分布通常会改变结果。",
+    "agent": "监测同一状态下新策略相对旧策略的动作分布变化。方向会决定哪类变化受到重罚。",
+    "related": [
+      "entropy",
+      "mutual-information",
+      "policy-improvement"
+    ],
+    "quiz": {
+      "question": "某个动作在 P 下可能发生，在 Q 下概率为 0。Dₖₗ(P ∥ Q) 为多少？",
+      "choices": [
+        "正无穷",
+        "0",
+        "1 比特"
+      ],
+      "correct": 0,
+      "explanation": "Q 排除了 P 下真实可能的结果，对应的对数损失无界。"
+    },
+    "source": {
+      "title": "MIT 6.441 · Entropy and divergence",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=16"
+    }
+  },
+  {
+    "id": "data-processing",
+    "group": "信息论",
+    "name": "数据处理不等式",
+    "english": "Data processing inequality",
+    "terms": [
+      "data processing inequality",
+      "data processing inequalities",
+      "strong data processing inequality"
+    ],
+    "intuition": "只靠加工已有记录，能凭空获得关于目标的新信息吗？",
+    "formula": "X → Y → Z  ⇒  I(X; Z) ≤ I(X; Y)",
+    "definition": "对有限离散变量，箭头表示给定记录 Y 后，加工结果 Z 与目标 X 条件独立。",
+    "theorem": "在这条马尔可夫链下，损失量恰好是给定 Z 后 X 与 Y 的条件互信息。若它为 0，加工保留了 Y 中与 X 有关的全部信息。",
+    "agent": "比较完整轨迹和轨迹摘要。摘要可能更方便决策，若还查询了外部工具，就要重新检查条件独立假设。",
+    "related": [
+      "conditional-mi",
+      "mutual-information",
+      "information-bottleneck"
+    ],
+    "quiz": {
+      "question": "哪一步可能让上述马尔可夫链条件失效？",
+      "choices": [
+        "给记录重新排序",
+        "额外读取含有目标线索的新数据库",
+        "把记录转成另一种无损格式"
+      ],
+      "correct": 1,
+      "explanation": "新数据库可能提供记录之外的证据，使 Z 在给定 Y 后仍依赖 X。"
+    },
+    "source": {
+      "title": "MIT 6.441 · Sufficient statistic and data-processing",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=31"
+    }
+  },
+  {
+    "id": "information-bottleneck",
+    "group": "信息论",
+    "name": "信息瓶颈",
+    "english": "Information bottleneck",
+    "terms": [
+      "information bottleneck",
+      "information bottlenecks",
+      "variational information bottleneck",
+      "deep information bottleneck"
+    ],
+    "intuition": "记忆有限时，怎样保留与任务有关的内容，又减少无关细节？",
+    "formula": "min [ I(X; Z) − β I(Z; Y) ]",
+    "definition": "在有限离散情形，给定输入 X 和目标 Y 的联合分布，选择编码规则 P(Z | X)。Z 是表示，β ≥ 0 是任务信息的权重。",
+    "theorem": "若 Z 只由 X 编码得到，它所含的任务信息不会超过 X。当 β = 0 时，常量表示就能达到目标函数的最小值 0。",
+    "agent": "设计智能体记忆时，可把轨迹当作 X、后续任务标签当作 Y。目标换了，先前丢弃的细节可能重新有用。",
+    "related": [
+      "data-processing",
+      "rate-distortion",
+      "mutual-information"
+    ],
+    "quiz": {
+      "question": "在目标函数中增大 β，会更看重什么？",
+      "choices": [
+        "让表示固定不变",
+        "逐字保留所有输入",
+        "保留关于任务目标的信息"
+      ],
+      "correct": 2,
+      "explanation": "任务互信息前面的系数是 −β。增大 β 后，保留相同数量的任务信息能让目标函数下降更多。"
+    },
+    "source": {
+      "title": "Tishby 等 · The Information Bottleneck Method",
+      "url": "https://arxiv.org/abs/physics/0004057"
+    }
+  },
+  {
+    "id": "rate-distortion",
+    "group": "信息论",
+    "name": "率失真理论",
+    "english": "Rate–distortion theory",
+    "terms": [
+      "rate–distortion theory",
+      "rate distortion",
+      "rate distortion function",
+      "lossy source coding"
+    ],
+    "intuition": "如果允许一定的还原误差，平均每个符号最少需要多少比特？",
+    "formula": "R(D) = min I(X; X̂)   满足 E[d(X,X̂)] ≤ D",
+    "definition": "X 是原符号，X̂ 是重建值，d 是非负失真函数，D 是平均失真上限。在满足约束的重建条件分布中求最小值。",
+    "theorem": "香农率失真定理给出有限字母、独立同分布信源在有界逐符号失真下的渐近最小码率 R(D)，这里 D 高于最小可达失真。",
+    "agent": "规划历史记录的存储预算前，先定义丢失关键步骤的代价。真实轨迹常有时间依赖，套用独立信源结论要谨慎。",
+    "related": [
+      "entropy",
+      "information-bottleneck",
+      "data-processing"
+    ],
+    "quiz": {
+      "question": "允许的平均失真上限变大，最小所需码率会如何变化？",
+      "choices": [
+        "一定升高",
+        "降低或持平",
+        "一定降到 0"
+      ],
+      "correct": 1,
+      "explanation": "放宽约束后，原先可用的方案仍然可用，最小值不会增大。"
+    },
+    "source": {
+      "title": "MIT 6.441 · Shannon’s rate-distortion theorem",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=247"
+    }
+  },
+  {
+    "id": "nash",
+    "group": "博弈论",
+    "name": "纳什均衡",
+    "english": "Nash equilibrium",
+    "terms": [
+      "nash equilibrium",
+      "nash equilibria",
+      "mixed strategy equilibrium",
+      "pure strategy equilibrium",
+      "nash convergence",
+      "nash equilibrium computation",
+      "approximate nash",
+      "nash games"
+    ],
+    "intuition": "如果其他人都保持原策略，谁还有动力单独改变策略？",
+    "formula": "uᵢ(σᵢ*, σ₋ᵢ*) ≥ uᵢ(σᵢ, σ₋ᵢ*)",
+    "definition": "σᵢ* 是玩家 i 的候选均衡策略，σ₋ᵢ* 是其他人的策略，uᵢ 是期望收益。不等式需对每位玩家和所有替代策略 σᵢ 成立。",
+    "theorem": "纳什存在定理保证每个有限玩家、有限行动的标准式博弈至少有一个允许混合策略的纳什均衡。纯策略均衡可能不存在。",
+    "agent": "让多个智能体争用同一工具，固定其他智能体后分别测试单方偏离。只测试少数策略可能漏掉有利偏离。",
+    "related": [
+      "no-regret",
+      "mechanism-design",
+      "multi-agent"
+    ],
+    "quiz": {
+      "question": "在纳什均衡下，哪件事有保证？",
+      "choices": [
+        "每个人的收益都相同",
+        "团队收益达到最大",
+        "任何人都不能靠单方偏离提高期望收益"
+      ],
+      "correct": 2,
+      "explanation": "均衡只考察其他人维持策略时的单方改动。联合改变策略仍可能让多人受益。"
+    },
+    "source": {
+      "title": "MIT 14.126 · Noncooperative Game Theory",
+      "url": "https://ocw.mit.edu/courses/14-126-game-theory-spring-2016/a4d0a3949ab29c2a2f55442a9723d205_MIT14_126S16_noncoop.pdf#page=19"
+    }
+  },
+  {
+    "id": "no-regret",
+    "group": "博弈论",
+    "name": "外部遗憾与无悔学习",
+    "english": "No-regret learning",
+    "terms": [
+      "no-regret learning",
+      "no-regret",
+      "external regret",
+      "regret minimization",
+      "regret minimisation",
+      "regret matching",
+      "coarse correlated equilibrium",
+      "coarse correlated equilibria",
+      "sublinear regret"
+    ],
+    "intuition": "回看多轮决策，如果从头到尾只选同一个动作，最多能多赚多少？",
+    "formula": "R(T) = maxₐ Σₜ [uₜ(a) − uₜ(aₜ)]",
+    "definition": "T 是轮数，aₜ 是实际动作。uₜ(a) 表示保持当轮其他人动作不变时，改选固定动作 a 的收益。若平均遗憾的正部趋于 0，就称无外部遗憾。",
+    "theorem": "重复同一有限博弈，若每位玩家都有 R(T)/T ≤ ε，联合动作的经验分布就是 ε 粗相关均衡。即每人事先换成任一固定动作，平均增益都不超过 ε。",
+    "agent": "检查多个智能体长期选择工具的表现。若只观察到已选工具的回报，需要另行估计未选动作的收益。",
+    "related": [
+      "nash",
+      "best-arm",
+      "multi-agent"
+    ],
+    "quiz": {
+      "question": "计算外部遗憾时，基准策略可以怎样选择？",
+      "choices": [
+        "事后找出全程表现最好的同一个动作",
+        "每轮都事后选择当轮最优动作",
+        "只看最后一轮的最优动作"
+      ],
+      "correct": 0,
+      "explanation": "同一个动作要用于全部轮次，最大化符号在求和之外。"
+    },
+    "source": {
+      "title": "Stanford CS364A · No-Regret Dynamics",
+      "url": "https://theory.stanford.edu/~tim/f13/l/l17.pdf"
+    }
+  },
+  {
+    "id": "mechanism-design",
+    "group": "博弈论",
+    "name": "机制设计与激励相容",
+    "english": "Mechanism design",
+    "terms": [
+      "mechanism design",
+      "incentive compatibility",
+      "incentive compatible",
+      "truthful mechanisms",
+      "truthful mechanism",
+      "second price auction",
+      "vickrey auction",
+      "auction design"
+    ],
+    "intuition": "参与者掌握私人信息时，怎样定规则，才能让诚实申报对他们有利？",
+    "formula": "uᵢ(vᵢ, b₋ᵢ) ≥ uᵢ(bᵢ, b₋ᵢ)",
+    "definition": "固定真实估值 vᵢ，uᵢ 表示不同报价下的净收益。对任意他人报价 b₋ᵢ 和本人报价 bᵢ 都成立，称诚实报价为弱占优策略。",
+    "theorem": "单物品密封二价拍卖中，每人知道自己的私人估值。若赢家收益为估值减支付额，输家收益为 0，且无预算约束，诚实报价弱占优。",
+    "agent": "给智能体分配一次计算机会时，可让最高报价者按第二高价支付。若积分无实际成本，收益假设可能失效。",
+    "related": [
+      "nash",
+      "shapley",
+      "multi-agent"
+    ],
+    "quiz": {
+      "question": "三名智能体分别报价 10、7、3，标准无底价二价拍卖中赢家支付多少？",
+      "choices": [
+        "10",
+        "7",
+        "3"
+      ],
+      "correct": 1,
+      "explanation": "最高报价者获得物品，支付其余报价中的最高值 7。"
+    },
+    "source": {
+      "title": "Karlin 与 Peres · Game Theory, Alive，定理 14.2.3",
+      "url": "https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf#page=247"
+    }
+  },
+  {
+    "id": "shapley",
+    "group": "博弈论",
+    "name": "夏普利值",
+    "english": "Shapley value",
+    "terms": [
+      "shapley value",
+      "shapley values",
+      "shapley attribution",
+      "shapley-based",
+      "shapley value estimation",
+      "cooperative game theory",
+      "shapley effects",
+      "shapley interaction"
+    ],
+    "intuition": "成员之间可能互相补足。换遍加入顺序后，一个成员平均贡献了多少？",
+    "formula": "φᵢ = Eπ [v(Sᵢ ∪ {i}) − v(Sᵢ)]",
+    "definition": "从全部成员 N 的排列中等概率抽取 π，Sᵢ 是排列中先于 i 的成员集合，v(S) 是集合 S 的价值。",
+    "theorem": "效率性质给出 Σᵢ φᵢ = v(N) − v(∅)。每种顺序的边际贡献逐项相加，恰好得到从空集到全体的总增益。",
+    "agent": "分别评测检索、规划和验证模块的组合，分摊成功率增量。结果依赖任务集、评分方式和缺少模块时的替代方案。",
+    "related": [
+      "mechanism-design",
+      "multi-agent",
+      "value-of-information"
+    ],
+    "quiz": {
+      "question": "两个模块单独使用价值均为 0，一起使用价值为 10，空集价值为 0。每个模块分多少？",
+      "choices": [
+        "先安装的模块分 10",
+        "两个模块各分 10",
+        "两个模块各分 5"
+      ],
+      "correct": 2,
+      "explanation": "每个模块有一半机会排在第二位，此时贡献 10。排第一时贡献 0，平均为 5。"
+    },
+    "source": {
+      "title": "CMU · The Explanation Game",
+      "url": "https://course.ece.cmu.edu/~ece739/lectures/18739-2020-spring-lecture-14-shapley.pdf#page=12"
+    }
+  },
+  {
+    "id": "uncertainty",
+    "group": "不确定性与决策",
+    "name": "不确定性量化",
+    "english": "Uncertainty quantification",
+    "terms": [
+      "uncertainty quantification",
+      "predictive uncertainty",
+      "epistemic uncertainty",
+      "aleatoric uncertainty",
+      "uncertainty estimation",
+      "uncertainty decomposition",
+      "model uncertainty",
+      "uncertainty-aware"
+    ],
+    "intuition": "结果波动可能来自环境本身，也可能来自我们对环境了解有限。再收集数据能减少哪一部分？",
+    "formula": "Var(Y) = E[Var(Y | Θ)] + Var(E[Y | Θ])",
+    "definition": "固定输入和已有数据，Y 是数值结果，Θ 是按后验分布取值的模型参数。前项是模型内平均方差，后项是模型间预测均值的方差。",
+    "theorem": "只要 Y 有有限二阶矩，全方差公式就成立。将两项解释为随机不确定性和认知不确定性，还取决于模型如何刻画噪声和未知量。",
+    "agent": "分析工具耗时。即便各模型预测的平均耗时一致，实际调用仍可能因网络波动而超时。",
+    "related": [
+      "entropy",
+      "calibration",
+      "conformal"
+    ],
+    "quiz": {
+      "question": "各候选模型的预测均值完全相同，但模型内方差都大于 0。哪一项为 0？",
+      "choices": [
+        "模型内平均方差",
+        "模型间预测均值的方差",
+        "总预测方差"
+      ],
+      "correct": 1,
+      "explanation": "固定不变的均值没有模型间波动，模型内波动仍保留在总方差中。"
+    },
+    "source": {
+      "title": "Egele 等 · AutoDEUQ",
+      "url": "https://arxiv.org/abs/2110.13511"
+    }
+  },
+  {
+    "id": "calibration",
+    "group": "不确定性与决策",
+    "name": "置信度校准",
+    "english": "Confidence calibration",
+    "terms": [
+      "confidence calibration",
+      "probability calibration",
+      "model calibration",
+      "uncertainty calibration",
+      "calibration error",
+      "expected calibration error",
+      "temperature scaling",
+      "reliability diagram",
+      "reliability diagrams",
+      "miscalibration",
+      "probabilistic calibration",
+      "well-calibrated predictions",
+      "confidence miscalibration"
+    ],
+    "intuition": "在所有自称有八成把握的预测中，长期来看究竟有多少是对的？",
+    "formula": "E[C | P] = P",
+    "definition": "P 是给预测结果的置信度，取值在 0 到 1 之间。预测正确时 C = 1，错误时 C = 0。等式几乎处处成立表示完全校准。",
+    "theorem": "完全校准蕴含平均置信度等于总体准确率，反过来未必成立。不同置信度区间的高估和低估可以相互抵消。",
+    "agent": "按预计成功率给工具调用分组，画出各组实际成功率。检查每组样本量，避免把小样本波动当成持续偏差。",
+    "related": [
+      "uncertainty",
+      "conformal",
+      "value-of-information"
+    ],
+    "quiz": {
+      "question": "某组预测平均置信度为 90%，实际准确率为 65%。该组样本表现如何？",
+      "choices": [
+        "过度自信 25 个百分点",
+        "信心不足 25 个百分点",
+        "完全校准"
+      ],
+      "correct": 0,
+      "explanation": "样本中报出的把握比实际准确率高出 90% − 65% = 25 个百分点。"
+    },
+    "source": {
+      "title": "Guo 等 · On Calibration of Modern Neural Networks",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html"
+    }
+  },
+  {
+    "id": "conformal",
+    "group": "不确定性与决策",
+    "name": "保形预测",
+    "english": "Conformal prediction",
+    "terms": [
+      "conformal prediction",
+      "split conformal",
+      "conformal inference",
+      "conformalized quantile regression",
+      "conformal prediction sets",
+      "conformal predictors",
+      "conformal calibration",
+      "conformal uncertainty quantification"
+    ],
+    "intuition": "与其只给一个答案，能否返回一组候选，让真值以指定的长期比例落在其中？",
+    "formula": "C(x) = {y ∣ s(x,y) ≤ q}，k = ⌈(n+1)(1−α)⌉",
+    "definition": "对输入 x 和候选值 y，预先固定分数 s，分数越小越匹配。以 n 个校准样本真值分数中第 k 小者作 q，若 k = n+1 则取正无穷。0 < α < 1。",
+    "theorem": "若校准分数和新样本真值分数可交换，则分割保形法给出的集合 C(x) 以至少 1−α 的概率覆盖真值。该概率对校准集和新样本共同取平均。",
+    "agent": "为有标准工具标签的任务返回候选工具集。若任务类型突然变化，应重新检查可交换性，不能直接沿用原覆盖承诺。",
+    "related": [
+      "calibration",
+      "uncertainty",
+      "best-arm"
+    ],
+    "quiz": {
+      "question": "目标覆盖率为 90% 时，标准分割保形法通常保证什么？",
+      "choices": [
+        "每种任务都恰好覆盖 90%",
+        "每个候选答案有 90% 概率正确",
+        "满足条件时边际覆盖率至少为 90%"
+      ],
+      "correct": 2,
+      "explanation": "边际保证允许不同任务子群有不同覆盖率，实际覆盖率也可能高于目标。"
+    },
+    "source": {
+      "title": "Angelopoulos 与 Bates · A Gentle Introduction to Conformal Prediction",
+      "url": "https://arxiv.org/abs/2107.07511"
+    }
+  },
+  {
+    "id": "optimal-stopping",
+    "group": "不确定性与决策",
+    "name": "最优停止",
+    "english": "Optimal stopping",
+    "terms": [
+      "optimal stopping",
+      "optimal stopping time",
+      "optimal stopping problems",
+      "stopping rule",
+      "stopping rules",
+      "snell envelope",
+      "optimal stopping policy"
+    ],
+    "intuition": "现在提交答案，还是再查一步？要把当前收益与继续后还能择机停止的价值比较。",
+    "formula": "V(t) = max{G(t), E[V(t+1) | Fₜ]}，V(T) = G(T)",
+    "definition": "Fₜ 是第 t 轮已有信息，G(t) 是立即停止的净收益，V(t) 是最优期望净收益。最后一轮 T 必须停止。",
+    "theorem": "若每轮净收益均可积且当时可知，从截止轮倒推，在 G(t) 首次等于 V(t) 时停止，可最大化期望净收益。",
+    "agent": "给检索设置轮数上限，将已付成本计入各轮停止收益。若当前答案的真实质量不可见，可先估计给定现有证据的期望质量。",
+    "related": [
+      "value-of-information",
+      "uncertainty",
+      "policy-improvement"
+    ],
+    "quiz": {
+      "question": "立即提交净得 8 分，继续后按最优规则的期望净收益为 7 分。应如何选？",
+      "choices": [
+        "立即提交",
+        "继续一轮",
+        "随机选择才最优"
+      ],
+      "correct": 0,
+      "explanation": "两项都已计入成本，当前可得的 8 分更高。"
+    },
+    "source": {
+      "title": "Optimal stopping and Snell envelopes，命题 3.1",
+      "url": "https://arxiv.org/pdf/1411.3981#page=4"
+    }
+  },
+  {
+    "id": "value-of-information",
+    "group": "不确定性与决策",
+    "name": "信息价值",
+    "english": "Value of information",
+    "terms": [
+      "value of information",
+      "expected value of information",
+      "value of perfect information",
+      "value of sample information",
+      "information value"
+    ],
+    "intuition": "知道一条新消息后能调整行动，这种灵活性平均值多少？",
+    "formula": "VOI = E[maxₐ E[u(a,X) | Y]] − maxₐ E[u(a,X)]",
+    "definition": "X 是未知状态，Y 是行动前可见的信号，a 是有限集合中的行动，u 是可积收益。第一项先看信号再选，第二项直接选。",
+    "theorem": "若观察免费、不改变环境和可选行动，信息价值非负，因为总可以忽略信号。若同一行动对几乎所有信号都最优，信息价值为 0。",
+    "agent": "决定要不要调用验证工具。先算它可能改变决策带来的期望收益，再扣除延迟和调用成本。",
+    "related": [
+      "conditional-mi",
+      "optimal-stopping",
+      "best-arm"
+    ],
+    "quiz": {
+      "question": "某次验证预计能让最优期望收益从 8 提升到 10，验证成本为 3。净增益是多少？",
+      "choices": [
+        "正 2",
+        "负 1",
+        "正 5"
+      ],
+      "correct": 1,
+      "explanation": "新信息本身值 2，扣除 3 的成本后净增益为 −1。"
+    },
+    "source": {
+      "title": "Poole 与 Mackworth · The Value of Information and Control",
+      "url": "https://artint.info/3e/html/ArtInt3e.Ch12.S4.html"
+    }
+  },
+  {
+    "id": "multi-agent",
+    "group": "智能体学习",
+    "name": "多智能体协作",
+    "english": "Multi-agent cooperation",
+    "terms": [
+      "multi-agent cooperation",
+      "multi-agent",
+      "multiagent",
+      "multi-agent systems",
+      "multi-agent reinforcement learning",
+      "multiagent reinforcement learning",
+      "cooperative agents",
+      "agent collaboration",
+      "agent coordination",
+      "multi-agent collaboration",
+      "markov games",
+      "markov game"
+    ],
+    "intuition": "多名智能体共享目标时，各自挑选看起来最好的动作，能组成最好的团队方案吗？",
+    "formula": "V*(s) = maxₐ E[r + γV*(S′) | s,a]",
+    "definition": "s 为团队状态，a 是所有成员组成的联合动作，r 是共享奖励，S′ 是下一状态，γ 是满足 0 ≤ γ < 1 的折扣因子。V* 是最优期望折扣回报。",
+    "theorem": "若共享奖励有界，状态与动作有限，环境平稳且满足马尔可夫性，能观察完整状态的中央决策者可以按联合动作求解。此时存在确定性平稳最优联合策略。",
+    "agent": "给两个检索智能体分配互补来源。若成员只能看到各自的局部信息，又无法通信，集中求得的策略可能无法执行。",
+    "related": [
+      "nash",
+      "shapley",
+      "policy-improvement"
+    ],
+    "quiz": {
+      "question": "两个成员各有 3 种动作，任意组合都可行，共有多少种联合动作？",
+      "choices": [
+        "3 种",
+        "6 种",
+        "9 种"
+      ],
+      "correct": 2,
+      "explanation": "第一个成员的每种动作都能与第二个成员的 3 种动作组合，共 3 × 3 = 9 种。"
+    },
+    "source": {
+      "title": "Boutilier · Sequential Optimality and Coordination in Multiagent Systems",
+      "url": "https://www.cs.toronto.edu/~cebly/Papers/_download_/seqCoord.pdf#page=2"
+    }
+  },
+  {
+    "id": "best-arm",
+    "group": "智能体学习",
+    "name": "最佳臂识别",
+    "english": "Best-arm identification",
+    "terms": [
+      "best-arm identification",
+      "best arm selection",
+      "pure exploration",
+      "simple regret",
+      "best arm",
+      "multi-armed bandit",
+      "multi-armed bandits"
+    ],
+    "intuition": "有限评测次数用完后，要交付哪一个方案，才能尽量接近真正最好的方案？",
+    "formula": "Pr(μ* − μ(î) > ε) ≤ 2K exp(−nε²/2)",
+    "definition": "一个“臂”代表一个方案。K 个方案各采样 n 次，选样本均值最高者 î。μ* 是最高真实均值，μ(î) 是被选方案的真实均值，ε > 0 是容许差距。",
+    "theorem": "每个方案的回报在 [0,1] 内且独立同分布时，对各方案使用霍夫丁不等式和并集界可得上式。若最优与次优很接近，近似最优仍可能选错第一名。",
+    "agent": "用相同评测次数挑选工具路由规则。要比较最终部署的表现，还应保留独立测试任务，避免重复挑选带来的乐观偏差。",
+    "related": [
+      "no-regret",
+      "uncertainty",
+      "policy-improvement"
+    ],
+    "quiz": {
+      "question": "若每个方案的样本均值与真实均值最多差 0.02，选样本均值最高者最多损失多少真实均值？",
+      "choices": [
+        "0.02",
+        "0.04",
+        "一定没有损失"
+      ],
+      "correct": 1,
+      "explanation": "最优方案可能被低估 0.02，选中方案又可能被高估 0.02，两项相加为 0.04。"
+    },
+    "source": {
+      "title": "Nan Jiang · Concentration Inequalities and Multi-Armed Bandits",
+      "url": "https://nanjiang.cs.illinois.edu/files/cs598/note_bandit.pdf#page=2"
+    }
+  },
+  {
+    "id": "policy-improvement",
+    "group": "智能体学习",
+    "name": "策略改进",
+    "english": "Policy improvement",
+    "terms": [
+      "policy improvement",
+      "policy iteration",
+      "policy improvement theorem",
+      "generalized policy iteration",
+      "safe policy improvement",
+      "approximate policy iteration",
+      "policy self-improvement",
+      "self-improvement",
+      "self-improving agents",
+      "policy refinement",
+      "policy optimization via policy iteration"
+    ],
+    "intuition": "评估旧策略后，只改变当前一步，再沿用旧策略。如果每个状态都不吃亏，持续使用新策略会怎样？",
+    "formula": "π′(s) ∈ argmaxₐ Qπ(s,a)  ⇒  Vπ′(s) ≥ Vπ(s)",
+    "definition": "π 是旧策略，π′ 是新策略。Vπ(s) 是从状态 s 执行 π 的期望折扣回报，Qπ(s,a) 是先做动作 a 再执行 π 的期望折扣回报。",
+    "theorem": "在有限、平稳、奖励有界的马尔可夫决策过程中，若折扣因子满足 0 ≤ γ < 1，策略改进定理保证对准确 Qπ 逐状态贪心更新不会降低任何状态的价值。",
+    "agent": "智能体可依据回放评估下一步该调用哪个工具。若评分偏差很大，反复自我修改仍可能退步，应在独立任务上复测。",
+    "related": [
+      "multi-agent",
+      "best-arm",
+      "kl"
+    ],
+    "quiz": {
+      "question": "哪种做法会使这里的改进保证无法直接应用？",
+      "choices": [
+        "只用少量带噪声的估计替代准确动作价值",
+        "每个状态都按准确价值择优",
+        "多个最优动作并列时固定选其中一个"
+      ],
+      "correct": 0,
+      "explanation": "估计误差可能颠倒动作的优劣次序，破坏逐状态改进的前提。"
+    },
+    "source": {
+      "title": "Sutton 与 Barto · Reinforcement Learning，§4.2",
+      "url": "https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf#page=108"
+    }
+  }
+]

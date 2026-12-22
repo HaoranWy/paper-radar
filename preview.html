@@ -130,6 +130,221 @@ button:disabled{opacity:.6;cursor:wait}
  .secondary-nav{gap:1px}
  .secondary-nav .nav-item{padding-inline:0;font-size:9px}
 }
+
+/* Research navigation and the paper list share the existing layout. */
+.research-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 13px}
+.research-nav .nav-item{border:1px solid #416054;justify-content:center;padding:7px 0;margin:0;font-size:12px}
+.trend-links,.rs-related{display:flex;flex-wrap:wrap;gap:5px 22px;color:var(--accent);font-size:12px;margin-top:12px}
+.trend-links a:hover,.rs-related a:hover,.rs-source:hover{text-decoration:underline}
+#research-panel{margin:18px 0 25px;font-size:13px;overflow-wrap:anywhere}
+#research-panel h2{font-size:19px;font-weight:650;line-height:1.5;color:var(--ink);margin:0}
+#research-panel h3{font-size:15px;font-weight:600;margin:14px 0 5px}
+#research-panel p{margin:4px 0;line-height:1.8}
+.rs-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.rs-top,.rs-legend{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap;color:#546c63;font-size:12px}
+.rs-top strong{color:#183f36;font-size:15px;font-weight:600}
+.rs-top select,.precise-fields select,.precise-fields input{background:white;color:#284b40;border:1px solid #d8e4da;border-radius:7px;max-width:100%;padding:7px 10px}
+.rs-top select{font-size:14px}
+.rs-switch{display:inline-flex;gap:2px;background:#e5eee7;border-radius:7px;padding:3px}
+.rs-top .rs-switch,.rs-top .button{margin-left:auto}
+.rs-switch button{color:#426355;background:none;border:0;padding:5px 12px;border-radius:5px;font-size:12px}
+.rs-switch [aria-pressed=true]{color:#155445;background:white;font-weight:600;box-shadow:0 1px 3px #11362b14}
+.rs-grid,.rs-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}
+.rs-grid.rs-cross{grid-template-columns:repeat(5,minmax(0,1fr))}
+.rs-grid button{text-align:left;padding:12px 14px 10px;color:#54665d;font-size:12px;border-radius:9px;border:1px solid var(--line);background:white}
+.rs-grid span{display:block;font-size:13px;color:#2a473c;font-weight:600;min-height:23px}
+.rs-grid b{font-size:22px;font-weight:600;color:#192f29;padding-right:3px}
+.rs-grid small{font-size:11px;margin-left:8px}
+.rs-grid button:hover,.rs-grid [aria-pressed=true]{border-color:#59937a;background:#e8f4e9}
+.rs-grid [aria-pressed=true]{box-shadow:inset 0 0 0 1px #59937a}
+#research-panel .up{color:#087154}
+#research-panel .down{color:#a14929}
+.rs-plot{height:155px;display:flex;align-items:stretch;margin:38px 0 29px;border-bottom:1px solid #91ad9f;background:repeating-linear-gradient(to bottom,#e9efeb 0 1px,transparent 1px 25%);font-variant-numeric:tabular-nums}
+.rs-plot button{position:relative;display:flex;align-items:flex-end;justify-content:center;flex:1;min-width:0;border:none;border-radius:5px 5px 0 0;background:transparent;padding:0;font-size:12px;color:#3e6456}
+.rs-plot button:disabled{cursor:default;opacity:1}
+.rs-plot button:not(:disabled):hover,.rs-plot button[aria-pressed=true]{background:#4e95540d}
+.rs-plot i{display:block;position:relative;width:63%;max-width:69px;min-height:2px;background:#7fb59e;border-radius:4px 4px 0 0}
+.rs-plot button:disabled i{background:#bdc6be}
+.rs-plot button:not(:disabled):hover i,.rs-plot button[aria-pressed=true] i{background:#106b56}
+.rs-plot button[aria-pressed=true] small{color:#106b56;font-weight:700;text-decoration:underline}
+.rs-plot span,.rs-plot small{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.rs-plot span{bottom:100%;font-style:normal;padding-bottom:2px;color:#1c453a}
+.rs-plot small{top:100%;padding-top:3px;font-size:11px}
+.rs-legend{justify-content:space-between;font-size:11px}
+.rs-related{border-top:1px solid var(--line);padding-top:12px}
+#research-panel .trend-help{font-size:12px}
+.rs-theory{display:grid;grid-template-columns:minmax(180px,23%) minmax(0,1fr);gap:18px}
+.rs-theory nav strong{display:block;font-size:12px;color:#5e736d;margin-bottom:4px}
+.rs-theory nav div+div{margin-top:12px}
+.rs-theory nav a{display:block;color:#2b5145;padding:3px 10px;border-radius:5px}
+.rs-theory nav a[aria-current],.rs-quiz button[aria-pressed=true]{color:#fff;background:#186751}
+.rs-theory nav a:not([aria-current]):hover{background:#e6efe6}
+#research-panel .rs-intro{margin:12px 0;font-size:15px;line-height:1.8}
+.rs-formula{background:#f1f6f1;color:#274c42;border-left:3px solid #63957d;padding:12px 16px;border-radius:3px 8px 8px 3px;line-height:1.8}
+.rs-formula b{font:500 19px/1.6 "Cambria Math","STIX Two Math","DejaVu Serif",serif}
+.rs-source{font-size:12px;color:#21624f}
+.rs-quiz{border-top:1px solid var(--line);margin-top:15px}
+.rs-quiz .button{font-size:13px;text-align:left;margin:6px 6px 0 0}
+#quiz-feedback{color:#196550;padding-top:6px}
+.rs-guides .rs-box{padding:14px 16px}
+.rs-guides small{color:#507960;font-size:12px}
+.rs-open{display:block;background:none;border:0;color:var(--accent);padding:5px 0;text-align:left;font-size:13px}
+.rs-open:hover{text-decoration:underline}
+.rs-notes,.rs-book{margin-bottom:12px}
+.rs-book summary,#precision summary{cursor:pointer;width:fit-content;color:#346353}
+#precision{margin:11px 0 0;font-size:12px}
+#precision p{margin:6px 0 0;color:#5c736a}
+#precision-badge{font-weight:600;color:#125b40}
+.precise-fields{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin-top:10px;color:#4d605b}
+.precise-fields label{flex:1 1 136px;min-width:0}
+.precise-fields select,.precise-fields input{display:block;width:100%;height:36px;margin-top:4px}
+.paper-links{align-items:center;font-size:12px}
+.paper-links button{border:0;border-radius:5px;padding:5px 10px;color:var(--accent);background:var(--soft);font-size:12px}
+.paper-links button:hover,.paper-links [aria-pressed=true]{color:white;background:#186751}
+#compare-bar{display:flex;gap:10px;align-items:center;justify-content:center;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:#163c32;color:white;padding:9px 14px;border-radius:10px;box-shadow:0 5px 15px #1839243d;z-index:3;font-size:12px}
+#compare-bar button{min-width:0;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;color:white;border:none;padding:5px 9px}
+#compare-bar [data-compare],#compare-bar span{flex-shrink:0;color:#d1e8c4}
+#compare-bar [data-compare]{color:#143b31;background:#d1e8c4;border-radius:6px}
+#compare-bar [data-pick]::before{content:"× ";color:#bbdfad}
+#toast{z-index:5}
+@media(max-width:1210px){
+ .rs-grid.rs-cross{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rs-plot span,.rs-plot small{font-size:10px}
+}
+@media(max-width:850px){
+ .research-nav{grid-template-columns:repeat(4,1fr);margin:10px 0}
+ .research-nav .nav-item{font-size:11px;padding-block:5px}
+ .rs-box{padding:16px}
+ .rs-top{gap:8px 10px}
+}
+@media(max-width:720px){
+ .rs-theory,.rs-guides{grid-template-columns:1fr;gap:10px}
+ .rs-theory nav{display:flex;flex-direction:column;gap:5px}
+ .rs-theory nav div+div{margin-top:0}
+ .rs-theory nav strong,.rs-theory nav a{display:inline-block;font-size:11px;padding:3px 6px;margin:0}
+ .rs-theory nav strong{padding-left:0}
+ .rs-plot{height:125px}
+ .rs-plot button:nth-child(even) small{display:none}
+ .rs-plot button[aria-pressed=true] small{display:block;background:white;z-index:1}
+ .rs-grid,.rs-grid.rs-cross{gap:6px}
+ .rs-grid button{padding:8px}
+ .rs-grid small{display:block;margin:0}
+ .rs-grid span{font-size:12px}
+ .rs-grid b{font-size:18px}
+ .rs-switch button{padding:4px 8px}
+ .rs-legend{display:block}
+ .rs-legend span{display:block}
+ .rs-top .rs-switch{margin-left:0}
+ .trend-links,.rs-related{gap:4px 12px}
+}
+@media(max-width:560px){
+ .rs-grid.rs-cross{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rs-grid.rs-cross button:last-child{grid-column:1/-1}
+ .rs-grid.rs-cross button:last-child span,.rs-grid.rs-cross small{display:inline;margin-right:7px}
+ .rs-grid.rs-cross small{margin-left:6px}
+ .rs-plot button span{font-size:10px}
+ .rs-plot.rs-dense button span{display:none}
+ .rs-plot.rs-dense button:focus span,.rs-plot.rs-dense button[aria-pressed=true] span{display:block;font-size:11px;background:white;z-index:1}
+ .rs-top strong{font-size:13px}
+ .rs-box{padding:13px}
+ .rs-formula b{font-size:16px}
+ .rs-switch button{font-size:11px;padding-inline:7px}
+ .precise-fields label{flex-basis:44%}
+}
+.rs-overview{font-size:12px;margin-top:12px}
+.rs-overview summary{cursor:pointer;color:#205f51}
+.rs-overview div{display:flex;gap:5px 9px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.rs-overview strong{width:52px}
+.rs-overview button{font-size:12px;border:none;border-radius:5px;color:#205f51;background:#eef6f1;padding:5px 10px}
+.rs-overview button:hover{background:#d8eddf}
+#research-panel{scroll-margin-top:18px}
+@media(max-width:560px){
+ .rs-plot.rs-dense button:first-child small{left:0;transform:none}
+ .rs-plot.rs-dense button:last-child small{left:auto;right:0;transform:none}
+ .rs-plot.rs-dense button small{font-size:10px;display:none}
+ .rs-plot.rs-dense button:nth-child(5n+1) small,.rs-plot.rs-dense button:last-child small{display:block}
+}
+
+/* Reading detail and comparison share one native dialog. */
+#reader-dialog {
+ --rd-pad:clamp(18px,4vw,40px);
+ padding:0;
+ max-width:960px;
+ max-height:90vh;
+ max-height:90dvh;
+ overscroll-behavior:contain;
+ scroll-padding-top:92px;
+ overflow-wrap:anywhere;
+ line-height:1.8;
+}
+.rd-content {padding:22px var(--rd-pad) 32px}
+.rd-bar,.rd-actions,.rd-meta {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.rd-bar {
+ position:sticky;top:0;z-index:1;
+ padding:12px var(--rd-pad);
+ background:var(--paper);
+ border-bottom:1px solid var(--line);
+}
+#rd-title {font-size:15px;margin-right:auto}
+.rd-bar span,.rd-muted,.rd-meta {font-size:13px;color:#526963}
+.rd-bar span:empty,.rd-bar:has([data-rd-message]:not(:empty)) [data-rd-storage]:not(.rd-warn) {display:none}
+.rd-bar .rd-warn {color:#9b410a}
+#reader-dialog button {
+ color:var(--accent);padding:6px 12px;
+ background:var(--paper);border:1px solid #d4e4dc;
+ border-radius:7px;font-size:13px;line-height:1.6;min-height:34px;
+}
+#reader-dialog button:hover {background:var(--soft)}
+#reader-dialog button[aria-pressed=true],#reader-dialog [data-rd-close],#reader-dialog [data-rd-quiz] {
+ color:white;background:var(--accent);border-color:var(--accent)
+}
+#reader-dialog a,#reader-dialog summary,#reader-dialog b {color:var(--accent)}
+#reader-dialog a:hover {text-decoration:underline}
+#reader-dialog summary {cursor:pointer}
+#reader-dialog details {padding:10px 0;border-top:1px solid #dae7e0}
+#reader-dialog code {display:block;margin:10px 0;white-space:pre-wrap}
+#reader-dialog h2,#reader-dialog h3 {line-height:1.45;margin:10px 0}
+#reader-dialog h2 {font-size:clamp(19px,2.5vw,24px)}
+#reader-dialog h3 {font-size:17px}
+#reader-dialog p {margin:6px 0 12px}
+#reader-dialog blockquote {
+ margin:12px 0;border-left:3px solid #88b9a7;padding:6px 14px;
+ color:#3a554c;line-height:1.6;background:#ffffffb0;
+}
+.rd-actions {margin:14px 0 6px}
+.rd-actions h3 {margin-right:4px}
+.rd-panel {margin:22px 0;padding:18px 22px;background:var(--soft);border-radius:10px}
+.rd-panel dl {display:grid;grid-template-columns:auto 1fr;gap:10px 16px}
+.rd-panel dt {color:var(--accent);font-weight:600}
+.rd-panel dd {margin:0}
+.rd-panel details {margin-top:12px}
+.rd-abstract {font-size:16px;line-height:1.88;white-space:pre-line;margin-bottom:24px}
+#reader-dialog mark {background:#ffeda8;color:inherit;box-shadow:0 1px #c08e40}
+[data-rd-text="method"] .rd-method {background:#d9f3e6}
+[data-rd-text="result"] .rd-result {background:#e1eeff}
+.rd-note {display:block;font-weight:600;margin-top:18px}
+.rd-note textarea {
+ color:var(--ink);background:#fbfcfa;
+ display:block;margin:8px 0 0;padding:12px;
+ width:100%;border:1px solid #d0dfd6;border-radius:8px;
+ font-family:inherit;font-size:15px;font-weight:400;line-height:1.7;
+ resize:vertical;min-height:92px;
+}
+.rd-note textarea:focus {outline:2px solid var(--accent)}
+.rd-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding:16px 0}
+.rd-row .rd-note {font-size:13px;font-weight:400;margin-top:4px}
+#reader-dialog [data-rd-answer] {display:block;width:100%;text-align:left;margin:8px 0}
+@media(max-width:680px){
+ #reader-dialog {width:calc(100% - 14px);max-height:96vh;max-height:96dvh;scroll-padding-top:126px}
+ .rd-bar {padding:10px 14px;gap:6px}
+ .rd-bar span {order:1;width:100%;line-height:1.45;font-size:12px}
+ .rd-actions {gap:6px}
+ #reader-dialog button {min-height:38px;padding:7px 10px}
+ .rd-row {grid-template-columns:minmax(0,1fr);gap:16px}
+ .rd-panel {margin:16px -6px;padding:14px}
+ .rd-panel dl {gap:8px 10px}
+ .rd-abstract,.rd-note textarea {font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -142,6 +357,12 @@ button:disabled{opacity:.6;cursor:wait}
   <button data-view="all" class="nav-item active"><span>◈</span>全部论文 <b id="nav-all">6</b></button>
   <button data-view="reports" class="nav-item" aria-label="顶级公司的研究报告"><span>▥</span><span class="nav-label"><i>顶级</i>公司研究报告</span> <b id="nav-reports">3</b></button>
   <button data-view="blogs" class="nav-item" aria-label="顶级大牛的博客"><span>✎</span><span class="nav-label"><i>顶级</i>大牛博客</span> <b id="nav-blogs">3</b></button>
+  </div>
+  <div class="research-nav" aria-label="研究工具">
+   <button data-view="cross" class="nav-item">交叉热点</button>
+   <button data-view="evolution" class="nav-item">趋势演化</button>
+   <button data-view="theory" class="nav-item">理论体系</button>
+   <button data-view="reading" class="nav-item">精读笔记</button>
   </div>
   <div class="secondary-nav">
   <a href="#trends" class="nav-item trends-link"><span>↗</span>研究热点</a>
@@ -174,12 +395,14 @@ button:disabled{opacity:.6;cursor:wait}
    <button id="expand-trends" aria-expanded="false">展开全部 ↓</button>
   </div>
   <div id="trend-grid"></div>
+  <div class="trend-links"><a href="#cross">交叉研究热点 ↗</a><a href="#evolution">查看 90 天演化图 ↗</a><a href="#theory">学习相关理论 ↗</a><a href="#reading">精读与笔记 ↗</a></div>
   <details class="trend-help"><summary>热点如何计算？</summary>
    按标题和摘要中的关键词归类，每个方向内按本期篇数排序，同数时增量大的优先。右侧数字为较前一等长周期增减的篇数。点击主题可查看本期论文。<br>
    取最近一周内有论文的最后一个完整 UTC 日为截止日，按预印本与正式发表中较早的确切日期统计。每篇论文在同一专题只计一次，可跨专题。本期不足两篇的专题不展示。<br>
    范围限本站当前可检索的论文，来源延迟和回填会影响结果。未使用大模型，篇数不代表论文质量。
   </details>
  </section>
+ <section id="research-panel" hidden></section>
  <section class="feed-header" id="results"><div><h2 id="view-title">论文动态</h2><p id="view-help">先看与你的研究相关的，再看来源。</p></div><span id="result-count"></span></section>
  <div id="trend-selection" hidden><button id="reset-trend" title="清除热点筛选"></button><a href="#trends">返回热点 ↑</a></div>
  <div id="load-status" hidden><span role="status" id="load-message"></span> <button class="button" id="retry" hidden>重新加载</button></div>
@@ -191,6 +414,18 @@ button:disabled{opacity:.6;cursor:wait}
   <select id="date-field" aria-label="筛选日期类型"><option value="record_changed_at">按收录 / 记录更新</option><option value="published_at">按发布日期</option></select>
   <select id="sort" aria-label="排序"><option value="relevance">相关度优先</option><option value="new">收录更新优先</option><option value="published">发布时间优先</option></select>
  </section>
+ <details id="precision" hidden>
+  <summary>精确筛选 <span id="precision-badge"></span></summary>
+  <div class="precise-fields">
+   <label>快速定位<select id="focus"><option value="">不限研究问题</option><option value="confidence">模型置信度</option><option value="cmi">条件互信息</option><option value="agent">智能体 Agent</option></select></label>
+   <label>附加研究方向<select id="also-topic"></select></label>
+   <label>搜索范围<select id="scope"><option value="any">全部字段</option><option value="title">仅标题</option><option value="abstract">标题和摘要</option></select></label>
+   <label>同时包含<input id="include" placeholder="例如 agent, regret"></label>
+   <label>排除词组<input id="exclude" placeholder="多个词组用逗号分隔"></label>
+   <button class="button" id="reset-precision">重置精确筛选</button>
+  </div>
+  <p id="precision-help"></p>
+ </details>
  <div class="chips" id="topic-chips" aria-label="研究主题"></div>
  <section id="papers" class="paper-list" aria-live="polite"><article class="paper"><span class="badge">arXiv · 2026-10-07</span><h3><a href="https://arxiv.org/abs/2610.10468" target="_blank" rel="noopener noreferrer">A Society of Researchers: Designing Institutions for Populations of Autonomous Research Agents</a></h3><div class="abstract">关注大规模研究智能体如何共享计算资源、分配预算、独立评审和累积研究经验。其核心是为 autonomous research agents 设计组织制度，而不只是增加单个智能体的提示指令。</div></article><article class="paper"><span class="badge">arXiv · 2026-10-06</span><h3><a href="https://arxiv.org/abs/2610.09115" target="_blank" rel="noopener noreferrer">From Uncertainty to Action: Learning to Steer LLM Agents</a></h3><div class="abstract">区分“发现智能体可能失败”和“找到干预真正有用的时刻”。作者用反事实续跑结果学习干预价值（value of steering），并通过干预预算限制对原本成功轨迹的扰动。与不确定性驱动的行动调度直接相关。</div></article><article class="paper"><span class="badge">Nature Machine Intelligence · 2026-10-01</span><h3><a href="https://www.nature.com/articles/s42256-026-01307-8" target="_blank" rel="noopener noreferrer">Large language models discover complementary heuristics for combinatorial optimization</a></h3><div class="abstract">LACE 先明确可核验的问题约束，再演化互补的启发式算法组合。它强调多个策略之间的互补性，可作为思考候选生成、组合选择与评测预算的参考。出版方明确提供作者代码与 MIT 许可信息。</div></article><article class="paper"><span class="badge">Nature · 2026-09-16</span><h3><a href="https://www.nature.com/articles/s41586-026-11044-y" target="_blank" rel="noopener noreferrer">Reimagining research papers as interactive and reliable AI agents</a></h3><div class="abstract">Paper2Agent 将论文、代码和数据组织成可交互的 AI agents，并通过生成与运行测试改进工具接口。它把文献阅读扩展为方法调用，适合关注科学智能体与研究成果复用的读者。</div></article><article class="paper"><span class="badge">ACL 2026 · 2026-07</span><h3><a href="https://aclanthology.org/2026.acl-long.1/" target="_blank" rel="noopener noreferrer">OctoTools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning</a></h3><div class="abstract">通过标准化工具卡、规划器和执行器，组织无需额外训练的多工具推理流程。该 multi-agent 框架研究工具扩展、任务规划和多步问题求解；这张卡片依据 ACL 官方出版记录，不依据预印本自述判断录用。</div></article><article class="paper"><span class="badge">ICML 2026 · 2026-07</span><h3><a href="https://proceedings.mlr.press/v306/wu26bs.html" target="_blank" rel="noopener noreferrer">Why Self-Distillation Helps and Hurts: Denoising vs. Signal Forgetting</a></h3><div class="abstract">分析反复自蒸馏中的去噪收益与信号遗忘，并研究最优停止（optimal stopping）与数据驱动的停止规则。它不是智能体停止方法，但可能为“迭代何时应当停止”提供可迁移的理论视角。</div></article></section>
  <div class="load-area"><button id="load-more" class="button">加载更多</button></div>
@@ -199,12 +434,601 @@ button:disabled{opacity:.6;cursor:wait}
 </div>
 <dialog id="health-dialog"><div class="dialog-head"><div><div class="eyebrow">SOURCE HEALTH</div><h2>每个来源，都有状态。</h2></div><button id="close-health" class="close" aria-label="关闭">×</button></div><p class="dialog-desc">“页面构建成功”不代表全部来源抓取成功。时间水位仅在完整抓取后前移；失败时保留旧记录。</p><div id="health-list"></div><p class="dialog-desc">PMLR / CVF 默认按标题初筛，可能漏掉仅在摘要中命中主题的论文。可在配置中关闭初筛，分批读取全部摘要。</p></dialog>
 <div id="toast" role="status"></div>
-<script>window.PAPER_DATA={"meta":{"title":"论文雷达","subtitle":"智能体 · 自进化 · 不确定性 · AI for Science · 信息论 · 博弈论","timezone":"Asia/Shanghai","generated_at":"2026-12-22T03:51:37+00:00","mode":"preview","displayed":12,"total_in_store":12,"display_truncated":false,"last_run":{"mode":"preview","checked_at":"2026-12-18"},"sources":{"公司报告 · OpenAI":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Anthropic":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · DeepSeek":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · 月之暗面 Kimi":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Google DeepMind":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Google DeepMind 模型卡":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Google Research":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Microsoft Research":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Apple Machine Learning Research":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Amazon Science":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Lilian Weng":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Andrej Karpathy":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Shunyu Yao":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Jason Wei":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Sebastian Raschka":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Nathan Lambert":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Chip Huyen":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Eugene Yan":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Hamel Husain":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Tim Dettmers":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Sebastian Ruder":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Sander Dieleman":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"arXiv":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature Machine Intelligence":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature Computational Science":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature Communications":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Science":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Science Advances":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Science Robotics":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICLR.cc/2026/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICML.cc/2026/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"NeurIPS.cc/2026/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICLR.cc/2025/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICML.cc/2025/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"NeurIPS.cc/2025/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"PMLR":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"2026.acl":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"2026.emnlp":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"2026.naacl":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"CVPR2026":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"CVPR2025":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICCV2025":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"}}},"topics":[{"id":"agents","label":"智能体与工具使用"},{"id":"evolution","label":"自进化与可靠采用"},{"id":"uncertainty","label":"不确定性与可靠停止"},{"id":"reasoning","label":"推理与计算预算"},{"id":"science","label":"AI for Science"},{"id":"vision_robotics","label":"视觉与机器人"},{"id":"information_theory","label":"信息论"},{"id":"game_theory","label":"博弈论"}],"papers":[{"id":"33c31a7acc6bb037","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"A Society of Researchers: Designing Institutions for Populations of Autonomous Research Agents","authors":["Ali Asaria","Deep Gandhi","Tony Salomone"],"status":"preprint","venue":"arXiv","url":"https://arxiv.org/abs/2610.10468","document_type":"research_article","abstract":"关注大规模研究智能体如何共享计算资源、分配预算、独立评审和累积研究经验。其核心是为 autonomous research agents 设计组织制度，而不只是增加单个智能体的提示指令。","abstract_source":"https://arxiv.org/abs/2610.10468","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"","arxiv_id":"2610.10468","pdf_url":"","published_at":"2026-10-07T00:00:00+00:00","preprint_at":"2026-10-07T00:00:00+00:00","source_updated_at":"","sources":["arXiv"],"families":["arXiv"],"source_urls":["https://arxiv.org/abs/2610.10468"],"code_links":[],"code_status":"unknown","code_evidence":"","score":12,"topics":["science"],"matched_terms":["autonomous research","research agents"]},{"id":"45a00286230c27a0","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"From Uncertainty to Action: Learning to Steer LLM Agents","authors":["Hanwen Li","Jinhao Duan","Guanhua Zhu","Junchi Lu","Bo Shen","Chenxi Yuan","Kaidi Xu"],"status":"preprint","venue":"arXiv","url":"https://arxiv.org/abs/2610.09115","document_type":"research_article","abstract":"区分“发现智能体可能失败”和“找到干预真正有用的时刻”。作者用反事实续跑结果学习干预价值（value of steering），并通过干预预算限制对原本成功轨迹的扰动。与不确定性驱动的行动调度直接相关。","abstract_source":"https://arxiv.org/abs/2610.09115","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"","arxiv_id":"2610.09115","pdf_url":"","published_at":"2026-10-06T00:00:00+00:00","preprint_at":"2026-10-06T00:00:00+00:00","source_updated_at":"","sources":["arXiv"],"families":["arXiv"],"source_urls":["https://arxiv.org/abs/2610.09115"],"code_links":[],"code_status":"unknown","code_evidence":"","score":10,"topics":["agents","uncertainty"],"matched_terms":["llm agents","value of steering"]},{"id":"5dcdc8ccd2412d7f","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Large language models discover complementary heuristics for combinatorial optimization","authors":["Huatian Gong","Shuaian Wang","Dongping Song","Jiuh-Biing Sheu","Ran Yan"],"status":"published","venue":"Nature Machine Intelligence","url":"https://www.nature.com/articles/s42256-026-01307-8","document_type":"research_article","abstract":"LACE 先明确可核验的问题约束，再演化互补的启发式算法组合。它强调多个策略之间的互补性，可作为思考候选生成、组合选择与评测预算的参考。出版方明确提供作者代码与 MIT 许可信息。","abstract_source":"https://www.nature.com/articles/s42256-026-01307-8","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"10.1038/s42256-026-01307-8","arxiv_id":"","pdf_url":"","published_at":"2026-10-01T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Nature Machine Intelligence"],"families":["Nature"],"source_urls":["https://www.nature.com/articles/s42256-026-01307-8"],"code_links":["https://github.com/PJ-NTU/LACE"],"code_status":"verified","code_evidence":"https://www.nature.com/articles/s42256-026-01307-8#code-availability","score":8,"topics":["evolution"],"matched_terms":["complementary heuristics"],"code_checked_at":"2026-10-16","code_verification_note":"出版方 Code availability 明确列出作者代码及 MIT 许可；未运行代码或验证复现结果。"},{"id":"52d42a5ed5d7dc9c","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Reimagining research papers as interactive and reliable AI agents","authors":["Jiacheng Miao","Joe R. Davis","Yaohui Zhang","Jonathan K. Pritchard","James Zou"],"status":"published","venue":"Nature","url":"https://www.nature.com/articles/s41586-026-11044-y","document_type":"research_article","abstract":"Paper2Agent 将论文、代码和数据组织成可交互的 AI agents，并通过生成与运行测试改进工具接口。它把文献阅读扩展为方法调用，适合关注科学智能体与研究成果复用的读者。","abstract_source":"https://www.nature.com/articles/s41586-026-11044-y","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"10.1038/s41586-026-11044-y","arxiv_id":"","pdf_url":"","published_at":"2026-09-16T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Nature"],"families":["Nature"],"source_urls":["https://www.nature.com/articles/s41586-026-11044-y"],"code_links":[],"code_status":"unknown","code_evidence":"","score":6,"topics":["agents"],"matched_terms":["ai agents"]},{"id":"572e9c3bbc2f5725","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"OctoTools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning","authors":["Pan Lu","Bowen Chen","Sheng Liu","Rahul Thapa","Joseph Boen","James Zou"],"status":"published","venue":"ACL 2026","url":"https://aclanthology.org/2026.acl-long.1/","document_type":"research_article","abstract":"通过标准化工具卡、规划器和执行器，组织无需额外训练的多工具推理流程。该 multi-agent 框架研究工具扩展、任务规划和多步问题求解；这张卡片依据 ACL 官方出版记录，不依据预印本自述判断录用。","abstract_source":"https://aclanthology.org/2026.acl-long.1/","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"10.18653/v1/2026.acl-long.1","arxiv_id":"","pdf_url":"https://aclanthology.org/2026.acl-long.1.pdf","published_at":"2026-07","preprint_at":"","source_updated_at":"","sources":["ACL Anthology"],"families":["会议"],"source_urls":["https://aclanthology.org/2026.acl-long.1/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":6,"topics":["agents"],"matched_terms":["multi-agent"]},{"id":"57533696d0c80bea","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Why Self-Distillation Helps and Hurts: Denoising vs. Signal Forgetting","authors":["Mingqi Wu","Archer Yi Yang","Qiang Sun"],"status":"published","venue":"ICML 2026","url":"https://proceedings.mlr.press/v306/wu26bs.html","document_type":"research_article","abstract":"分析反复自蒸馏中的去噪收益与信号遗忘，并研究最优停止（optimal stopping）与数据驱动的停止规则。它不是智能体停止方法，但可能为“迭代何时应当停止”提供可迁移的理论视角。","abstract_source":"https://proceedings.mlr.press/v306/wu26bs.html","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-07","preprint_at":"","source_updated_at":"","sources":["PMLR"],"families":["会议"],"source_urls":["https://proceedings.mlr.press/v306/wu26bs.html"],"code_links":[],"code_status":"unknown","code_evidence":"","score":4,"topics":["uncertainty"],"matched_terms":["optimal stopping"]},{"id":"e4d652f598c457db","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"The political economy of multi-agent governance","authors":[],"status":"posted","venue":"Anthropic","url":"https://www.anthropic.com/research/multi-agent-governance","document_type":"company_report","abstract":"Anthropic 讨论多个 AI 智能体共同执行任务时，个体激励与集体目标之间可能出现的冲突。","abstract_source":"https://www.anthropic.com/research/multi-agent-governance","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-12-09T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Anthropic"],"families":["公司报告"],"source_urls":["https://www.anthropic.com/research/multi-agent-governance"],"code_links":[],"code_status":"unknown","code_evidence":"","score":12,"topics":["agents"],"matched_terms":["multi-agent","agent"]},{"id":"0b61db4e9f4c07f7","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient","authors":["Aaron J. Li, Weijia Xu, Chandan Singh, Jeevana Priya Inala, Bin Yu, Ion Stoica, Michel Galley, Jianfeng Gao"],"status":"posted","venue":"Microsoft Research","url":"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/","document_type":"company_report","abstract":"微软研究团队考察编程智能体如何复用过去的经验，减少重复探索带来的时间与词元消耗。","abstract_source":"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-11-16T17:01:35+00:00","preprint_at":"","source_updated_at":"","sources":["Microsoft Research"],"families":["公司报告"],"source_urls":["https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":20,"topics":["agents","evolution"],"matched_terms":["agents","coding agents","learning from experience"]},{"id":"7f81c052cacb5ede","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence","authors":[],"status":"posted","venue":"DeepSeek","url":"https://arxiv.org/abs/2606.19348","document_type":"company_report","abstract":"DeepSeek 研究索引收录的长上下文技术报告，关注百万词元规模下的计算效率。","abstract_source":"https://arxiv.org/abs/2606.19348","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-06-24T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["DeepSeek"],"families":["公司报告"],"source_urls":["https://arxiv.org/abs/2606.19348"],"code_links":[],"code_status":"unknown","code_evidence":"","score":0,"topics":[],"matched_terms":[]},{"id":"fdee40757906ce63","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Harness Engineering for Self-Improvement","authors":["Lilian Weng"],"status":"posted","venue":"Lilian Weng","url":"https://lilianweng.github.io/posts/2026-07-04-harness/","document_type":"expert_blog","abstract":"Lilian Weng 讨论模型如何借助外部工具与反馈改进自身，以及如何评估这类改进。","abstract_source":"https://lilianweng.github.io/posts/2026-07-04-harness/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-07-04T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Lilian Weng"],"families":["专家博客"],"source_urls":["https://lilianweng.github.io/posts/2026-07-04-harness/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":8,"topics":["evolution"],"matched_terms":["self-improvement"]},{"id":"8ef9f008b913c323","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"microgpt","authors":["Andrej Karpathy"],"status":"posted","venue":"Andrej Karpathy","url":"https://karpathy.github.io/2026/02/12/microgpt/","document_type":"expert_blog","abstract":"Andrej Karpathy 用一个简短的 Python 程序，串起 GPT 模型的训练与推理过程。","abstract_source":"https://karpathy.github.io/2026/02/12/microgpt/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-02-12T07:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Andrej Karpathy"],"families":["专家博客"],"source_urls":["https://karpathy.github.io/2026/02/12/microgpt/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":0,"topics":[],"matched_terms":[]},{"id":"ca7befaefd6e444e","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"The Second Half","authors":["Shunyu Yao"],"status":"posted","venue":"Shunyu Yao","url":"https://ysymyth.github.io/The-Second-Half/","document_type":"expert_blog","abstract":"姚顺雨讨论 AI 研究中如何选定有意义的问题，以及如何衡量模型是否真正解决了问题。","abstract_source":"https://ysymyth.github.io/The-Second-Half/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2025-04-10T00:00:00+00:00","preprint_at":"","source_updated_at":"2025-04-10T00:00:00+00:00","sources":["Shunyu Yao"],"families":["专家博客"],"source_urls":["https://ysymyth.github.io/The-Second-Half/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":0,"topics":[],"matched_terms":[]}],"trends":[],"counts":{"all":6,"reports":3,"blogs":3,"published":4,"code":1},"parts":[]};</script><script>(()=>{
+<div id="compare-bar" role="region" aria-label="论文对照" hidden></div>
+<script>window.PAPER_DATA={"meta":{"title":"论文雷达","subtitle":"智能体 · 自进化 · 不确定性 · AI for Science · 信息论 · 博弈论","timezone":"Asia/Shanghai","generated_at":"2026-12-22T09:18:25+00:00","mode":"preview","displayed":12,"total_in_store":12,"display_truncated":false,"last_run":{"mode":"preview","checked_at":"2026-12-18"},"sources":{"公司报告 · OpenAI":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Anthropic":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · DeepSeek":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · 月之暗面 Kimi":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Google DeepMind":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Google DeepMind 模型卡":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Google Research":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Microsoft Research":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Apple Machine Learning Research":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"公司报告 · Amazon Science":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Lilian Weng":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Andrej Karpathy":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Shunyu Yao":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Jason Wei":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Sebastian Raschka":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Nathan Lambert":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Chip Huyen":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Eugene Yan":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Hamel Husain":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Tim Dettmers":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Sebastian Ruder":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"专家博客 · Sander Dieleman":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"arXiv":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature Machine Intelligence":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature Computational Science":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Nature Communications":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Science":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Science Advances":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"Science Robotics":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICLR.cc/2026/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICML.cc/2026/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"NeurIPS.cc/2026/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICLR.cc/2025/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICML.cc/2025/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"NeurIPS.cc/2025/Conference":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"PMLR":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"2026.acl":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"2026.emnlp":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"2026.naacl":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"CVPR2026":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"CVPR2025":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"},"ICCV2025":{"status":"untested","note":"已实现适配器；当前环境未完成在线端到端测试。"}}},"topics":[{"id":"agents","label":"智能体与工具使用"},{"id":"evolution","label":"自进化与可靠采用"},{"id":"uncertainty","label":"不确定性与可靠停止"},{"id":"reasoning","label":"推理与计算预算"},{"id":"science","label":"AI for Science"},{"id":"vision_robotics","label":"视觉与机器人"},{"id":"information_theory","label":"信息论"},{"id":"game_theory","label":"博弈论"}],"papers":[{"id":"33c31a7acc6bb037","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"A Society of Researchers: Designing Institutions for Populations of Autonomous Research Agents","authors":["Ali Asaria","Deep Gandhi","Tony Salomone"],"status":"preprint","venue":"arXiv","url":"https://arxiv.org/abs/2610.10468","document_type":"research_article","abstract":"关注大规模研究智能体如何共享计算资源、分配预算、独立评审和累积研究经验。其核心是为 autonomous research agents 设计组织制度，而不只是增加单个智能体的提示指令。","abstract_source":"https://arxiv.org/abs/2610.10468","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"","arxiv_id":"2610.10468","pdf_url":"","published_at":"2026-10-07T00:00:00+00:00","preprint_at":"2026-10-07T00:00:00+00:00","source_updated_at":"","sources":["arXiv"],"families":["arXiv"],"source_urls":["https://arxiv.org/abs/2610.10468"],"code_links":[],"code_status":"unknown","code_evidence":"","score":12,"topics":["science"],"matched_terms":["autonomous research","research agents"],"first_date":"2026-10-07","signals":[],"concepts":[]},{"id":"45a00286230c27a0","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"From Uncertainty to Action: Learning to Steer LLM Agents","authors":["Hanwen Li","Jinhao Duan","Guanhua Zhu","Junchi Lu","Bo Shen","Chenxi Yuan","Kaidi Xu"],"status":"preprint","venue":"arXiv","url":"https://arxiv.org/abs/2610.09115","document_type":"research_article","abstract":"区分“发现智能体可能失败”和“找到干预真正有用的时刻”。作者用反事实续跑结果学习干预价值（value of steering），并通过干预预算限制对原本成功轨迹的扰动。与不确定性驱动的行动调度直接相关。","abstract_source":"https://arxiv.org/abs/2610.09115","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"","arxiv_id":"2610.09115","pdf_url":"","published_at":"2026-10-06T00:00:00+00:00","preprint_at":"2026-10-06T00:00:00+00:00","source_updated_at":"","sources":["arXiv"],"families":["arXiv"],"source_urls":["https://arxiv.org/abs/2610.09115"],"code_links":[],"code_status":"unknown","code_evidence":"","score":10,"topics":["agents","uncertainty"],"matched_terms":["llm agents","value of steering"],"first_date":"2026-10-06","signals":["llm-agent"],"concepts":[]},{"id":"5dcdc8ccd2412d7f","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Large language models discover complementary heuristics for combinatorial optimization","authors":["Huatian Gong","Shuaian Wang","Dongping Song","Jiuh-Biing Sheu","Ran Yan"],"status":"published","venue":"Nature Machine Intelligence","url":"https://www.nature.com/articles/s42256-026-01307-8","document_type":"research_article","abstract":"LACE 先明确可核验的问题约束，再演化互补的启发式算法组合。它强调多个策略之间的互补性，可作为思考候选生成、组合选择与评测预算的参考。出版方明确提供作者代码与 MIT 许可信息。","abstract_source":"https://www.nature.com/articles/s42256-026-01307-8","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"10.1038/s42256-026-01307-8","arxiv_id":"","pdf_url":"","published_at":"2026-10-01T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Nature Machine Intelligence"],"families":["Nature"],"source_urls":["https://www.nature.com/articles/s42256-026-01307-8"],"code_links":["https://github.com/PJ-NTU/LACE"],"code_status":"verified","code_evidence":"https://www.nature.com/articles/s42256-026-01307-8#code-availability","score":8,"topics":["evolution"],"matched_terms":["complementary heuristics"],"code_checked_at":"2026-10-16","code_verification_note":"出版方 Code availability 明确列出作者代码及 MIT 许可；未运行代码或验证复现结果。","first_date":"2026-10-01","signals":[],"concepts":[]},{"id":"52d42a5ed5d7dc9c","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Reimagining research papers as interactive and reliable AI agents","authors":["Jiacheng Miao","Joe R. Davis","Yaohui Zhang","Jonathan K. Pritchard","James Zou"],"status":"published","venue":"Nature","url":"https://www.nature.com/articles/s41586-026-11044-y","document_type":"research_article","abstract":"Paper2Agent 将论文、代码和数据组织成可交互的 AI agents，并通过生成与运行测试改进工具接口。它把文献阅读扩展为方法调用，适合关注科学智能体与研究成果复用的读者。","abstract_source":"https://www.nature.com/articles/s41586-026-11044-y","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"10.1038/s41586-026-11044-y","arxiv_id":"","pdf_url":"","published_at":"2026-09-16T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Nature"],"families":["Nature"],"source_urls":["https://www.nature.com/articles/s41586-026-11044-y"],"code_links":[],"code_status":"unknown","code_evidence":"","score":6,"topics":["agents"],"matched_terms":["ai agents"],"first_date":"2026-09-16","signals":[],"concepts":[]},{"id":"572e9c3bbc2f5725","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"OctoTools: A Multi-Agent Framework with Extensible Tools for Complex Reasoning","authors":["Pan Lu","Bowen Chen","Sheng Liu","Rahul Thapa","Joseph Boen","James Zou"],"status":"published","venue":"ACL 2026","url":"https://aclanthology.org/2026.acl-long.1/","document_type":"research_article","abstract":"通过标准化工具卡、规划器和执行器，组织无需额外训练的多工具推理流程。该 multi-agent 框架研究工具扩展、任务规划和多步问题求解；这张卡片依据 ACL 官方出版记录，不依据预印本自述判断录用。","abstract_source":"https://aclanthology.org/2026.acl-long.1/","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"10.18653/v1/2026.acl-long.1","arxiv_id":"","pdf_url":"https://aclanthology.org/2026.acl-long.1.pdf","published_at":"2026-07","preprint_at":"","source_updated_at":"","sources":["ACL Anthology"],"families":["会议"],"source_urls":["https://aclanthology.org/2026.acl-long.1/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":6,"topics":["agents"],"matched_terms":["multi-agent"],"first_date":"","signals":[],"concepts":["multi-agent"]},{"id":"57533696d0c80bea","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Why Self-Distillation Helps and Hurts: Denoising vs. Signal Forgetting","authors":["Mingqi Wu","Archer Yi Yang","Qiang Sun"],"status":"published","venue":"ICML 2026","url":"https://proceedings.mlr.press/v306/wu26bs.html","document_type":"research_article","abstract":"分析反复自蒸馏中的去噪收益与信号遗忘，并研究最优停止（optimal stopping）与数据驱动的停止规则。它不是智能体停止方法，但可能为“迭代何时应当停止”提供可迁移的理论视角。","abstract_source":"https://proceedings.mlr.press/v306/wu26bs.html","abstract_note":"人工整理的样例导读，非论文原文摘要；请以来源页面为准。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-07","preprint_at":"","source_updated_at":"","sources":["PMLR"],"families":["会议"],"source_urls":["https://proceedings.mlr.press/v306/wu26bs.html"],"code_links":[],"code_status":"unknown","code_evidence":"","score":4,"topics":["uncertainty"],"matched_terms":["optimal stopping"],"first_date":"","signals":[],"concepts":["optimal-stopping"]},{"id":"e4d652f598c457db","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"The political economy of multi-agent governance","authors":[],"status":"posted","venue":"Anthropic","url":"https://www.anthropic.com/research/multi-agent-governance","document_type":"company_report","abstract":"Anthropic 讨论多个 AI 智能体共同执行任务时，个体激励与集体目标之间可能出现的冲突。","abstract_source":"https://www.anthropic.com/research/multi-agent-governance","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-12-09T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Anthropic"],"families":["公司报告"],"source_urls":["https://www.anthropic.com/research/multi-agent-governance"],"code_links":[],"code_status":"unknown","code_evidence":"","score":12,"topics":["agents"],"matched_terms":["multi-agent","agent"],"concepts":["multi-agent"]},{"id":"0b61db4e9f4c07f7","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient","authors":["Aaron J. Li, Weijia Xu, Chandan Singh, Jeevana Priya Inala, Bin Yu, Ion Stoica, Michel Galley, Jianfeng Gao"],"status":"posted","venue":"Microsoft Research","url":"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/","document_type":"company_report","abstract":"微软研究团队考察编程智能体如何复用过去的经验，减少重复探索带来的时间与词元消耗。","abstract_source":"https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-11-16T17:01:35+00:00","preprint_at":"","source_updated_at":"","sources":["Microsoft Research"],"families":["公司报告"],"source_urls":["https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":20,"topics":["agents","evolution"],"matched_terms":["agents","coding agents","learning from experience"],"concepts":[]},{"id":"7f81c052cacb5ede","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence","authors":[],"status":"posted","venue":"DeepSeek","url":"https://arxiv.org/abs/2606.19348","document_type":"company_report","abstract":"DeepSeek 研究索引收录的长上下文技术报告，关注百万词元规模下的计算效率。","abstract_source":"https://arxiv.org/abs/2606.19348","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-06-24T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["DeepSeek"],"families":["公司报告"],"source_urls":["https://arxiv.org/abs/2606.19348"],"code_links":[],"code_status":"unknown","code_evidence":"","score":0,"topics":[],"matched_terms":[],"concepts":[]},{"id":"fdee40757906ce63","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"Harness Engineering for Self-Improvement","authors":["Lilian Weng"],"status":"posted","venue":"Lilian Weng","url":"https://lilianweng.github.io/posts/2026-07-04-harness/","document_type":"expert_blog","abstract":"Lilian Weng 讨论模型如何借助外部工具与反馈改进自身，以及如何评估这类改进。","abstract_source":"https://lilianweng.github.io/posts/2026-07-04-harness/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-07-04T00:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Lilian Weng"],"families":["专家博客"],"source_urls":["https://lilianweng.github.io/posts/2026-07-04-harness/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":8,"topics":["evolution"],"matched_terms":["self-improvement"],"concepts":["policy-improvement"]},{"id":"8ef9f008b913c323","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"microgpt","authors":["Andrej Karpathy"],"status":"posted","venue":"Andrej Karpathy","url":"https://karpathy.github.io/2026/02/12/microgpt/","document_type":"expert_blog","abstract":"Andrej Karpathy 用一个简短的 Python 程序，串起 GPT 模型的训练与推理过程。","abstract_source":"https://karpathy.github.io/2026/02/12/microgpt/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2026-02-12T07:00:00+00:00","preprint_at":"","source_updated_at":"","sources":["Andrej Karpathy"],"families":["专家博客"],"source_urls":["https://karpathy.github.io/2026/02/12/microgpt/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":0,"topics":[],"matched_terms":[],"concepts":[]},{"id":"ca7befaefd6e444e","first_seen_at":"2026-12-18","record_changed_at":"2026-12-18","title":"The Second Half","authors":["Shunyu Yao"],"status":"posted","venue":"Shunyu Yao","url":"https://ysymyth.github.io/The-Second-Half/","document_type":"expert_blog","abstract":"姚顺雨讨论 AI 研究中如何选定有意义的问题，以及如何衡量模型是否真正解决了问题。","abstract_source":"https://ysymyth.github.io/The-Second-Half/","abstract_note":"人工整理的预览导读，详情见原文。","doi":"","arxiv_id":"","pdf_url":"","published_at":"2025-04-10T00:00:00+00:00","preprint_at":"","source_updated_at":"2025-04-10T00:00:00+00:00","sources":["Shunyu Yao"],"families":["专家博客"],"source_urls":["https://ysymyth.github.io/The-Second-Half/"],"code_links":[],"code_status":"unknown","code_evidence":"","score":0,"topics":[],"matched_terms":[],"concepts":[]}],"trends":[],"insights":{"end":"","series":[{"key":"llm-agent","group":"研究方向","label":"LLM Agent","description":"语言模型词（如 LLM）与智能体或工具调用词同时出现。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"information","group":"研究方向","label":"信息论","description":"命中信息论、互信息、熵与相对熵、编码、信道容量等术语之一。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"games","group":"研究方向","label":"博弈论","description":"命中博弈论、纳什均衡、激励机制、合作博弈等术语之一。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"multi-agent","group":"大模型与 Agent","label":"多智能体系统","description":"命中 LLM Agent，且匹配任一短语（multi agent、multiagent、agent collaboration、agent coordination、agent teams）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"tool-use","group":"大模型与 Agent","label":"工具调用","description":"命中 LLM Agent，且匹配任一短语（tool use、tool using、tool calling、function calling、tool augmented、tool invocation）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"memory","group":"大模型与 Agent","label":"智能体记忆","description":"命中 LLM Agent，且匹配任一短语（agent memory、long term memory、episodic memory、memory retrieval、memory management、memory augmented）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"planning","group":"大模型与 Agent","label":"规划与长程任务","description":"命中 LLM Agent，且匹配任一短语（planning、long horizon、task decomposition、plan generation）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"evolution","group":"大模型与 Agent","label":"自进化与反思","description":"命中 LLM Agent，且匹配任一短语（self evolving、self evolution、self improving、self improvement、self refinement、self reflection）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"calibration","group":"大模型与 Agent","label":"置信度与校准","description":"命中 LLM Agent，且匹配任一短语（calibration、miscalibration、overconfidence、underconfidence）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"reasoning","group":"大模型与 Agent","label":"推理与测试时计算","description":"命中 LLM Agent，且匹配任一短语（test time scaling、test time compute、inference time scaling、reasoning budget、chain of thought、reasoning tokens、multi hop reasoning）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"mutual-information","group":"信息论","label":"互信息估计与应用","description":"匹配任一短语（mutual information）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"conditional-mi","group":"信息论","label":"条件互信息","description":"匹配任一短语（conditional mutual information）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"information-bottleneck","group":"信息论","label":"信息瓶颈","description":"匹配任一短语（information bottleneck）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"rate-distortion","group":"信息论","label":"率失真与信源编码","description":"匹配任一短语（rate distortion、source coding）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"entropy","group":"信息论","label":"熵与相对熵","description":"匹配任一短语（shannon entropy、relative entropy、entropy rate、conditional entropy）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"channel","group":"信息论","label":"信道容量与编码","description":"匹配任一短语（channel capacity、channel coding、finite blocklength）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"nash","group":"博弈论","label":"纳什均衡","description":"匹配任一短语（nash equilibrium、nash equilibria）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"mechanism-design","group":"博弈论","label":"机制设计与激励","description":"匹配任一短语（mechanism design、incentive compatibility、auction theory、incentive compatible）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"no-regret","group":"博弈论","label":"无悔学习与相关均衡","description":"匹配任一短语（no regret learning、correlated equilibrium、correlated equilibria）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"shapley","group":"博弈论","label":"合作博弈与 Shapley 值","description":"匹配任一短语（cooperative game、cooperative games、shapley value、shapley values）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"mean-field","group":"博弈论","label":"平均场博弈","description":"匹配任一短语（mean field game、mean field games）。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"agent-information","group":"交叉研究","label":"Agent × 信息论","description":"同一篇论文同时命中 LLM Agent 与信息论。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"agent-games","group":"交叉研究","label":"Agent × 博弈论","description":"同一篇论文同时命中 LLM Agent 与博弈论。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"agent-uq","group":"交叉研究","label":"Agent × 不确定性量化","description":"LLM Agent 同时涉及不确定性量化、估计、置信度校准或保形预测等。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"multi-mechanism","group":"交叉研究","label":"多智能体 × 机制设计","description":"多智能体或智能体协作与机制设计、激励相容同时出现，不限语言模型。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]},{"key":"evolution-stopping","group":"交叉研究","label":"自进化 × 最优停止","description":"自进化或自改进与最优停止（optimal stopping）同时出现。","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"ids":[]}],"coverage":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"counts":{"all":6,"reports":3,"blogs":3,"published":4,"code":1},"parts":[],"theory":[{"id":"entropy","group":"信息论","name":"香农熵","english":"Shannon entropy","terms":["shannon entropy","entropy","conditional entropy","predictive entropy","entropy regularization","entropy estimation","maximum entropy"],"intuition":"猜一个结果有多难？概率越均匀，平均需要的提示就越多。","formula":"H(X) = −Σₓ p(x) log₂ p(x)","definition":"X 有 m 种可能取值，p(x) 是取到 x 的概率。零概率项计为 0，单位为比特。","theorem":"0 ≤ H(X) ≤ log₂ m。结果确定时取下界，所有结果等概率时取上界。","agent":"比较智能体选工具时的分布。高熵说明选择分散，是否选对还要看执行结果。","related":["mutual-information","kl","uncertainty"],"quiz":{"question":"四个工具各有四分之一的概率被选中，选择熵是多少？","choices":["1 比特","2 比特","4 比特"],"correct":1,"explanation":"四种等概率结果达到熵的上界 log₂ 4 = 2。"},"source":{"title":"MIT 6.441 · Entropy and divergence","url":"https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=17"}},{"id":"mutual-information","group":"信息论","name":"互信息","english":"Mutual information","terms":["mutual information","mutual information estimation","mutual information maximization","information gain"],"intuition":"知道一个变量后，平均能少猜多少另一个变量？","formula":"I(X; Y) = H(X) − H(X | Y)","definition":"X、Y 是有限离散变量。H(X | Y) 是观察 Y 后对 X 的条件熵按 Y 取平均。","theorem":"互信息对称且非负，当且仅当 X 与 Y 独立时为 0。","agent":"估计工具返回值和任务成功之间的统计关联。单靠这种关联无法判断工具是否导致成功。","related":["entropy","conditional-mi","data-processing"],"quiz":{"question":"两次独立投掷公平硬币，已知第一次能提供多少关于第二次的信息？","choices":["0 比特","半比特","1 比特"],"correct":0,"explanation":"第一次的结果不会改变第二次的概率分布。"},"source":{"title":"MIT 6.441 · Mutual information","url":"https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=23"}},{"id":"conditional-mi","group":"信息论","name":"条件互信息","english":"Conditional mutual information","terms":["conditional mutual information","conditional information gain","conditional mutual information estimation"],"intuition":"已有背景信息后，一条新证据还能增加多少信息？","formula":"I(X; Y | Z) = H(X | Z) − H(X | Y,Z)","definition":"对有限离散变量，Z 是已有背景，Y 是新增证据，X 是关心的目标。对所有背景取加权平均。","theorem":"由互信息链式法则，联合观察 Z 和 Y 提供的信息量，等于单看 Z 提供的信息量加上给定 Z 后 Y 的条件互信息。后者非负，可能比无条件互信息更大。","agent":"衡量已有检索记录下，第二个来源还能为答案提供多少信息。重复转载可能几乎没有增益。","related":["mutual-information","information-bottleneck","value-of-information"],"quiz":{"question":"如果第二次检索完全复制已有记录 Z，它对目标 X 的条件互信息是多少？","choices":["等于 X 的熵","等于 Z 的熵","恒为 0"],"correct":2,"explanation":"给定 Z 后，复制出的证据已经确定，无法进一步降低条件熵。"},"source":{"title":"MIT 6.441 · Conditional mutual information","url":"https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=27"}},{"id":"kl","group":"信息论","name":"KL 散度","english":"Kullback–Leibler divergence","terms":["kullback–leibler divergence","kl divergence","kl divergences","relative entropy","kl regularization","kl penalty","kl-regularized","kl-constrained","kullback leibler divergences"],"intuition":"若真实结果服从 P，用 Q 预测时平均多付出多少对数损失？","formula":"Dₖₗ(P ∥ Q) = Σₓ P(x) log₂[P(x) / Q(x)]","definition":"P、Q 是同一有限集合上的分布。只计 P(x) \u003e 0 的项，其中若有 Q(x) = 0，散度为正无穷。","theorem":"吉布斯不等式说明散度非负，恰在 P = Q 时为 0。交换两个分布通常会改变结果。","agent":"监测同一状态下新策略相对旧策略的动作分布变化。方向会决定哪类变化受到重罚。","related":["entropy","mutual-information","policy-improvement"],"quiz":{"question":"某个动作在 P 下可能发生，在 Q 下概率为 0。Dₖₗ(P ∥ Q) 为多少？","choices":["正无穷","0","1 比特"],"correct":0,"explanation":"Q 排除了 P 下真实可能的结果，对应的对数损失无界。"},"source":{"title":"MIT 6.441 · Entropy and divergence","url":"https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=16"}},{"id":"data-processing","group":"信息论","name":"数据处理不等式","english":"Data processing inequality","terms":["data processing inequality","data processing inequalities","strong data processing inequality"],"intuition":"只靠加工已有记录，能凭空获得关于目标的新信息吗？","formula":"X → Y → Z  ⇒  I(X; Z) ≤ I(X; Y)","definition":"对有限离散变量，箭头表示给定记录 Y 后，加工结果 Z 与目标 X 条件独立。","theorem":"在这条马尔可夫链下，损失量恰好是给定 Z 后 X 与 Y 的条件互信息。若它为 0，加工保留了 Y 中与 X 有关的全部信息。","agent":"比较完整轨迹和轨迹摘要。摘要可能更方便决策，若还查询了外部工具，就要重新检查条件独立假设。","related":["conditional-mi","mutual-information","information-bottleneck"],"quiz":{"question":"哪一步可能让上述马尔可夫链条件失效？","choices":["给记录重新排序","额外读取含有目标线索的新数据库","把记录转成另一种无损格式"],"correct":1,"explanation":"新数据库可能提供记录之外的证据，使 Z 在给定 Y 后仍依赖 X。"},"source":{"title":"MIT 6.441 · Sufficient statistic and data-processing","url":"https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=31"}},{"id":"information-bottleneck","group":"信息论","name":"信息瓶颈","english":"Information bottleneck","terms":["information bottleneck","information bottlenecks","variational information bottleneck","deep information bottleneck"],"intuition":"记忆有限时，怎样保留与任务有关的内容，又减少无关细节？","formula":"min [ I(X; Z) − β I(Z; Y) ]","definition":"在有限离散情形，给定输入 X 和目标 Y 的联合分布，选择编码规则 P(Z | X)。Z 是表示，β ≥ 0 是任务信息的权重。","theorem":"若 Z 只由 X 编码得到，它所含的任务信息不会超过 X。当 β = 0 时，常量表示就能达到目标函数的最小值 0。","agent":"设计智能体记忆时，可把轨迹当作 X、后续任务标签当作 Y。目标换了，先前丢弃的细节可能重新有用。","related":["data-processing","rate-distortion","mutual-information"],"quiz":{"question":"在目标函数中增大 β，会更看重什么？","choices":["让表示固定不变","逐字保留所有输入","保留关于任务目标的信息"],"correct":2,"explanation":"任务互信息前面的系数是 −β。增大 β 后，保留相同数量的任务信息能让目标函数下降更多。"},"source":{"title":"Tishby 等 · The Information Bottleneck Method","url":"https://arxiv.org/abs/physics/0004057"}},{"id":"rate-distortion","group":"信息论","name":"率失真理论","english":"Rate–distortion theory","terms":["rate–distortion theory","rate distortion","rate distortion function","lossy source coding"],"intuition":"如果允许一定的还原误差，平均每个符号最少需要多少比特？","formula":"R(D) = min I(X; X̂)   满足 E[d(X,X̂)] ≤ D","definition":"X 是原符号，X̂ 是重建值，d 是非负失真函数，D 是平均失真上限。在满足约束的重建条件分布中求最小值。","theorem":"香农率失真定理给出有限字母、独立同分布信源在有界逐符号失真下的渐近最小码率 R(D)，这里 D 高于最小可达失真。","agent":"规划历史记录的存储预算前，先定义丢失关键步骤的代价。真实轨迹常有时间依赖，套用独立信源结论要谨慎。","related":["entropy","information-bottleneck","data-processing"],"quiz":{"question":"允许的平均失真上限变大，最小所需码率会如何变化？","choices":["一定升高","降低或持平","一定降到 0"],"correct":1,"explanation":"放宽约束后，原先可用的方案仍然可用，最小值不会增大。"},"source":{"title":"MIT 6.441 · Shannon’s rate-distortion theorem","url":"https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=247"}},{"id":"nash","group":"博弈论","name":"纳什均衡","english":"Nash equilibrium","terms":["nash equilibrium","nash equilibria","mixed strategy equilibrium","pure strategy equilibrium","nash convergence","nash equilibrium computation","approximate nash","nash games"],"intuition":"如果其他人都保持原策略，谁还有动力单独改变策略？","formula":"uᵢ(σᵢ*, σ₋ᵢ*) ≥ uᵢ(σᵢ, σ₋ᵢ*)","definition":"σᵢ* 是玩家 i 的候选均衡策略，σ₋ᵢ* 是其他人的策略，uᵢ 是期望收益。不等式需对每位玩家和所有替代策略 σᵢ 成立。","theorem":"纳什存在定理保证每个有限玩家、有限行动的标准式博弈至少有一个允许混合策略的纳什均衡。纯策略均衡可能不存在。","agent":"让多个智能体争用同一工具，固定其他智能体后分别测试单方偏离。只测试少数策略可能漏掉有利偏离。","related":["no-regret","mechanism-design","multi-agent"],"quiz":{"question":"在纳什均衡下，哪件事有保证？","choices":["每个人的收益都相同","团队收益达到最大","任何人都不能靠单方偏离提高期望收益"],"correct":2,"explanation":"均衡只考察其他人维持策略时的单方改动。联合改变策略仍可能让多人受益。"},"source":{"title":"MIT 14.126 · Noncooperative Game Theory","url":"https://ocw.mit.edu/courses/14-126-game-theory-spring-2016/a4d0a3949ab29c2a2f55442a9723d205_MIT14_126S16_noncoop.pdf#page=19"}},{"id":"no-regret","group":"博弈论","name":"外部遗憾与无悔学习","english":"No-regret learning","terms":["no-regret learning","no-regret","external regret","regret minimization","regret minimisation","regret matching","coarse correlated equilibrium","coarse correlated equilibria","sublinear regret"],"intuition":"回看多轮决策，如果从头到尾只选同一个动作，最多能多赚多少？","formula":"R(T) = maxₐ Σₜ [uₜ(a) − uₜ(aₜ)]","definition":"T 是轮数，aₜ 是实际动作。uₜ(a) 表示保持当轮其他人动作不变时，改选固定动作 a 的收益。若平均遗憾的正部趋于 0，就称无外部遗憾。","theorem":"重复同一有限博弈，若每位玩家都有 R(T)/T ≤ ε，联合动作的经验分布就是 ε 粗相关均衡。即每人事先换成任一固定动作，平均增益都不超过 ε。","agent":"检查多个智能体长期选择工具的表现。若只观察到已选工具的回报，需要另行估计未选动作的收益。","related":["nash","best-arm","multi-agent"],"quiz":{"question":"计算外部遗憾时，基准策略可以怎样选择？","choices":["事后找出全程表现最好的同一个动作","每轮都事后选择当轮最优动作","只看最后一轮的最优动作"],"correct":0,"explanation":"同一个动作要用于全部轮次，最大化符号在求和之外。"},"source":{"title":"Stanford CS364A · No-Regret Dynamics","url":"https://theory.stanford.edu/~tim/f13/l/l17.pdf"}},{"id":"mechanism-design","group":"博弈论","name":"机制设计与激励相容","english":"Mechanism design","terms":["mechanism design","incentive compatibility","incentive compatible","truthful mechanisms","truthful mechanism","second price auction","vickrey auction","auction design"],"intuition":"参与者掌握私人信息时，怎样定规则，才能让诚实申报对他们有利？","formula":"uᵢ(vᵢ, b₋ᵢ) ≥ uᵢ(bᵢ, b₋ᵢ)","definition":"固定真实估值 vᵢ，uᵢ 表示不同报价下的净收益。对任意他人报价 b₋ᵢ 和本人报价 bᵢ 都成立，称诚实报价为弱占优策略。","theorem":"单物品密封二价拍卖中，每人知道自己的私人估值。若赢家收益为估值减支付额，输家收益为 0，且无预算约束，诚实报价弱占优。","agent":"给智能体分配一次计算机会时，可让最高报价者按第二高价支付。若积分无实际成本，收益假设可能失效。","related":["nash","shapley","multi-agent"],"quiz":{"question":"三名智能体分别报价 10、7、3，标准无底价二价拍卖中赢家支付多少？","choices":["10","7","3"],"correct":1,"explanation":"最高报价者获得物品，支付其余报价中的最高值 7。"},"source":{"title":"Karlin 与 Peres · Game Theory, Alive，定理 14.2.3","url":"https://homes.cs.washington.edu/~karlin/GameTheoryBook.pdf#page=247"}},{"id":"shapley","group":"博弈论","name":"夏普利值","english":"Shapley value","terms":["shapley value","shapley values","shapley attribution","shapley-based","shapley value estimation","cooperative game theory","shapley effects","shapley interaction"],"intuition":"成员之间可能互相补足。换遍加入顺序后，一个成员平均贡献了多少？","formula":"φᵢ = Eπ [v(Sᵢ ∪ {i}) − v(Sᵢ)]","definition":"从全部成员 N 的排列中等概率抽取 π，Sᵢ 是排列中先于 i 的成员集合，v(S) 是集合 S 的价值。","theorem":"效率性质给出 Σᵢ φᵢ = v(N) − v(∅)。每种顺序的边际贡献逐项相加，恰好得到从空集到全体的总增益。","agent":"分别评测检索、规划和验证模块的组合，分摊成功率增量。结果依赖任务集、评分方式和缺少模块时的替代方案。","related":["mechanism-design","multi-agent","value-of-information"],"quiz":{"question":"两个模块单独使用价值均为 0，一起使用价值为 10，空集价值为 0。每个模块分多少？","choices":["先安装的模块分 10","两个模块各分 10","两个模块各分 5"],"correct":2,"explanation":"每个模块有一半机会排在第二位，此时贡献 10。排第一时贡献 0，平均为 5。"},"source":{"title":"CMU · The Explanation Game","url":"https://course.ece.cmu.edu/~ece739/lectures/18739-2020-spring-lecture-14-shapley.pdf#page=12"}},{"id":"uncertainty","group":"不确定性与决策","name":"不确定性量化","english":"Uncertainty quantification","terms":["uncertainty quantification","predictive uncertainty","epistemic uncertainty","aleatoric uncertainty","uncertainty estimation","uncertainty decomposition","model uncertainty","uncertainty-aware"],"intuition":"结果波动可能来自环境本身，也可能来自我们对环境了解有限。再收集数据能减少哪一部分？","formula":"Var(Y) = E[Var(Y | Θ)] + Var(E[Y | Θ])","definition":"固定输入和已有数据，Y 是数值结果，Θ 是按后验分布取值的模型参数。前项是模型内平均方差，后项是模型间预测均值的方差。","theorem":"只要 Y 有有限二阶矩，全方差公式就成立。将两项解释为随机不确定性和认知不确定性，还取决于模型如何刻画噪声和未知量。","agent":"分析工具耗时。即便各模型预测的平均耗时一致，实际调用仍可能因网络波动而超时。","related":["entropy","calibration","conformal"],"quiz":{"question":"各候选模型的预测均值完全相同，但模型内方差都大于 0。哪一项为 0？","choices":["模型内平均方差","模型间预测均值的方差","总预测方差"],"correct":1,"explanation":"固定不变的均值没有模型间波动，模型内波动仍保留在总方差中。"},"source":{"title":"Egele 等 · AutoDEUQ","url":"https://arxiv.org/abs/2110.13511"}},{"id":"calibration","group":"不确定性与决策","name":"置信度校准","english":"Confidence calibration","terms":["confidence calibration","probability calibration","model calibration","uncertainty calibration","calibration error","expected calibration error","temperature scaling","reliability diagram","reliability diagrams","miscalibration","probabilistic calibration","well-calibrated predictions","confidence miscalibration"],"intuition":"在所有自称有八成把握的预测中，长期来看究竟有多少是对的？","formula":"E[C | P] = P","definition":"P 是给预测结果的置信度，取值在 0 到 1 之间。预测正确时 C = 1，错误时 C = 0。等式几乎处处成立表示完全校准。","theorem":"完全校准蕴含平均置信度等于总体准确率，反过来未必成立。不同置信度区间的高估和低估可以相互抵消。","agent":"按预计成功率给工具调用分组，画出各组实际成功率。检查每组样本量，避免把小样本波动当成持续偏差。","related":["uncertainty","conformal","value-of-information"],"quiz":{"question":"某组预测平均置信度为 90%，实际准确率为 65%。该组样本表现如何？","choices":["过度自信 25 个百分点","信心不足 25 个百分点","完全校准"],"correct":0,"explanation":"样本中报出的把握比实际准确率高出 90% − 65% = 25 个百分点。"},"source":{"title":"Guo 等 · On Calibration of Modern Neural Networks","url":"https://proceedings.mlr.press/v70/guo17a.html"}},{"id":"conformal","group":"不确定性与决策","name":"保形预测","english":"Conformal prediction","terms":["conformal prediction","split conformal","conformal inference","conformalized quantile regression","conformal prediction sets","conformal predictors","conformal calibration","conformal uncertainty quantification"],"intuition":"与其只给一个答案，能否返回一组候选，让真值以指定的长期比例落在其中？","formula":"C(x) = {y ∣ s(x,y) ≤ q}，k = ⌈(n+1)(1−α)⌉","definition":"对输入 x 和候选值 y，预先固定分数 s，分数越小越匹配。以 n 个校准样本真值分数中第 k 小者作 q，若 k = n+1 则取正无穷。0 \u003c α \u003c 1。","theorem":"若校准分数和新样本真值分数可交换，则分割保形法给出的集合 C(x) 以至少 1−α 的概率覆盖真值。该概率对校准集和新样本共同取平均。","agent":"为有标准工具标签的任务返回候选工具集。若任务类型突然变化，应重新检查可交换性，不能直接沿用原覆盖承诺。","related":["calibration","uncertainty","best-arm"],"quiz":{"question":"目标覆盖率为 90% 时，标准分割保形法通常保证什么？","choices":["每种任务都恰好覆盖 90%","每个候选答案有 90% 概率正确","满足条件时边际覆盖率至少为 90%"],"correct":2,"explanation":"边际保证允许不同任务子群有不同覆盖率，实际覆盖率也可能高于目标。"},"source":{"title":"Angelopoulos 与 Bates · A Gentle Introduction to Conformal Prediction","url":"https://arxiv.org/abs/2107.07511"}},{"id":"optimal-stopping","group":"不确定性与决策","name":"最优停止","english":"Optimal stopping","terms":["optimal stopping","optimal stopping time","optimal stopping problems","stopping rule","stopping rules","snell envelope","optimal stopping policy"],"intuition":"现在提交答案，还是再查一步？要把当前收益与继续后还能择机停止的价值比较。","formula":"V(t) = max{G(t), E[V(t+1) | Fₜ]}，V(T) = G(T)","definition":"Fₜ 是第 t 轮已有信息，G(t) 是立即停止的净收益，V(t) 是最优期望净收益。最后一轮 T 必须停止。","theorem":"若每轮净收益均可积且当时可知，从截止轮倒推，在 G(t) 首次等于 V(t) 时停止，可最大化期望净收益。","agent":"给检索设置轮数上限，将已付成本计入各轮停止收益。若当前答案的真实质量不可见，可先估计给定现有证据的期望质量。","related":["value-of-information","uncertainty","policy-improvement"],"quiz":{"question":"立即提交净得 8 分，继续后按最优规则的期望净收益为 7 分。应如何选？","choices":["立即提交","继续一轮","随机选择才最优"],"correct":0,"explanation":"两项都已计入成本，当前可得的 8 分更高。"},"source":{"title":"Optimal stopping and Snell envelopes，命题 3.1","url":"https://arxiv.org/pdf/1411.3981#page=4"}},{"id":"value-of-information","group":"不确定性与决策","name":"信息价值","english":"Value of information","terms":["value of information","expected value of information","value of perfect information","value of sample information","information value"],"intuition":"知道一条新消息后能调整行动，这种灵活性平均值多少？","formula":"VOI = E[maxₐ E[u(a,X) | Y]] − maxₐ E[u(a,X)]","definition":"X 是未知状态，Y 是行动前可见的信号，a 是有限集合中的行动，u 是可积收益。第一项先看信号再选，第二项直接选。","theorem":"若观察免费、不改变环境和可选行动，信息价值非负，因为总可以忽略信号。若同一行动对几乎所有信号都最优，信息价值为 0。","agent":"决定要不要调用验证工具。先算它可能改变决策带来的期望收益，再扣除延迟和调用成本。","related":["conditional-mi","optimal-stopping","best-arm"],"quiz":{"question":"某次验证预计能让最优期望收益从 8 提升到 10，验证成本为 3。净增益是多少？","choices":["正 2","负 1","正 5"],"correct":1,"explanation":"新信息本身值 2，扣除 3 的成本后净增益为 −1。"},"source":{"title":"Poole 与 Mackworth · The Value of Information and Control","url":"https://artint.info/3e/html/ArtInt3e.Ch12.S4.html"}},{"id":"multi-agent","group":"智能体学习","name":"多智能体协作","english":"Multi-agent cooperation","terms":["multi-agent cooperation","multi-agent","multiagent","multi-agent systems","multi-agent reinforcement learning","multiagent reinforcement learning","cooperative agents","agent collaboration","agent coordination","multi-agent collaboration","markov games","markov game"],"intuition":"多名智能体共享目标时，各自挑选看起来最好的动作，能组成最好的团队方案吗？","formula":"V*(s) = maxₐ E[r + γV*(S′) | s,a]","definition":"s 为团队状态，a 是所有成员组成的联合动作，r 是共享奖励，S′ 是下一状态，γ 是满足 0 ≤ γ \u003c 1 的折扣因子。V* 是最优期望折扣回报。","theorem":"若共享奖励有界，状态与动作有限，环境平稳且满足马尔可夫性，能观察完整状态的中央决策者可以按联合动作求解。此时存在确定性平稳最优联合策略。","agent":"给两个检索智能体分配互补来源。若成员只能看到各自的局部信息，又无法通信，集中求得的策略可能无法执行。","related":["nash","shapley","policy-improvement"],"quiz":{"question":"两个成员各有 3 种动作，任意组合都可行，共有多少种联合动作？","choices":["3 种","6 种","9 种"],"correct":2,"explanation":"第一个成员的每种动作都能与第二个成员的 3 种动作组合，共 3 × 3 = 9 种。"},"source":{"title":"Boutilier · Sequential Optimality and Coordination in Multiagent Systems","url":"https://www.cs.toronto.edu/~cebly/Papers/_download_/seqCoord.pdf#page=2"}},{"id":"best-arm","group":"智能体学习","name":"最佳臂识别","english":"Best-arm identification","terms":["best-arm identification","best arm selection","pure exploration","simple regret","best arm","multi-armed bandit","multi-armed bandits"],"intuition":"有限评测次数用完后，要交付哪一个方案，才能尽量接近真正最好的方案？","formula":"Pr(μ* − μ(î) \u003e ε) ≤ 2K exp(−nε²/2)","definition":"一个“臂”代表一个方案。K 个方案各采样 n 次，选样本均值最高者 î。μ* 是最高真实均值，μ(î) 是被选方案的真实均值，ε \u003e 0 是容许差距。","theorem":"每个方案的回报在 [0,1] 内且独立同分布时，对各方案使用霍夫丁不等式和并集界可得上式。若最优与次优很接近，近似最优仍可能选错第一名。","agent":"用相同评测次数挑选工具路由规则。要比较最终部署的表现，还应保留独立测试任务，避免重复挑选带来的乐观偏差。","related":["no-regret","uncertainty","policy-improvement"],"quiz":{"question":"若每个方案的样本均值与真实均值最多差 0.02，选样本均值最高者最多损失多少真实均值？","choices":["0.02","0.04","一定没有损失"],"correct":1,"explanation":"最优方案可能被低估 0.02，选中方案又可能被高估 0.02，两项相加为 0.04。"},"source":{"title":"Nan Jiang · Concentration Inequalities and Multi-Armed Bandits","url":"https://nanjiang.cs.illinois.edu/files/cs598/note_bandit.pdf#page=2"}},{"id":"policy-improvement","group":"智能体学习","name":"策略改进","english":"Policy improvement","terms":["policy improvement","policy iteration","policy improvement theorem","generalized policy iteration","safe policy improvement","approximate policy iteration","policy self-improvement","self-improvement","self-improving agents","policy refinement","policy optimization via policy iteration"],"intuition":"评估旧策略后，只改变当前一步，再沿用旧策略。如果每个状态都不吃亏，持续使用新策略会怎样？","formula":"π′(s) ∈ argmaxₐ Qπ(s,a)  ⇒  Vπ′(s) ≥ Vπ(s)","definition":"π 是旧策略，π′ 是新策略。Vπ(s) 是从状态 s 执行 π 的期望折扣回报，Qπ(s,a) 是先做动作 a 再执行 π 的期望折扣回报。","theorem":"在有限、平稳、奖励有界的马尔可夫决策过程中，若折扣因子满足 0 ≤ γ \u003c 1，策略改进定理保证对准确 Qπ 逐状态贪心更新不会降低任何状态的价值。","agent":"智能体可依据回放评估下一步该调用哪个工具。若评分偏差很大，反复自我修改仍可能退步，应在独立任务上复测。","related":["multi-agent","best-arm","kl"],"quiz":{"question":"哪种做法会使这里的改进保证无法直接应用？","choices":["只用少量带噪声的估计替代准确动作价值","每个状态都按准确价值择优","多个最优动作并列时固定选其中一个"],"correct":0,"explanation":"估计误差可能颠倒动作的优劣次序，破坏逐状态改进的前提。"},"source":{"title":"Sutton 与 Barto · Reinforcement Learning，§4.2","url":"https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf#page=108"}}],"guides":[{"name":"大模型与 Agent","label":"可靠性与校准","pair":[{"id":"57f583cc16dbaebe","short":"怎样让模型如实报告置信度？","question":"模型可能知道自己没把握，却仍给出很高的置信度。改变评分规则，能让这个数字更可信吗？","method":"作者告诉模型，答题对错和所报置信度如何影响得分，再让它对比同批问题，逐题报告置信度。","result":"作者在 5 个模型、4 个基准上测试，报告置信度校准和区分对错的能力有所改善，较强模型的收益更稳定。","check":"只加评分规则、只让模型对比多道题、两者同时使用，哪种设置的校准误差最低？答题准确率是否也有变化？","term":"置信度校准 · Confidence calibration","definition":"把模型说有 80% 把握的答案放在一起。若它校准得好，这组答案里应有约八成答对。单看一道题，无法检验这个比例。","quote":"explicit scoring incentives and batch contrast improve confidence calibration, correct-versus-incorrect discrimination, and high confidence reliability","name":"Betting on Truth","tag":"评分激励","focus":"通过外部规则，让模型对不同答案报告更可信的概率。","proof":"在不更新参数的情况下，比较置信度与真实正确率的关系。"},{"id":"7a315c1ed5c2d8f6","short":"模型的把握来自图中哪一块？","question":"即便整组预测的置信度与正确率一致，怎么知道模型答这道题时，真正依赖了它指出的图像区域？","method":"TraceConf 让模型标出证据区域、给出答案和置信度。训练时分别遮住和只留该区域，检查这块证据是否必要、是否足够。","result":"在 6 个多模态基准上，作者报告平均校准表现改善。遮住模型指出的区域时，置信度降幅更大。","check":"遮住同样大小的随机区域时，置信度也会下降吗？对照组如何排除单纯遮挡带来的影响？","term":"反事实检验 · Counterfactual test","definition":"保持问题不变，改变图像中被认为关键的证据，再看回答或置信度是否随之改变。","quote":"removing the declared regions causes larger confidence drops","name":"TraceConf","tag":"视觉证据","focus":"给置信度找到具体的图像依据，并检查其作用。","proof":"训练后遮住证据或只保留证据，检查置信度如何变化。"}],"lead":"置信度校准好了，就说明模型看对了证据吗？","take":"第一篇关注报告的概率是否可信，第二篇进一步检查模型依赖哪些视觉信息。评价智能体时，可以分别记录置信度和改变证据后的行为。","quiz":"模型对 100 道题都报 80% 的把握，最终恰好答对 80 道。能据此认定什么？","choices":["模型已能区分哪道题会答错","这一组的报告概率与实际正确率一致","每个回答都找到了正确证据"],"correct":1,"answer":"每题都报同一个数，也能让这组题的平均值吻合。要判断能否区分对错，还要比较不同样本的置信度。要判断证据是否有效，还要改变证据做对照。"},{"name":"信息论","label":"互信息估计与应用","pair":[{"id":"a1de622363622f6a","short":"机器人该留下哪些示范来学习？","question":"一次操作虽然成功，机器人自己看到的信息足以让它学会这一步吗？","method":"FOCUS 估计给定机器人当前观测后，辅助观测能为动作判断补充多少信息，再筛除可观测性低的示范。","result":"作者报告，在六项操作任务中，仅保留六成示范，闭环成功率比用全部示范训练平均高 20.5 个百分点。","check":"同样保留六成示范，按可观测性筛选比随机抽样多提高了多少成功率？","term":"条件互信息 · Conditional mutual information","definition":"已知机器人自己能看到的画面后，额外观测还能减少多少对下一步动作的不确定性。额外信息越多，原画面可能遗漏得越多。","quote":"FOCUS improves closed-loop policy success by an average of 20.5 percentage points over training on the full dataset","name":"FOCUS","tag":"机器人学习","focus":"给定策略能看到的内容，辅助观测还透露了多少动作信息？","proof":"筛选示范后，比较六项机器人任务的闭环成功率。"},{"id":"85f64f67230cb568","short":"哪些变量应该放在一起预测？","question":"同时预测多个数值时，怎样让预测范围既紧凑，又能逐组画出来看？","method":"FMCP 把输出变量分组，为各组构造低维预测区域，再联合校准所有区域的覆盖率。","result":"作者证明，在椭圆分布假设下，使预测区域体积最小的两两分组，也使各对变量的条件互信息之和最大。","check":"当数据偏离椭圆分布时，采用不依赖分布假设的版本还能把预测区域缩小多少？","term":"联合覆盖率 · Joint coverage","definition":"所有输出的真实值同时落入各自预测区域的概率。","quote":"the volume-minimizing pairwise output-partition maximizes the sum of conditional mutual information across output pairs.","name":"FMCP","tag":"保形预测","focus":"给定条件后，哪些输出变量之间仍共享较多信息？","proof":"在椭圆分布假设下，证明最小体积配对与互信息目标之间的关系。"}],"lead":"为什么同一个量，既能用于筛数据，也能用于分组？","take":"先写出已知什么，再写出想预测什么。FOCUS 用辅助观测发现原观测缺少的信息，FMCP 用输出变量间的依赖关系安排配对。两篇优化的目标不同。","quiz":"在 FOCUS 的设定下，如果提供辅助视角后对动作的判断明显更准，通常意味着什么？","choices":["原来的观测可能漏掉了重要线索","原来的观测已经包含所有动作线索","这条示范的操作一定失败了"],"correct":0,"answer":"给定原观测后，辅助视角仍能提供明显的额外信息，说明原视角可能不够用。操作是否成功是另一个问题。"},{"name":"博弈论","label":"纳什均衡","pair":[{"id":"6834669649fe8fc7","short":"策略和运行框架能否轮流改进？","question":"智能体的策略和运行框架相互影响，怎样让两者配合得更好？","method":"DuetHarness 先固定策略，用执行反馈修改运行框架，再固定框架，让策略在新旧框架上训练。","result":"作者报告，使用 Qwen3.5-9B 时，交替优化在三项智能体基准上均优于原始智能体和强基线。","check":"论文是否测量了距纳什均衡还有多远，还是只比较了任务得分？","term":"纳什均衡 · Nash equilibrium","definition":"在这篇论文设定的理想状态下，策略或框架任意一方单独调整都无法再提高共同收益。","quote":"Across three agent benchmarks with Qwen3.5-9B, DuetHarness consistently outperforms the corresponding vanilla agent and strong baselines.","name":"DuetHarness","tag":"智能体协作优化","focus":"把智能体策略与运行框架看作具有共同目标的双方。","proof":"三项任务基准上的得分和消融实验。均衡是理想化目标。"},{"id":"771e3ebb68ecc0d3","short":"轮流更新能让策略收敛吗？","question":"在有限精确势博弈中，轮流更新和同时更新能否都让策略收敛到纳什均衡？","method":"作者假设各方可获得完整期望收益且初始遗憾为零，分别分析普通遗憾匹配和改进版 RM+。","result":"作者证明，两种规则在轮流更新时都收敛到一个纳什均衡，同时更新的普通遗憾匹配则存在反例。","check":"如果智能体只能从采样轨迹估计收益，证明里的哪一步需要重新验证？","term":"遗憾匹配 · Regret matching","definition":"如果过去一直改用某个动作本来能多得分，这个差额就是该动作的正遗憾。遗憾匹配让正遗憾较大的动作更有机会被选中。","quote":"With alternating updates, both rules converge to a single Nash equilibrium.","name":"Regret Matching","tag":"博弈收敛","focus":"研究有限精确势博弈中，遗憾匹配如何更新策略。","proof":"在完整期望收益、零初始遗憾等条件下给出收敛证明。"}],"lead":"任务得分提高，能证明策略收敛到纳什均衡吗？","take":"任务得分只说明当前配置的表现。证明收敛还需说明更新规则、可获得的收益信息与博弈结构。两篇都用交替更新，第二篇的定理不能直接套用到第一篇。","quiz":"一个智能体在三项基准上的得分都提高了。仅凭这个结果，能推断它已经达到纳什均衡吗？","choices":["能，得分提高就表示双方都不能再改进","能，只要双方轮流更新即可","不能，还需检查单方改变策略是否有利"],"correct":2,"answer":"得分提高描述的是相对于基线的变化。检查均衡则需要固定其他参与者的策略，考察任意一方是否还能通过单独改变策略获益。"}],"references":[]};</script><script>(()=>{
 'use strict';
+// Rules, editorial material and private reading state have separate data sources.
+function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
+ const {series,coverage,end}=D.insights;
+ const panel=$('research-panel');
+ const terms=new Map(D.theory.map(x=>[x.id,x]));
+ const termsFor=p=>(p.concepts||[]).map(key=>terms.get(key)).filter(Boolean);
+ const paper=id=>D.papers.find(p=>p.id===id)||D.references.find(p=>p.id===id);
+ const examples=new Map(D.guides.flatMap(g=>g.pair.map(a=>[a.id,a])));
+ const guided=p=>examples.has(p.id)&&p.abstract?.includes(examples.get(p.id).quote);
+ const reader=createReader({D,esc,url,notify,termsFor,onChange:readingChanged,
+  showTerm:id=>{location.hash='theory/'+id;window.scrollTo(0,0)}});
+ const crosses=series.filter(s=>s.group==='交叉研究');
+ const days={cross:90,evolution:90};
+ const total=a=>a.reduce((s,x)=>s+x,0);
+ const count=s=>total(s.days.slice(-days[state.view]));
+ const day=i=>new Date(Date.parse(end)+(i-89)*86400000).toISOString().slice(0,10);
+ const range=(a,b)=>day(a)+(a===b?'':' 至 '+day(b));
+ let signal,term,bins=[],bin=null,readingTab='guides',ratio=false;
+ let from='',to='';
+
+ function route(view,key){
+  panel.hidden=!['theory','reading','cross','evolution'].includes(view);
+  if(panel.hidden)return;
+  if(view==='theory')term=terms.get(key)||D.theory[0];
+  if(view==='cross'||view==='evolution'){
+   const list=view==='cross'?crosses:series;
+   signal=list.find(s=>s.key===key)||list[0];
+   bin=null;
+  }
+  updatePanel();
+ }
+ function updatePanel(){
+  if(state.view==='theory')panel.innerHTML=theoryView();
+  if(state.view==='reading')panel.innerHTML=readingView();
+  if(['cross','evolution'].includes(state.view)){
+   if(!end){
+    panel.innerHTML='<div class="rs-box">最近一周缺少精确到日的首发记录，已暂停趋势统计。下方仍可查阅历史论文。</div>';
+    return;
+   }
+   const n=days[state.view];
+   const size=n===7?1:n===30?2:6;
+   bins=Array.from({length:n/size},(_,i)=>[90-n+i*size,90-n+(i+1)*size-1]);
+   const span=bin===null?[90-n,89]:bins[bin];
+   from=day(span[0]);to=day(span[1]);
+   panel.innerHTML=timeline(n,size);
+  }
+ }
+ function accepts(p){
+  switch(state.view){
+   case 'evolution':case 'cross':return !end||(p.first_date>=from&&p.first_date<=to&&p.signals?.includes(signal.key));
+   case 'theory':return p.concepts?.includes(term.id);
+   case 'reading':
+    if(readingTab==='guides')return guided(p);
+    if(readingTab==='notes')return reader.hasNote(p.id);
+    if(readingTab==='unread')return saved.has(p.id)&&!reader.isRead(p.id);
+    return reader.isRead(p.id);
+   default:return true;
+  }
+ }
+ const tabs={guides:'精选导读',unread:'收藏待读',notes:'有笔记',read:'已读'};
+ function heading(){
+  if(state.view==='reading')return tabs[readingTab];
+  if(state.view==='theory')return term.name+' · 相关论文';
+  if(state.view==='cross'||state.view==='evolution')return end?signal.label+' · '+(from===to?from:from+' 至 '+to):'历史论文';
+  return '';
+ }
+ function help(){
+  if(state.view==='theory')return '匹配标题或摘要中的 '+term.terms.slice(0,3).join('、')+' 等术语。';
+  if(state.view==='reading')return {guides:'打开精读可查看导读、原句与配对自测。',notes:'这里列出当前可检索的记录。上方笔记本也保留已离开检索范围的笔记。',unread:'点击星标加入待读，在精读页标为已读后移出此栏。',read:'在精读页可重新标为未读。'}[readingTab];
+  if(state.view==='cross'||state.view==='evolution')return end?signal.description+' 统计日期取预印本和正式发表中更早的一天。':'';
+  return '';
+ }
+
+ // The ratio is relative to all dated, searchable papers in the same bins.
+ // Do not conflate weak coverage with an observed decline in share.
+ function movement(s,n){
+  const half=Math.floor(n/2), start=90-n;
+  const left=coverage.slice(start,start+half),right=coverage.slice(-half);
+  const a=total(s.days.slice(start,start+half)),b=total(s.days.slice(-half));
+  const x=total(left),y=total(right);
+  let name='样本少',color='';
+  if([left,right].some(c=>c.filter(Boolean).length<Math.ceil(half/2)))name='覆盖有限';
+  else if(a+b>=6){
+   const before=a/x,after=b/y;
+   if(after>before*1.25){name='升温';color='up'}
+   else if(after<before*.8){name='降温';color='down'}
+   else if(Math.min(before,after)>=.01){name='持续热门';color='up'}
+   else name='平稳';
+  }
+  const pct=(hits,base)=>base?(100*hits/base).toFixed(2)+'%':'—';
+  return {name,color,detail:'前 '+half+' 天占比 '+pct(a,x)+' → 后 '+half+' 天 '+pct(b,y),
+   sample:'前段 '+a+' / '+x+' 篇，后段 '+b+' / '+y+' 篇'};
+
+ }
+ function buckets(s){
+  return bins.map(([lo,hi])=>{
+   const value=total(s.days.slice(lo,hi+1)),base=total(coverage.slice(lo,hi+1));
+   return {value,base,y:ratio&&base?100*value/base:value,lo,hi};
+  });
+ }
+ function chart(size){
+  const values=buckets(signal),peak=Math.max(...values.map(x=>x.y));
+  const top=peak||1;
+  const fmt=v=>ratio?v.toFixed(v>0&&v<1?2:1)+'%':String(v);
+  const bars=values.map(({value,base,y,lo,hi},i)=>{
+   const label=range(lo,hi)+(base?' · '+value+' / '+base+' 篇，'+(100*value/base).toFixed(2)+'%':' · 暂无首发记录');
+   return `<button data-bin="${i}" aria-pressed="${bin===i}" aria-label="${esc(label)}" title="${esc(label)}" ${!base?'disabled':''}>
+    <i style="height:${100*y/top}%"><span>${base?fmt(y):'—'}</span></i>
+    <small>${day(lo).slice(5).replace('-','/')}</small></button>`;
+  }).join('');
+  const tip=bin===null?'点击柱形筛选时间段，再次点击恢复整个周期。':range(...bins[bin])+' · '+values[bin].value+' 篇 · 再次点击恢复整个周期';
+  return `<div class="rs-plot ${size>1?'rs-dense':''}" role="group" aria-label="${esc(signal.label)}，每 ${size} 天${ratio?'占比':'首发篇数'}">${bars}</div>
+   <div class="rs-legend"><span>每柱 ${size} 天 · ${ratio?'占同期论文比例':'首发篇数'} · 最高 ${fmt(peak)} · 横轴为起始日</span><span id="bar-tip">${esc(tip)}</span></div>`;
+ }
+ function overview(n){
+  const list=series.filter(s=>s.group!=='研究方向').map(s=>({s,m:movement(s,n)}));
+  const groups=['升温','持续热门','降温'].map(label=>{
+   const rows=list.filter(x=>x.m.name===label).sort((a,b)=>count(b.s)-count(a.s));
+   return `<div><strong>${label}</strong>${rows.map(({s,m})=>`<button data-series="${s.key}" title="${m.detail}">${esc(s.label)} · ${count(s)}</button>`).join('')||'<span>暂无</span>'}</div>`;
+  });
+  return '<details class="rs-overview"><summary>按走势浏览专题</summary>'+groups.join('')+'</details>';
+ }
+ function timeline(n,size){
+  const cross=state.view==='cross',status=movement(signal,n);
+  const options=[...new Set(series.map(s=>s.group))].map(group=>
+   `<optgroup label="${esc(group)}">${series.filter(s=>s.group===group).map(s=>
+    `<option value="${s.key}" ${signal===s?'selected':''}>${esc(s.label)} · ${count(s)} 篇</option>`).join('')}</optgroup>`).join('');
+  const selector=cross?'<strong>同一篇论文，两个方向</strong>':`<select id="series" aria-label="选择研究方向或专题">${options}</select>`;
+  const chips=(cross?crosses:series.slice(0,3)).slice().sort((a,b)=>cross?count(b)-count(a):0).map(s=>{
+   const m=movement(s,n);
+   return `<button data-series="${s.key}" aria-pressed="${s===signal}" title="${esc(s.description+' '+m.detail)}">
+    <span>${esc(s.label)}</span><b>${count(s)}</b> 篇 <small class="${m.color}">${m.name}</small></button>`;
+  }).join('');
+  const theoryLinks={
+   'agent-information':['mutual-information','information-bottleneck'],'agent-games':['nash','no-regret'],
+   'agent-uq':['uncertainty','calibration','conformal'],'multi-mechanism':['multi-agent','mechanism-design'],
+   'evolution-stopping':['policy-improvement','optimal-stopping'],'llm-agent':['multi-agent','policy-improvement'],
+   information:['entropy','mutual-information'],games:['nash','mechanism-design']
+  };
+  const links=theoryLinks[signal.key]||(terms.has(signal.key)?[signal.key]:[]);
+  const related=links.map(termLink).join('');
+  return `<div class="rs-top">${selector}
+   <span>${range(90-n,89)} · UTC</span>
+   <div class="rs-switch" role="group" aria-label="统计周期">${[7,30,90].map(d=>`<button data-window="${d}" aria-pressed="${d===n}">${d} 天</button>`).join('')}</div>
+  </div>
+  <div class="rs-grid ${cross?'rs-cross':''}">${chips}</div>
+  <section class="rs-box">
+   <div class="rs-top"><h2>${esc(signal.label)}</h2><strong>${count(signal)} 篇</strong>
+    <span class="${status.color}" title="${status.sample}">${status.name} · ${status.detail}</span>
+    <div class="rs-switch"><button data-unit="papers" aria-pressed="${!ratio}">篇数</button><button data-unit="ratio" aria-pressed="${ratio}">占比</button></div>
+   </div>
+   ${chart(size)}
+   <div class="rs-related"><a href="#results" data-results>查看所选论文 ↓</a>${related}
+    <a href="#${cross?'evolution/'+signal.key:'cross'}">${cross?'切换到趋势演化':'查看交叉研究'} ↗</a></div>
+   ${cross?'':overview(n)}
+   <details class="trend-help"><summary>范围与判定规则 · 仅统计本站可检索论文</summary>
+    ${esc(signal.description)} 同篇在一个系列中只计算一次。统计首发日期，排除报告、博客和日期不详的记录。90 天内较早的记录可能因回填不足、网页条数上限而缺失。无首发记录的时间段显示短横线。<br>
+    ${status.sample}。比较前后两段等长时间的篇数占比（7 天时各取 3 天，跳过中间一天）。任一段有首发记录的天数不足一半，或两段合计命中不足 6 篇，暂不判断走势。
+    后段占比高于前段的 1.25 倍标升温，低于 0.8 倍标降温，其余在两段均达 1% 时标持续热门。来源变化也会改变占比。图表不随下方筛选变化。
+   </details>
+  </section>`;
+ }
+
+ function termLink(id){
+  return `<a href="#theory/${id}">${esc(terms.get(id).name)} →</a>`;
+ }
+ const answers=new Map();
+ function theoryView(){
+  const menu=[...new Set(D.theory.map(t=>t.group))].map(group=>
+   `<div><strong>${esc(group)}</strong>${D.theory.filter(t=>t.group===group).map(t=>
+    `<a href="#theory/${t.id}" ${t===term?'aria-current="page"':''}>${esc(t.name)}</a>`).join('')}</div>`).join('');
+  const t=term,q=t.quiz,selected=answers.get(t.id);
+  const result=selected===undefined?'':(selected===q.correct?'答对了。':'再想一想。')+q.explanation;
+  return `<div class="rs-theory">
+   <nav aria-label="理论学习目录">${menu}</nav>
+   <section class="rs-box">
+    <div class="rs-top"><h2>${esc(t.name)}</h2><span>${esc(t.english)}</span></div>
+    <p class="rs-intro">${esc(t.intuition)}</p>
+    <div class="rs-formula"><b>${esc(t.formula)}</b><p>${esc(t.definition)}</p></div>
+    <h3>关键结论与条件</h3><p>${esc(t.theorem)}</p>
+    <a class="rs-source" href="${esc(url(t.source.url))}" target="_blank" rel="noopener noreferrer">参考资料 · ${esc(t.source.title)} ↗</a>
+    <h3>在 Agent 研究中怎么用</h3><p>${esc(t.agent)}</p>
+    <div class="rs-related">${t.related.map(termLink).join('')}<a href="#results" data-results>相关论文 ↓</a></div>
+    <div class="rs-quiz"><h3>小测 · ${esc(q.question)}</h3>
+     ${q.choices.map((choice,i)=>`<button class="button" data-answer="${i}" aria-pressed="${i===selected}">${'ABC'[i]}　${esc(choice)}</button>`).join('')}
+     <p id="quiz-feedback" role="status">${esc(result)}</p>
+    </div>
+   </section>
+  </div>`;
+ }
+
+ function readingView(){
+  const pairs=D.guides.filter(g=>g.pair.every(a=>paper(a.id)&&guided(paper(a.id))));
+  const cards=pairs.map(g=>`<section class="rs-box">
+   <small>${esc(g.name)} · ${esc(g.label)}</small><h3>${esc(g.lead)}</h3>
+   ${g.pair.map((a,i)=>`<button class="rs-open" data-open="${esc(a.id)}">${'AB'[i]}　${esc(a.short)} ↗</button>`).join('')}
+   </section>`).join('');
+  const notes=reader.noted();
+  const notebook=notes.map(n=>`<button class="rs-open" data-open="${esc(n.id)}">${esc(n.title)} ↗</button>`).join('');
+  return `<div class="rs-guides">${cards||'<p>当前样本暂无配对导读。可从论文卡片进入精读，标记和对照任意两篇。</p>'}</div>
+   <div class="rs-top rs-notes"><strong>我的笔记 · ${notes.length} 篇</strong><span>只保存在当前浏览器，清理数据前请导出。</span>
+    <button class="button" data-notes ${notes.length?'':'disabled'}>导出 Markdown ↓</button>
+   </div>
+   ${notes.length?`<details class="rs-book"><summary>展开笔记本</summary>${notebook}</details>`:''}
+   <div class="rs-switch" role="group" aria-label="阅读进度">${Object.entries(tabs).map(([id,label])=>
+    `<button data-reading="${id}" aria-pressed="${readingTab===id}">${label}</button>`).join('')}</div>`;
+ }
+ function openLabel(p){
+  return (guided(p)?'中文导读':'精读')+(reader.hasNote(p.id)?' · 有笔记':'与笔记')+(reader.isRead(p.id)?' · 已读':'');
+ }
+ function actions(p){
+  const pick=reader.selected().includes(p.id);
+  return `<button data-open="${esc(p.id)}">${openLabel(p)}</button>
+   <button data-pick="${esc(p.id)}" aria-pressed="${pick}">${pick?'移出对照':'+ 对照'}</button>`;
+ }
+ const bar=$('compare-bar');
+ let picks='';
+ function readingChanged(){
+  const ids=reader.selected();
+  if(picks===ids.join(','))return;
+  picks=ids.join(',');
+  bar.hidden=!ids.length;
+  bar.innerHTML=ids.map((id,i)=>`<button data-pick="${esc(id)}" title="移出对照 · ${esc(paper(id).title)}">${'AB'[i]} · ${esc(paper(id).title)}</button>`).join('')+
+   (ids.length===2?'<button data-compare>并排对照 →</button>':'<span>再选一篇即可对照</span>');
+  for(const b of document.querySelectorAll('#papers [data-pick]')){
+   const active=ids.includes(b.dataset.pick);
+   b.textContent=active?'移出对照':'+ 对照';
+   b.setAttribute('aria-pressed',String(active));
+  }
+ }
+ $('reader-dialog').addEventListener('close',()=>{
+  if(state.view==='reading'){updatePanel();render()}
+  else for(const el of document.querySelectorAll('#papers [data-open]')){
+   const p=paper(el.dataset.open);
+   el.textContent=openLabel(p);
+  }
+ });
+ $('also-topic').innerHTML='<option value="">不限附加方向</option>'+D.topics.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('');
+ function clearResults(){
+  resetFilters();
+  if(['cross','evolution'].includes(state.view)){
+   if(bin===null)days[state.view]=90;
+   bin=null;updatePanel();
+  }
+  render();
+ }
+ function resetPrecision(){
+  $('also-topic').value='';$('focus').value='';$('scope').value='any';
+  $('include').value='';$('exclude').value='';
+ }
+ function searchFilter(){
+  const focus=$('focus').value,scope=$('scope').value;
+  const needle=$('search').value.trim().toLowerCase();
+  const words=id=>$(id).value.toLowerCase().split(/[,，]/).map(t=>t.trim()).filter(Boolean);
+  const include=words('include'),exclude=words('exclude');
+  const extra=$('also-topic').value;
+  const active=extra||focus||scope!=='any'||include.length||exclude.length;
+  $('precision-badge').textContent=active?' · 已启用':'';
+  if(active)$('precision').open=true;
+  const rules={confidence:'同时出现语言模型和置信度或元认知词，排除只提到 confidence interval 的情况。',
+   cmi:'匹配完整短语 conditional mutual information。',agent:'匹配 agent 或 agents，也可能包括博弈参与者。'};
+  $('precision-help').textContent=(rules[focus]||'')+' 附加方向与下方主题取交集。快速定位查看标题和摘要。搜索、包含和排除条件使用所选范围。';
+  if(!needle&&!active)return ()=>true;
+  return p=>{
+   if(extra&&!p.topics.includes(extra))return false;
+   if(focus){
+    const s=(p.title+'  '+p.abstract).replace(/[-‐‑–—]/g,' ');
+    if(focus==='confidence'&&(!/\b(?:m?llms?|language models?)\b/i.test(s)||!/\b(?:confidence(?! +interval)|overconfiden\w*|underconfiden\w*|metacogniti\w*)\b/i.test(s)))return false;
+    if(focus==='cmi'&&!/\bconditional mutual information\b/i.test(s))return false;
+    if(focus==='agent'&&!/\bagents?\b/i.test(s))return false;
+   }
+   if(!needle&&!include.length&&!exclude.length)return true;
+   const fields=scope==='title'?[p.title]:scope==='abstract'?[p.title,p.abstract]:
+    [p.title,p.authors.join(' '),p.abstract,p.venue,...p.sources,...p.matched_terms];
+   const s=fields.join('  ').toLowerCase();
+   return s.includes(needle)&&include.every(t=>s.includes(t))&&!exclude.some(t=>s.includes(t));
+  };
+ }
+
+ function changeSeries(key){
+  const dest='#'+state.view+'/'+key;
+  if(location.hash!==dest)location.hash=dest;
+  else{bin=null;resetFilters();updatePanel();render()}
+ }
+ panel.addEventListener('change',event=>{
+  if(event.target.id==='series')changeSeries(event.target.value);
+ });
+ function describeBar(event){
+  const b=event.target.closest('[data-bin]');
+  if(b)$('bar-tip').textContent=b.title;
+ }
+ panel.addEventListener('mouseover',describeBar);
+ panel.addEventListener('focusin',describeBar);
+ panel.addEventListener('click',event=>{
+  const b=event.target.closest('button,a');
+  if(!b)return;
+  const d=b.dataset;
+  if('results' in d){event.preventDefault();$('results').scrollIntoView();return}
+  if('series' in d){changeSeries(d.series);return}
+  if('answer' in d){
+   answers.set(term.id,+d.answer);
+   for(const choice of panel.querySelectorAll('[data-answer]'))choice.setAttribute('aria-pressed',String(choice===b));
+   $('quiz-feedback').textContent=(+d.answer===term.quiz.correct?'答对了。':'再想一想。')+term.quiz.explanation;
+   return;
+  }
+  if('window' in d){days[state.view]=+d.window;bin=null}
+  else if('unit' in d){ratio=d.unit==='ratio';updatePanel();return}
+  else if('bin' in d)bin=bin===+d.bin?null:+d.bin;
+  else if('reading' in d)readingTab=d.reading;
+  else return;
+  resetFilters();updatePanel();render();
+  if('bin' in d)panel.querySelector('[data-bin="'+d.bin+'"]').focus({preventScroll:true});
+ });
+ document.addEventListener('click',event=>{
+  const b=event.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  if('open' in d)reader.open(d.open);
+  else if('pick' in d)reader.toggle(d.pick);
+  else if('compare' in d)reader.compare();
+  else if('notes' in d)reader.exportNotes();
+ });
+ return {reader,route,accepts,heading,help,actions,searchFilter,resetPrecision,clearResults};
+}
+
+// Source text, editorial guides and the reader's own notes stay separate.
+function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
+ const dialog=document.createElement('dialog');
+ dialog.id='reader-dialog';
+ dialog.setAttribute('aria-labelledby','rd-title');
+ document.body.append(dialog);
+ const get=s=>dialog.querySelector(s);
+ const paper=id=>D.papers.find(p=>p.id===id)||(D.references||[]).find(p=>p.id===id);
+ const noteKey='paper-radar-note-v1:', readKey='paper-radar-read-v1';
+ const notes=new Map(), picks=new Set(), guides=new Map();
+ let read=new Set(), local=true, current=null, group=null, archive=null;
+ for(const g of D.guides||[])for(const guide of g.pair)guides.set(guide.id,{guide,g});
+ // One record per paper. A partial data load (or a second open tab) must
+ // never replace the notebook with only the entries visible in this view.
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(!key?.startsWith(noteKey))continue;
+   try{
+    const item=JSON.parse(localStorage.getItem(key));
+    if(item?.id===key.slice(noteKey.length)&&typeof item.note==='string'&&item.note.trim())notes.set(item.id,item);
+   }catch{local=false}
+  }
+  read=new Set(JSON.parse(localStorage.getItem(readKey)||'[]'));
+ }catch{local=false}
+
+ function storageStatus(){
+  const where=get('[data-rd-storage]');
+  if(!where)return;
+  where.textContent=local?'笔记自动保存到当前浏览器':'本地保存受限，关闭网页前请导出笔记';
+  where.classList.toggle('rd-warn',!local);
+ }
+ function persist(key,value){
+  try{
+   if(value===undefined)localStorage.removeItem(key);
+   else localStorage.setItem(key,JSON.stringify(value));
+  }catch{local=false}
+  storageStatus();
+  onChange();
+ }
+ function saveNote(id,note){
+  const p=paper(id)||notes.get(id)||archive;
+  if(!p)return;
+  if(note.trim())notes.set(id,{id,title:p.title,url:url(p.url),note});
+  else notes.delete(id);
+  persist(noteKey+id,notes.get(id));
+ }
+ function message(text){
+  if(!dialog.open)return notify(text);
+  const status=get('[data-rd-message]');
+  status.textContent=text;
+  clearTimeout(message.timer);
+  message.timer=setTimeout(()=>status.textContent='',3500);
+ }
+ function noted(){return Array.from(notes.values())}
+ function exportNotes(){
+  if(!notes.size)return message('还没有笔记，写下想法后即可导出。');
+  const lines=['# Paper Radar · 我的阅读笔记',''];
+  for(const n of noted()){
+   const title=String(n.title).replace(/\s+/g,' ').replace(/[\\`*_\[\]<>]/g,'\\$&');
+   lines.push('## '+title,'');
+   if(url(n.url))lines.push('[来源原文](<'+url(n.url)+'>)','');
+   lines.push(n.note,'');
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));
+  a.download='Paper-Radar-Notes.md';
+  (dialog.open?dialog:document.body).append(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  message('已导出 '+notes.size+' 篇笔记');
+ }
+ function toggle(id){
+  if(picks.has(id))picks.delete(id);
+  else if(!paper(id))return;
+  else if(picks.size===2)return message('已选两篇，请先移除一篇再加入。');
+  else picks.add(id);
+  refresh();onChange();
+ }
+ function matched(p){
+  const item=guides.get(p?.id);
+  return item?.guide.quote&&p.abstract?.includes(item.guide.quote)?item:null;
+ }
+ function isReady(g){return g.pair.every(a=>matched(paper(a.id)))}
+ function refresh(){
+  // Shard hydration can unlock a guided pair. Do not rebuild the active
+  // textareas, selection, quiz response or scroll position.
+  if(!dialog.open)return;
+  for(const b of dialog.querySelectorAll('[data-rd-read]')){
+   const active=read.has(b.dataset.rdRead);
+   b.textContent=active?'已读 · 标为未读':'标为已读';
+   b.setAttribute('aria-pressed',String(active));
+  }
+  for(const b of dialog.querySelectorAll('[data-rd-pick]')){
+   const active=picks.has(b.dataset.rdPick);
+   b.textContent=active?'移出对照':'加入对照';
+   b.setAttribute('aria-pressed',String(active));
+  }
+  if(get('[data-rd-compare]'))get('[data-rd-compare]').hidden=picks.size!==2;
+  if(get('[data-rd-pair]'))get('[data-rd-pair]').hidden=!isReady(group);
+ }
+
+ // These are search cues only. Never infer a finding from a missing match.
+ const cues={
+  method:/\b(?:we\s+(?:(?:also|further|then|first)\s+)?(?:propose|introduce|present|develop|design|construct|derive|use|formulate|implement|apply|define|train|build|devise|model|extend|formalize|study|analyze|investigate)|our (?:approach|method|framework|model|algorithm) (?:uses|relies|combines|learns|estimates|employs)|this (?:study|work|paper) (?:introduces|proposes|uses|presents|develops)|to this end|our key idea)\b|(?:我们|本文|本研究)(?:提出|构建|设计|采用|引入|使用|推导)/i,
+  result:/\b(?:we\s+(?:(?:also|further|then|first)\s+)?(?:demonstrate|find|prove|observe|establish|show|obtain|report|achieve|confirm|identify)|(?:results?|experiments?|analysis|findings|evaluation|tests?) (?:show|demonstrate|indicate|suggest|reveal|confirm|establish|validate|support)s?|empirically|outperforms?|improves? (?:by|on|over|the|upon|across|accuracy|calibration|performance)|achieves?|leads? to|yields?|converges? to|reduces? (?:the|by)|convergence guarantee)\b|(?:实验|结果|分析)(?:显示|表明|证明)|(?:我们|本文)(?:发现|证明|观察到)/i
+ };
+ const hint='按标题和摘要中的提示词定位候选句，可能包含背景或他人工作，请结合原文核对。';
+ function sentences(p,quote){
+  const rows=[p.title], raw=p.abstract||'';
+  for(const s of raw.split(/(?<=[.!?])(?=\s+[A-Z0-9\\])|(?<=[。！？])/)){
+   if(!s.trim())continue;
+   const prev=rows.length-1;
+   if(prev&&/\b(?:Fig|Tab|Eq|e\.g|i\.e|et al|vs|Dr|Prof)\.$/i.test(rows[prev]))rows[prev]+=s;
+   else rows.push(s);
+  }
+  if(quote&&!rows.slice(1).some(s=>s.includes(quote)))rows.splice(1,rows.length,raw);
+  return rows.map(s=>({s,method:cues.method.test(s),result:cues.result.test(s)}));
+ }
+ function meta(p){
+  const kind=p.document_type==='company_report'?'研究报告':p.document_type==='expert_blog'?'个人博客':
+   ({preprint:'预印本',accepted:'已录用',published:'已发表'})[p.status]||'论文';
+  const date=p.published_at?.slice(0,10)||(p.source_updated_at?'更新于 '+p.source_updated_at.slice(0,10):'');
+  const names=p.authors||[];
+  const author=names.slice(0,6).join(' · ')+(names.length>6?' 等':'');
+  const links=[['来源原文',p.url],['PDF',p.pdf_url]].filter(x=>url(x[1])).map(([label,href])=>
+   `<a href="${esc(url(href))}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`).join(' ');
+  return `<div class="rd-meta"><span>${esc([kind,p.venue||p.sources?.join(' / '),date].filter(Boolean).join(' · '))}</span>${links}</div>${author?`<div class="rd-muted">${esc(author)}</div>`:''}`;
+ }
+ function note(p,label='我的笔记'){
+  return `<label class="rd-note">${esc(label)}<textarea data-rd-note="${esc(p.id)}" rows="4" placeholder="方法依赖哪些假设？哪些结论值得复核？">${esc(notes.get(p.id)?.note||'')}</textarea></label>`;
+ }
+ function glossary(p){
+  const terms=termsFor(p);
+  if(!terms.length)return '';
+  return '<h3>文中术语</h3><p class="rd-muted">根据标题与摘要匹配，含义请结合本文语境判断。</p>'+terms.map(t=>
+   `<details><summary>${esc(t.name)} ${esc(t.english)}</summary>
+    <p>${esc(t.intuition||t.definition)}</p>${t.formula?`<code>${esc(t.formula)}</code>`:''}
+    <button data-rd-term="${esc(t.id)}">在理论知识体系中查看 →</button></details>`).join('');
+ }
+ function guideView(a){
+  return `<section data-rd-guide class="rd-panel">
+   <b>中文导读 · ${esc(a.tag)}</b><h3>${esc(a.short)}</h3>
+   <dl>${[['问题',a.question],['方法',a.method],['结果',a.result]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+   <blockquote>${esc(a.quote)}</blockquote>
+   <button data-rd-locate>定位摘要摘录 ↓</button>
+   <details><summary>${esc(a.term)}</summary><p>${esc(a.definition)}</p></details>
+   <p><b>读全文时核对</b>　${esc(a.check)}</p>
+   <div data-rd-pair hidden><button data-rd-other>读另一篇 →</button> <button data-rd-quiz>对照与自测 →</button></div>
+  </section>`;
+ }
+ function display(title,body){
+  dialog.innerHTML=`<div class="rd-bar">
+   <strong id="rd-title">${title}</strong>
+   <span data-rd-storage></span><span data-rd-message role="status"></span>
+   <button data-rd-export>导出全部笔记</button><button data-rd-close>关闭 ×</button>
+  </div><div class="rd-content">${body}</div>`;
+  if(!dialog.open)dialog.showModal();
+  refresh();storageStatus();
+  get('[data-rd-close]').focus({preventScroll:true});
+  dialog.scrollTop=0;
+ }
+ function open(id){
+  const p=paper(id), saved=notes.get(id);
+  current=id;group=null;archive=p?null:saved;
+  if(!p){
+   if(!saved)return message('当前没有这条记录，请稍后重试。');
+   return display('我的笔记',`<h2>${esc(saved.title)}</h2><p>当前列表尚无这篇文章，保留了上次记录的笔记和链接。</p>
+    ${url(saved.url)?`<a href="${esc(url(saved.url))}" target="_blank" rel="noopener noreferrer">来源原文 ↗</a>`:''}${note(saved)}`);
+  }
+  const match=matched(p), a=match?.guide;
+  group=match?.g;
+  const rows=sentences(p,a?.quote);
+  const formatted=rows.map(({s,method,result},i)=>{
+   const text=i&&a?esc(s).replace(esc(a.quote),()=>`<mark data-rd-quote>${esc(a.quote)}</mark>`):esc(s);
+   return `<span class="${method?'rd-method':''} ${result?'rd-result':''}">${text}</span>`;
+  });
+  const controls=[['method','找方法'],['result','找结果']].map(([key,label])=>
+   `<button data-rd-cue="${key}" aria-pressed="false">${label} · ${rows.filter(r=>r[key]).length}</button>`).join('');
+  display('阅读',`<div data-rd-text>${meta(p)}<h2>${formatted[0]}</h2>
+   <div class="rd-actions"><button data-rd-read="${esc(id)}"></button><button data-rd-pick="${esc(id)}"></button>
+    <button data-rd-compare hidden>对照已选两篇 →</button><button data-rd-write>写笔记 ↓</button></div>
+   ${a?guideView(a):''}
+   <div class="rd-actions"><h3>来源摘要</h3>${controls}</div>
+   <p class="rd-muted" data-rd-hint role="status">${hint}</p>
+   <div class="rd-abstract">${formatted.slice(1).join('')||'来源未提供摘要，可打开原文查看。'}</div>
+   ${p.abstract_note?`<p class="rd-muted">${esc(p.abstract_note)}</p>`:''}</div>
+   ${glossary(p)}${note(p)}`);
+ }
+ function cue(b){
+  const key=b.getAttribute('aria-pressed')==='true'?'':b.dataset.rdCue;
+  for(const btn of dialog.querySelectorAll('[data-rd-cue]'))btn.setAttribute('aria-pressed',String(key===btn.dataset.rdCue));
+  get('[data-rd-text]').dataset.rdText=key;
+  const n=key?dialog.querySelectorAll('.rd-'+key).length:0;
+  get('[data-rd-hint]').textContent=!key?hint:n?'已标出 '+n+' 处。'+hint:'未找到对应提示词，请直接阅读原文。';
+ }
+ function quiz(g){
+  return `<section class="rd-panel"><b>读完自测 · 单选</b><h3>${esc(g.quiz)}</h3>
+   ${g.choices.map((c,i)=>`<button data-rd-answer="${i}" aria-pressed="false">${'ABC'[i]}　${esc(c)}</button>`).join('')}
+   <p data-rd-feedback role="status"></p></section>`;
+ }
+ function compare(ids=[...picks]){
+  if(ids.length!==2||!ids.every(paper))return message('请先选两篇文章。');
+  // Preserve editorial order. Some guides explicitly reference the first paper.
+  group=(D.guides||[]).find(g=>g.pair.every(a=>ids.includes(a.id))&&isReady(g));
+  const pair=(group?group.pair.map(a=>a.id):ids).map(paper);
+  const rows=pair.map(p=>sentences(p));
+  function row(label,html){
+   return `<div class="rd-row">${pair.map((p,i)=>`<div><b>${'AB'[i]}　${label}</b>${html(p,i)}</div>`).join('')}</div>`;
+  }
+  function candidates(key,i){
+   const hits=rows[i].filter(r=>r[key]);
+   if(!hits.length)return '<p class="rd-muted">未命中提示词，请查阅原文。</p>';
+   const line=r=>`<p>${esc(r.s)}</p>`;
+   return line(hits[0])+(hits.length>1?`<details><summary>另有 ${hits.length-1} 处</summary>${hits.slice(1).map(line).join('')}</details>`:'');
+  }
+  display('两篇对照',`
+   ${group?`<h2>${esc(group.lead)}</h2><p>${esc(group.take)}</p>`:''}
+   ${row('来源',p=>`<h3>${esc(p.title)}</h3>${meta(p)}
+    <div class="rd-actions"><button data-rd-open="${esc(p.id)}">打开${matched(p)?'导读':'摘要'} →</button><button data-rd-read="${esc(p.id)}"></button></div>`)}
+   ${group?row('导读',(p,i)=>{
+    const a=group.pair[i];
+    return `<p>${esc(a.focus)}</p><p>${esc(a.method)}</p><b>证据与条件</b><p>${esc(a.proof)}</p><blockquote>${esc(a.quote)}</blockquote>`;
+   })+quiz(group):''}
+   <p class="rd-muted">${hint}</p>
+   ${row('方法候选句',(_,i)=>candidates('method',i))}
+   ${row('结果候选句',(_,i)=>candidates('result',i))}
+   ${row('笔记',(p,i)=>note(p,'AB'[i]+' · '+p.title))}`);
+ }
+
+ dialog.addEventListener('input',e=>{
+  if(e.target.matches('[data-rd-note]'))saveNote(e.target.dataset.rdNote,e.target.value);
+ });
+ dialog.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  if('rdClose' in d)dialog.close();
+  else if('rdExport' in d)exportNotes();
+  else if('rdWrite' in d)get('[data-rd-note]').focus();
+  else if('rdLocate' in d)get('[data-rd-quote]').scrollIntoView({block:'center'});
+  else if('rdOther' in d)open(group.pair.find(a=>a.id!==current).id);
+  else if('rdQuiz' in d)compare(group.pair.map(a=>a.id));
+  else if('rdCompare' in d)compare();
+  else if('rdOpen' in d)open(d.rdOpen);
+  else if('rdPick' in d)toggle(d.rdPick);
+  else if('rdCue' in d)cue(b);
+  else if('rdTerm' in d){dialog.close();showTerm(d.rdTerm)}
+  else if('rdRead' in d){
+   if(read.has(d.rdRead))read.delete(d.rdRead);else read.add(d.rdRead);
+   persist(readKey,[...read]);refresh();
+  }else if('rdAnswer' in d){
+   for(const btn of dialog.querySelectorAll('[data-rd-answer]'))btn.setAttribute('aria-pressed',String(btn===b));
+   get('[data-rd-feedback]').textContent=(Number(d.rdAnswer)===group.correct?'答对了。':'再想一想。')+group.answer;
+  }
+ });
+ return {open,toggle,compare:()=>compare(),selected:()=>[...picks],hasNote:id=>notes.has(id),isRead:id=>read.has(id),exportNotes,noted,refresh};
+}
+
 const D=window.PAPER_DATA, $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=s=>{try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
 const views={
+ cross:['交叉热点','标题与摘要同时命中两组术语，可继续按关键词缩小范围。','交叉研究热点'],
+ evolution:['趋势演化','点击图中的时间段，查看这段时间首发的论文。','研究趋势演化图'],
+ theory:['理论体系','按标题与摘要中的术语匹配，可能包含只在背景中提到该概念的论文。','理论知识体系'],
+ reading:['精读笔记','在任意卡片加入对照，选好两篇后可并排阅读。','精读与研究笔记'],
  all:['论文动态','先看与你的研究相关的，再看来源。'],
  reports:['公司研究报告','收录企业研究团队的技术报告、模型卡和研究解读。点击标题查看原文。','顶级公司的研究报告'],
  blogs:['大牛博客','来自研究者的个人博客，点击标题阅读作者原文。','顶级大牛的博客'],
@@ -213,14 +1037,16 @@ const views={
  strict:['严选对比方法','正式录用 / 发表 + 研究论文 + 有官方开源代码核验依据；不是复现成功保证。'],
  saved:['我的收藏','论文、报告与博客都可收藏，收藏仅保存在当前浏览器。','我的研究收藏']
 };
-const state={view:'',topic:'',trend:null,limit:25};
+const state={view:'',detail:'',topic:'',trend:null,limit:25};
 const sectionOf=p=>p.document_type==='company_report'?'reports':p.document_type==='expert_blog'?'blogs':'all';
 // Some company model cards carry an update date only. Keep the original date semantics for papers.
 const articleDate=p=>p.published_at||(sectionOf(p)==='all'?'':p.source_updated_at)||'';
-const sectionFor=view=>['reports','blogs','saved'].includes(view)?view:'all';
+const tools=['cross','evolution','theory','reading'];
+const sectionFor=view=>['reports','blogs','saved',...tools].includes(view)?view:'all';
 const sections={all:[],reports:[],blogs:[],saved:D.papers};
+for(const name of tools)sections[name]=name==='reading'?D.papers:sections.all;
 for(const p of D.papers)sections[sectionOf(p)].push(p);
-const filterIds=['search','source','period','date-field','sort'];
+const filterIds=['search','source','period','date-field','sort','focus','also-topic','scope','include','exclude'];
 const filtersBySection=new Map();
 let saved;
 try{saved=new Set(JSON.parse(localStorage.getItem('paper-radar-saved-v1')||'[]'))}catch{saved=new Set()}
@@ -256,40 +1082,47 @@ function renderSources(section){
   const label=type==='family'&&['Nature','Science'].includes(name)?name+' 系列':name;
   return `<option value="${type}:${esc(name)}">${esc(label)}</option>`;
  }).join('');
- const familyOptions=['all','saved'].includes(section)?options('family',items.flatMap(p=>p.families)):'';
+ const familyOptions=!['reports','blogs'].includes(section)?options('family',items.flatMap(p=>p.families)):'';
  const sourceOptions=options('source',items.flatMap(p=>p.sources));
  const label=section==='reports'?'全部公司':section==='blogs'?'全部博主':'全部来源';
  $('source').innerHTML=`<option value="">${label}</option>`+
   (familyOptions?`<optgroup label="来源系列">${familyOptions}</optgroup>`:'')+
   (sourceOptions?`<optgroup label="具体来源">${sourceOptions}</optgroup>`:'');
 }
+const research=createResearch({D,$,esc,url,notify,state,saved,resetFilters,render});
+const reader=research.reader;
 function activateView(){
- const hash=location.hash.slice(1);
+ const [hash,detail='']=location.hash.slice(1).split('/');
  const view=Object.prototype.hasOwnProperty.call(views,hash)?hash:'all';
- if(view===state.view)return;
+ if(view===state.view&&detail===state.detail)return;
  state.trend=null;
  const section=sectionFor(view), previous=sectionFor(state.view);
  // A paper-only source or a publication-date filter should never hide a new section.
- if(!state.view||section!==previous){
+ if(!state.view||section!==previous||tools.includes(view)){
   if(state.view){
    const values=Object.fromEntries(filterIds.map(id=>[id,$(id).value]));
    filtersBySection.set(previous,{...values,topic:state.topic});
   }
   const byDate=section==='reports'||section==='blogs';
-  const filters=filtersBySection.get(section)||{topic:'',search:'',source:'',period:'all',
+  const filters=(!tools.includes(view)&&filtersBySection.get(section))||{topic:'',search:'',source:'',period:'all',focus:'','also-topic':'',scope:'any',include:'',exclude:'',
    'date-field':byDate?'published_at':'record_changed_at',sort:byDate?'published':'relevance'};
   renderSources(section);
-  $('date-field').querySelector('[value="published_at"]').textContent=section==='all'?'按发表日期':'按发布 / 更新';
-  $('sort').querySelector('[value="published"]').textContent=section==='all'?'发表时间优先':'发布 / 更新优先';
+  const paperOnly=sections[section]===sections.all;
+  $('date-field').querySelector('[value="published_at"]').textContent=paperOnly?'按发表日期':'按发布 / 更新';
+  $('sort').querySelector('[value="published"]').textContent=paperOnly?'发表时间优先':'发布 / 更新优先';
   state.topic=filters.topic;
   for(const id of filterIds)$(id).value=filters[id];
  }
  state.view=view;
+ state.detail=detail;
  state.limit=25;
+ document.querySelector('.stats').hidden=tools.includes(view);
+ $('subtitle').textContent=tools.includes(view)?views[view][1]:D.meta.subtitle;
+ research.route(view,detail);
  render();
 }
 function selectedPapers(){
- const needle=$('search').value.trim().toLocaleLowerCase(), source=$('source').value;
+ const matches=research.searchFilter(), source=$('source').value;
  const days=$('period').value, dateField=$('date-field').value;
  const trendIds=state.trend&&new Set(state.trend.ids);
  let rows=sections[sectionFor(state.view)].filter(p=>{
@@ -298,9 +1131,10 @@ function selectedPapers(){
   if(state.view==='strict'&&!strict(p))return false;
   if(state.view==='saved'&&!saved.has(p.id))return false;
   if(trendIds&&!trendIds.has(p.id))return false;
+  if(!research.accepts(p))return false;
   if(state.topic&&!p.topics.includes(state.topic))return false;
   if(source){let [type,...parts]=source.split(':');let value=parts.join(':');if(!(type==='family'?p.families:p.sources).includes(value))return false}
-  if(needle&&!([p.title,p.authors.join(' '),p.abstract,p.venue,...p.sources,...p.matched_terms].join(' ').toLocaleLowerCase().includes(needle)))return false;
+  if(!matches(p))return false;
   if(days!=='all'){
    const d=dateField==='published_at'?articleDate(p):p[dateField];
    // Unknown day precision must not silently masquerade as a specific recent day.
@@ -338,7 +1172,7 @@ function renderCard(p){
   ${authors&&authors!==venue?`<div class="authors">${esc(authors)}</div>`:''}
   ${p.abstract||!article?`<div class="abstract">${abstract}</div>`:''}
   ${matched?`<div class="match"><strong>相关线索</strong><span>${esc(p.matched_terms.slice(0,7).join(' / '))}${p.matched_terms.length>7?'…':''}</span></div>`:''}
-  <div class="paper-bottom"><div class="paper-meta"><span>${dateTitle} ${esc(dateLabel(articleDate(p)))}</span><span>${preview?'样例收录':'首次收录'} ${esc(dateLabel(p.first_seen_at))}</span>${p.preprint_at&&formal(p)?`<span>预印本首发 ${esc(dateLabel(p.preprint_at))}</span>`:''}</div><div class="paper-links">${links.map(([name,link])=>`<a href="${esc(url(link))}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}</div></div>
+  <div class="paper-bottom"><div class="paper-meta"><span>${dateTitle} ${esc(dateLabel(articleDate(p)))}</span><span>${preview?'样例收录':'首次收录'} ${esc(dateLabel(p.first_seen_at))}</span>${p.preprint_at&&formal(p)?`<span>预印本首发 ${esc(dateLabel(p.preprint_at))}</span>`:''}</div><div class="paper-links">${research.actions(p)}${links.map(([name,link])=>`<a href="${esc(url(link))}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}</div></div>
  </article>`;
 }
 function renderStats(){
@@ -405,6 +1239,7 @@ function renderTrends(){
 function resetFilters(){
  state.topic='';state.trend=null;state.limit=25;
  $('search').value='';$('source').value='';$('period').value='all';
+ research.resetPrecision();
 }
 $('trend-grid').onclick=event=>{
  const b=event.target.closest('[data-row]');if(!b)return;
@@ -436,6 +1271,7 @@ async function loadParts(parts){
   $('load-message').textContent=`正在载入全部记录，已载入 ${D.papers.length} / ${D.meta.displayed} 条。当前仅检索已载入内容。`;
  }
  function refresh(){
+  reader.refresh();
   const source=$('source').value;
   renderSources(sectionFor(state.view));
   $('source').value=source;
@@ -487,9 +1323,10 @@ function render(){
  $('papers').innerHTML=rows.length?rows.slice(0,state.limit).map(renderCard).join(''):`<div class="empty"><strong>${complete()?'这里暂时没有匹配的内容。':'已载入的记录中暂无匹配，完整数据尚未载入。'}</strong><p>${state.view==='strict'?'尚未满足正式发表、研究论文和官方代码核验三个条件；不会用未核验记录填充。':'尝试扩大时间范围，或清除主题与来源筛选。'}</p><button class="button" id="clear-filters">清除筛选</button></div>`;
  $('result-count').textContent=`${rows.length} 篇匹配 · 显示 ${Math.min(rows.length,state.limit)} 篇`;
  $('hero-title').textContent=views[state.view][2]||'把新论文，放在一起。';
- $('view-title').textContent=views[state.view][0];$('view-help').textContent=views[state.view][1];
+ $('view-title').textContent=research.heading()||views[state.view][0];
+ $('view-help').textContent=research.help()||views[state.view][1];
  $('breadcrumb-view').textContent=state.view==='all'?'全部论文':views[state.view][0];
- renderStats();
+ if(!tools.includes(state.view))renderStats();
  $('nav-saved').textContent=D.papers.filter(p=>saved.has(p.id)).length;
  $('load-more').style.display=rows.length>state.limit?'inline-block':'none';
  document.querySelectorAll('[data-view]').forEach(b=>{
@@ -498,7 +1335,7 @@ function render(){
   b.setAttribute('aria-pressed',String(active));
  });
  document.querySelectorAll('[data-topic]').forEach(b=>b.classList.toggle('active',b.dataset.topic===state.topic));
- const clear=$('clear-filters');if(clear)clear.onclick=()=>{resetFilters();render()};
+ const clear=$('clear-filters');if(clear)clear.onclick=research.clearResults;
 }
 function showHealth(){
  const labels={ok:'本次完成',error:'抓取失败',partial:'部分完成',unavailable:'待公开 / 待核对',untested:'尚未在线实测'};
@@ -515,8 +1352,11 @@ document.addEventListener('click',event=>{
  }
  const topic=event.target.closest('[data-topic]');if(topic){state.trend=null;state.topic=topic.dataset.topic;state.limit=25;render()}
 });
-for(const id of ['source','period','sort','date-field'])$(id).onchange=()=>{state.limit=25;render()};
-$('search').oninput=()=>{state.limit=25;render()};$('load-more').onclick=()=>{state.limit+=25;render()};
+for(const id of ['source','period','sort','date-field','focus','also-topic','scope'])$(id).onchange=()=>{state.limit=25;render()};
+for(const id of ['search','include','exclude'])$(id).oninput=()=>{state.limit=25;render()};
+$('precision').hidden=false;
+$('reset-precision').onclick=()=>{research.resetPrecision();state.limit=25;render()};
+$('load-more').onclick=()=>{state.limit+=25;render()};
 $('export').onclick=()=>{
  const rows=selectedPapers();const payload={exported_at:new Date().toISOString(),mode:D.meta.mode,papers:rows,bookmarked_ids:[...saved]};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=`paper-radar-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(href),1000);notify(`已导出 ${rows.length} 条记录`);
@@ -535,8 +1375,13 @@ else if(bad||partial){$('notice').classList.add('error');$('notice').textContent
 else{$('notice').classList.add('live');$('notice').textContent='已完成最近一次采集。公开会集尚未发布的来源会单独标注；每日检查不代表每日都有新内容。'}
 $('footer-meta').textContent=`页面构建 ${timeLabel(D.meta.generated_at)} · ${D.meta.display_truncated?'当前网页已截断，更多历史记录在数据文件中':'所有摘要和状态均附来源链接'} · 不自动下载付费全文`;
 function navigate(){
+ const previous=state.view;
  activateView();
  if(location.hash==='#trends')$('trends').scrollIntoView();
+ else if(tools.includes(state.view)){
+  if(previous===state.view&&state.detail)$('research-panel').scrollIntoView();
+  else window.scrollTo(0,0);
+ }
 }
 window.addEventListener('hashchange',navigate);
 $('startup').hidden=true;

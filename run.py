@@ -11,6 +11,7 @@ from radar.archive import Archive, archive_lock
 from radar.core import READING_TYPES, Store, load_json, now_iso
 from radar.page import publish
 from radar.trends import build_trends
+from radar.insights import build_insights
 
 ROOT = Path(__file__).resolve().parent
 
@@ -48,8 +49,10 @@ def build_site(store: Store, cfg: dict, state: dict, preview: bool = False) -> P
     }
     last = payload["meta"]["last_run"]
     stamp = last.get("checked_at" if preview else "finished_at") or payload["meta"]["generated_at"]
-    payload["trends"] = build_trends(payload["papers"], datetime.fromisoformat(stamp).date())
-    return publish(ROOT, payload)
+    as_of = datetime.fromisoformat(stamp).date()
+    payload["trends"] = build_trends(payload["papers"], as_of)
+    payload["insights"] = build_insights(payload["papers"], as_of)
+    return publish(ROOT, payload, store.papers)
 
 
 def build_jobs(cfg: dict, http: collect.HTTP, state: dict):
