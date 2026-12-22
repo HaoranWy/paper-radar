@@ -1,6 +1,6 @@
 site:
   title: 论文雷达
-  subtitle: 智能体 · 自进化 · 不确定性 · AI for Science
+  subtitle: 智能体 · 自进化 · 不确定性 · AI for Science · 信息论 · 博弈论
   timezone: Asia/Shanghai
   minimum_score: 3
   hide_nonresearch: true
@@ -51,6 +51,57 @@ topics:
     label: 视觉与机器人
     weight: 1
     terms: ["embodied agent", "embodied agents", "vision-language-action", "robot learning", "visual tracking", "panoptic segmentation"]
+  # 仅为对应方向扩展 arXiv 分类，保留原有 AI 查询与进度。
+  - id: information_theory
+    label: 信息论
+    weight: 3
+    arxiv_extra_categories: [cs.IT, math.IT]
+    terms:
+      - "mutual information"
+      - "information bottleneck"
+      - "rate distortion"
+      - "channel capacity"
+      - "channel coding"
+      - "source coding"
+      - "Shannon entropy"
+      - "information theory"
+      - "information theoretic"
+      - "entropy rate"
+      - "error correcting codes"
+      - "finite blocklength"
+      - "polar codes"
+      - "network coding"
+      - "data processing inequality"
+      - "relative entropy"
+  - id: game_theory
+    label: 博弈论
+    weight: 3
+    arxiv_extra_categories: [cs.GT]
+    terms:
+      - "game theory"
+      - "game theoretic"
+      - "Nash equilibrium"
+      - "Nash equilibria"
+      - "mechanism design"
+      - "zero sum game"
+      - "zero sum games"
+      - "mean field game"
+      - "mean field games"
+      - "Stackelberg game"
+      - "Stackelberg games"
+      - "stochastic game"
+      - "stochastic games"
+      - "cooperative game"
+      - "cooperative games"
+      - "correlated equilibrium"
+      - "correlated equilibria"
+      - "price of anarchy"
+      - "incentive compatibility"
+      - "no regret learning"
+      - "auction theory"
+      - "Shapley value"
+      - "Shapley values"
+      - "Bayesian persuasion"
 
 sources:
   arxiv:
@@ -73,6 +124,8 @@ sources:
     # /notes 受限时，每个会场按关键词轮流翻页，达到任一预算后下次续查。
     search_max_requests: 18
     search_budget_seconds: 90
+    # 为保留原来的轮询周期，只在降级关键词检索中跳过这两组，完整会集仍匹配所有方向。
+    search_exclude_topics: [information_theory, game_theory]
   pmlr:
     enabled: true
     year_offsets: [0]

@@ -129,6 +129,59 @@ class ArxivHotfixTests(unittest.TestCase):
         self.assertTrue(r.complete)
         self.assertFalse(r.failed)
 
+    def test_theory_queries_retain_ai_cursors_and_cover_crossover_papers(self):
+        original = copy.deepcopy(CFG)
+        original['topics'] = [t for t in original['topics']
+                              if t['id'] not in {'information_theory', 'game_theory'}]
+        old = FakeHTTP(lambda u, p: feed(0))
+        arxiv(old, original, SINCE)
+        previous = [p['search_query'] for _, p in old.calls]
+        cursor = {'checked': {q: '2026-10-10T00:00:00+00:00' for q in previous}}
+        h = FakeHTTP(lambda u, p: feed(1, total=2))
+        with patch('radar.collect.now_iso', return_value='2026-10-11T00:00:00+00:00'):
+            result = arxiv(h, CFG, SINCE, cursor=cursor)
+        # The Oct 1 feed is outside the overlap of every previously scanned batch.
+        self.assertEqual([p['search_query'] for _, p in h.calls[:len(previous)]], previous)
+        extra = {p['search_query'] for _, p in h.calls[len(previous):]}
+        self.assertTrue(set(previous).isdisjoint(extra))
+        self.assertTrue(any('cat:cs.IT' in q and 'cat:math.IT' in q and 'mutual information' in q
+                            for q in extra))
+        self.assertTrue(any('cat:cs.GT' in q and 'Nash equilibrium' in q for q in extra))
+        self.assertTrue(all('cat:cs.AI' in q and q.count('all:') <= 8 for q in extra))
+        self.assertTrue(result.complete)
+
+    def test_theory_backfills_once_despite_fresh_source_watermark(self):
+        c = config()
+        c['topics'].extend(t for t in CFG['topics'] if t['id'] in {'information_theory', 'game_theory'})
+        def callback(url, params):
+            query = params['search_query']
+            if 'mutual information' in query:
+                term, identifier = b'Mutual information', b'2609.00001'
+            elif 'Nash equilibrium' in query:
+                term, identifier = b'Nash equilibrium', b'2609.00002'
+            else:
+                return feed(0)
+            stamp = '2026-09-09'
+            if params['start']:
+                stamp, identifier = '2026-08-20', b'2608.00001'
+            return (feed(1, total=2, stamp=stamp).replace(b'2610.00000', identifier)
+                    .replace(b'Reliable LLM agents', term).replace(b'llm agent test', b''))
+        h = FakeHTTP(callback)
+        since = '2026-09-24T00:00:00+00:00'
+        with patch('radar.collect.now_iso', return_value='2026-10-01T00:00:00+00:00'):
+            first = arxiv(h, c, since)
+        self.assertTrue(first.complete)
+        self.assertEqual(len(first.records), 2)
+        store = Store({'papers': []}, c)
+        store.ingest(first.records, '2026-10-01')
+        self.assertEqual(sorted(p['topics'] for p in store.papers.values()),
+                         [['game_theory'], ['information_theory']])
+        h = FakeHTTP(callback)
+        with patch('radar.collect.now_iso', return_value='2026-10-02T00:00:00+00:00'):
+            second = arxiv(h, c, since, cursor=first.cursor)
+        self.assertEqual(second.records, [])
+        self.assertTrue(all(p['start'] == 0 for _, p in h.calls))
+
     def test_successful_batch_survives_another_failure(self):
         c = config([f'term {n}' for n in range(9)])
         def callback(url, params):
@@ -195,6 +248,18 @@ class ArxivHotfixTests(unittest.TestCase):
 
 
 class OpenReviewHotfixTests(unittest.TestCase):
+    def test_theory_topics_keep_openreview_fallback_rotation_unchanged(self):
+        # The final old keyword should still wrap to the first without losing page offsets.
+        c = config(['first keyword', 'last keyword'])
+        c['sources']['openreview'].update(search_max_requests=2, search_page_size=1)
+        c['topics'].extend(t for t in CFG['topics'] if t['id'] in {'information_theory', 'game_theory'})
+        h = FakeHTTP(lambda u, p: {'notes': [note()]})
+        h._paper_radar_openreview_notes_denied = 'HTTP 403'
+        cursor = {'next_term': 'last keyword', 'offsets': {'first keyword': 2}}
+        openreview(h, c, VENUE, cursor=cursor)
+        self.assertEqual([(p['term'], p['offset']) for _, p in h.calls],
+                         [('last keyword', 0), ('first keyword', 2)])
+
     def test_direct_list_success_is_unchanged(self):
         h = FakeHTTP(lambda u, p: {'notes': [note()]})
         r = openreview(h, config(), VENUE)

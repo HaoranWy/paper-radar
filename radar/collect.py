@@ -191,22 +191,36 @@ def source_terms(cfg: dict) -> list[str]:
                              if str(term).replace('"', '').strip()))
 
 
+def arxiv_batches(cfg: dict, batch_size: int) -> list[tuple[str, int, bool]]:
+    """Group by category scope so adding theory terms leaves existing query keys intact."""
+    groups: dict[tuple[str, ...], list[dict]] = {}
+    for topic in cfg["topics"]:
+        groups.setdefault(tuple(topic.get("arxiv_extra_categories", [])), []).append(topic)
+    base = cfg["sources"]["arxiv"]["categories"]
+    batches = []
+    for extra, topics in groups.items():
+        cats = " OR ".join("cat:" + c for c in dict.fromkeys([*base, *extra]))
+        terms = source_terms({"topics": topics})
+        for i in range(0, len(terms), batch_size):
+            batch = terms[i:i + batch_size]
+            query = f'({cats}) AND (' + " OR ".join(f'all:"{t}"' for t in batch) + ")"
+            batches.append((query, len(batch), bool(extra)))
+    if not base or not batches:
+        raise ValueError("arXiv categories and topic terms must not be empty")
+    return batches
+
+
 def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> Result:
     """Bounded, serial batches. Keep successful batches if another request fails."""
     source = cfg["sources"]["arxiv"]
-    cats = " OR ".join("cat:" + c for c in source["categories"])
-    terms = source_terms(cfg)
-    if not cats or not terms:
-        raise ValueError("arXiv categories and topic terms must not be empty")
     batch_size = max(1, min(8, int(source.get("query_batch_size", 8))))
     page_size = max(1, min(100, int(source.get("page_size", 100))))
     max_pages = max(1, int(cfg["fetch"]["max_pages"]))
-    batches = [terms[i:i + batch_size] for i in range(0, len(terms), batch_size)]
-    queries = [f'({cats}) AND (' + " OR ".join(f'all:"{t}"' for t in batch) + ")" for batch in batches]
+    batches = arxiv_batches(cfg, batch_size)
     # One broad query can hit max_pages for weeks. Keep independent progress for
     # exactly matching, fully scanned queries without advancing the source watermark.
     prior_checks = (cursor or {}).get("checked", {})
-    checked = {q: prior_checks[q] for q in queries if q in prior_checks}
+    checked = {q: prior_checks[q] for q, _, _ in batches if q in prior_checks}
     started = now_iso()
     result = Result()
     rows: dict[str, dict] = {}
@@ -215,7 +229,7 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
     requested = 0
     # Avoid issuing every batch against an API that is consistently unavailable.
     consecutive_errors = 0
-    for index, (batch, query) in enumerate(zip(batches, queries), 1):
+    for index, (query, size, expanded) in enumerate(batches, 1):
         if consecutive_errors >= 2:
             result.complete = False
             warnings.append(f"连续两个批次请求失败；本次停止其余 {len(batches) - index + 1} 个批次，保留时间水位")
@@ -224,7 +238,11 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
         if query in checked:
             overlap = datetime.fromisoformat(checked[query]) - timedelta(days=cfg["fetch"]["overlap_days"])
             cutoff = max(since, overlap.isoformat(timespec="seconds"))
-        print(f"[arXiv] batch {index}/{len(batches)} ({len(batch)} terms)", flush=True)
+        elif expanded:
+            # The shared last-success date predates coverage of this category scope.
+            bootstrap = datetime.fromisoformat(started) - timedelta(days=cfg["fetch"]["bootstrap_days"])
+            cutoff = bootstrap.isoformat(timespec="seconds")
+        print(f"[arXiv] batch {index}/{len(batches)} ({size} terms)", flush=True)
         requested += 1
         reached_end = False
         start = 0
@@ -272,7 +290,8 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
         if rate_limited:
             warnings.append("arXiv 持续限流，本次停止请求，保留未完成批次的时间水位")
             break
-    if not result.complete and checked:
+    # Keep completed keys even after a full scan to avoid re-bootstrapping new scopes.
+    if checked:
         result.cursor = {"checked": checked}
     result.records = list(rows.values())
     result.failed = errors > 0
@@ -365,7 +384,8 @@ def openreview_search(http: HTTP, cfg: dict, venue: str, reason: str,
     max_requests = max(1, int(spec.get("search_max_requests", 18)))
     deadline = time.monotonic() + max(1, int(spec.get("search_budget_seconds", 90)))
     max_pages = max(1, int(cfg["fetch"]["max_pages"]))
-    terms = source_terms(cfg)
+    excluded = set(spec.get("search_exclude_topics", []))
+    terms = source_terms({"topics": [t for t in cfg["topics"] if t["id"] not in excluded]})
     if not terms:
         raise ValueError("OpenReview fallback requires nonempty topic terms")
     rows = {record["url"]: record for record in (previous or [])}

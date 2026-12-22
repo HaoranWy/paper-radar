@@ -1,8 +1,17 @@
 # 论文雷达 · Paper Radar
 
-[论文](https://haoranwy.github.io/paper-radar/) · [顶级公司的研究报告](https://haoranwy.github.io/paper-radar/#reports) · [顶级大牛的博客](https://haoranwy.github.io/paper-radar/#blogs)
+[论文](https://haoranwy.github.io/paper-radar/) · [研究热点](https://haoranwy.github.io/paper-radar/#trends) · [顶级公司的研究报告](https://haoranwy.github.io/paper-radar/#reports) · [顶级大牛的博客](https://haoranwy.github.io/paper-radar/#blogs)
 
 每日自动更新，关注智能体、自进化、不确定性量化、可靠停止、推理预算与 AI for Science。三个入口独立筛选，收藏夹支持跨分类查看和导出。
+
+## 研究热点
+
+首页并排显示「大模型与 Agent」「信息论」「博弈论」，默认比较两个相邻的 7 天，也可切换为 14 天。点击专题可查看当期论文、来源原文和摘要。每个方向默认展示前三项，点击“展开全部”查看其余专题。
+
+- 每次构建使用当前网页论文的标题和摘要，按 `radar/trends.py` 的专题词组和别名匹配。大模型与 Agent 专题需要同时命中相应的上下文词。此过程不调用大模型、向量服务或外部打分接口。
+- 按预印本和正式发表日期中较早的确切日期统计。只精确到年或月、日期不明、当天尚未结束、未来日期的记录不参与计数。最近采集结束前 7 个完整 UTC 日内有论文的最后一天为榜单截止日，页面显示实际起止日期。没有近期数据时暂停出榜。
+- 已合并的同一论文在每个专题内只计一次，可以跨专题。报告和博客不计入。仅展示本期至少 2 篇的专题，按本期篇数降序，同量时增量大的优先。“较上期”是两期篇数之差。只反映本站覆盖范围内的发文量，来源回填、收录延迟和关键词选择均会影响结果。
+- `config.yaml` 中新增信息论、博弈论的采集词和筛选标签。arXiv 对相关查询额外覆盖 cs.IT、math.IT 或 cs.GT，单独回看 30 天再按批次增量更新。OpenReview 读取全会集时匹配新主题，限流降级到关键词搜索时保留原有轮询范围。
 
 ## 公司报告与个人博客
 
@@ -45,7 +54,9 @@ export CROSSREF_MAILTO="your-email@example.com"
 python run.py
 ```
 
-论文按现有 ID 的前两个十六进制字符存入 `data/papers/00.jsonl` 至 `ff.jsonl`，每行保存一篇完整论文。每个来源处理完后，仅写入发生变化的分片，并将 `data/state.json` 的来源水位、详情缓存与 `data/manifest.json` 一起保存。建站时会核对分片数量、论文 ID、别名、条数和 SHA-256，再生成 `site/index.html` 与 `site/papers.json`。
+论文按现有 ID 的前两个十六进制字符存入 `data/papers/00.jsonl` 至 `ff.jsonl`，每行保存一篇完整论文。每个来源处理完后，仅写入发生变化的分片，并将 `data/state.json` 的来源水位、详情缓存与 `data/manifest.json` 一起保存。建站时会核对分片数量、论文 ID、别名、条数和 SHA-256，再生成 `site/index.html`、`site/parts/` 和 `site/papers.json`。
+
+正式首页直接包含统计、首批论文和热点榜数据。其余记录通过同站点的 JSON 分片分批载入，缺失分片可以单独重试。载入期间只检索已载入的内容，完整载入后可导出。禁用脚本时仍能直接打开首批论文的原文。部署时请发布整个 `site/` 目录，离线样例 `preview.html` 仍可单文件打开。
 
 已有单文件归档可运行 `python run.py --migrate-archive` 离线转换和校验。首次 Actions 迁移单独发布这个快照，下次定时或手动运行恢复采集。切换后 `data/store.json` 是冻结的迁移基线，每日更新写入分片。需要用旧版程序时，先运行 `python run.py --export-v1 ../paper-radar-v1`，在指定的新目录得到最新的完整 `store.json` 和同版 `state.json`。网页端不会跨域直接抓论文，也不会因浏览器关闭而中断服务器上的任务。
 
@@ -91,7 +102,7 @@ GitHub 官方明确说明：定时工作流可能延迟，繁忙时可能被丢�
 
 | 来源 | 采集方式 | 默认范围与边界 |
 |---|---|---|
-| arXiv | 官方 Atom API | cs.AI / cs.CL / cs.LG / stat.ML / cs.CV / cs.RO；按主题查询、最近修改时间排序；单连接且请求间隔至少 3.2 秒 |
+| arXiv | 官方 Atom API | cs.AI / cs.CL / cs.LG / stat.ML / cs.CV / cs.RO，理论方向另含 cs.IT / math.IT / cs.GT，按主题查询、最近修改时间排序，单连接且请求间隔至少 5 秒 |
 | Nature 系列 | 官方 RSS + Crossref 增量 | Nature、Nature Machine Intelligence、Nature Computational Science、Nature Communications |
 | Science 系列 | 官方 RSS + Crossref 增量 | Science、Science Advances、Science Robotics |
 | OpenReview | API v2 公共已录用集合 | ICLR、ICML、NeurIPS；当前年和前一年，**只接受精确匹配的正式 venueid**，不把公开投稿当录用 |

@@ -2,15 +2,15 @@
 """Run once. A scheduler (GitHub Actions/systemd) invokes this script daily."""
 from __future__ import annotations
 import argparse
-import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
 import yaml
 from radar import collect, reading
 from radar.archive import Archive, archive_lock
-from radar.core import READING_TYPES, Store, load_json, now_iso, save_json
+from radar.core import READING_TYPES, Store, load_json, now_iso
+from radar.page import publish
+from radar.trends import build_trends
 
 ROOT = Path(__file__).resolve().parent
 
@@ -46,18 +46,11 @@ def build_site(store: Store, cfg: dict, state: dict, preview: bool = False) -> P
         "topics": [{"id": t["id"], "label": t["label"]} for t in cfg["topics"]],
         "papers": [{k: v for k, v in p.items() if k not in {"records", "aliases"}} for p in visible]
     }
-    # Raw external text is never trusted as HTML/JS. Escape script delimiters in JSON.
-    packed = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    template = (ROOT / "web/index.html").read_text(encoding="utf-8")
-    css = (ROOT / "web/style.css").read_text(encoding="utf-8")
-    js = (ROOT / "web/app.js").read_text(encoding="utf-8")
-    html = template.replace("/*__STYLE__*/", css).replace("/*__DATA__*/", "window.PAPER_DATA=" + packed + ";").replace("/*__APP__*/", js)
-    out = ROOT / "site"
-    out.mkdir(exist_ok=True)
-    (out / "index.html").write_text(html, encoding="utf-8")
-    save_json(out / "papers.json", payload)
-    (out / ".nojekyll").write_text("", encoding="utf-8")
-    return out / "index.html"
+    last = payload["meta"]["last_run"]
+    stamp = last.get("checked_at" if preview else "finished_at") or payload["meta"]["generated_at"]
+    payload["trends"] = build_trends(payload["papers"], datetime.fromisoformat(stamp).date())
+    return publish(ROOT, payload)
+
 
 def build_jobs(cfg: dict, http: collect.HTTP, state: dict):
     year = datetime.now(timezone.utc).year
