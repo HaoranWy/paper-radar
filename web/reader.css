@@ -51,10 +51,20 @@
 .rd-panel dt {color:var(--accent);font-weight:600}
 .rd-panel dd {margin:0}
 .rd-panel details {margin-top:12px}
+.rd-evidence-actions {display:flex;gap:7px;flex-wrap:wrap;margin-top:6px}
+#reader-dialog .rd-evidence-actions button {
+ min-height:30px;padding:3px 9px;font-size:12px;
+}
+#reader-dialog summary small,[data-rd-comparison] small {
+ display:inline-block;color:#395d4e;background:#edf5ef;
+ font-size:12px;padding:1px 7px;border-radius:4px;
+}
+#reader-dialog [data-rd-quote]:focus {outline:1px solid #b28522}
 .rd-abstract {font-size:16px;line-height:1.88;white-space:pre-line;margin-bottom:24px}
 #reader-dialog mark {background:#ffeda8;color:inherit;box-shadow:0 1px #c08e40}
 [data-rd-text="method"] .rd-method {background:#d9f3e6}
 [data-rd-text="result"] .rd-result {background:#e1eeff}
+#reader-dialog [data-rd-quote] span {background:transparent}
 .rd-note {display:block;font-weight:600;margin-top:18px}
 .rd-note textarea {
  color:var(--ink);background:#fbfcfa;
@@ -76,5 +86,8 @@
  .rd-row {grid-template-columns:minmax(0,1fr);gap:16px}
  .rd-panel {margin:16px -6px;padding:14px}
  .rd-panel dl {gap:8px 10px}
+ [data-rd-auto] dl {display:block}
+ [data-rd-auto] dt {margin-top:10px}
+ #reader-dialog .rd-evidence-actions button {min-height:34px}
  .rd-abstract,.rd-note textarea {font-size:16px}
 }

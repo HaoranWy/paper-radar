@@ -2,8 +2,8 @@
 function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  const {series,coverage,end}=D.insights;
  const panel=$('research-panel');
- const terms=new Map(D.theory.map(x=>[x.id,x]));
- const termsFor=p=>(p.concepts||[]).map(key=>terms.get(key)).filter(Boolean);
+ const terms=new Map([...D.theory,...D.learning.emerging].map(x=>[x.id,x]));
+ const termsFor=p=>[...(p.concepts||[]),...(p.emerging||[])].map(key=>terms.get(key)).filter(Boolean);
  const paper=id=>D.papers.find(p=>p.id===id)||D.references.find(p=>p.id===id);
  const examples=new Map(D.guides.flatMap(g=>g.pair.map(a=>[a.id,a])));
  const guided=p=>examples.has(p.id)&&p.abstract?.includes(examples.get(p.id).quote);
@@ -15,13 +15,14 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  const count=s=>total(s.days.slice(-days[state.view]));
  const day=i=>new Date(Date.parse(end)+(i-89)*86400000).toISOString().slice(0,10);
  const range=(a,b)=>day(a)+(a===b?'':' 至 '+day(b));
- let signal,term,bins=[],bin=null,readingTab='guides',ratio=false;
+ let signal,term,bins=[],bin=null,readingTab='daily',ratio=false;
  let from='',to='';
+ const learning=createLearning({D,$,esc,terms,termLink,paper,state,resetFilters,render,updatePanel});
 
  function route(view,key){
   panel.hidden=!['theory','reading','cross','evolution'].includes(view);
   if(panel.hidden)return;
-  if(view==='theory')term=terms.get(key)||D.theory[0];
+  if(view==='theory'){learning.reset();term=terms.get(key)||learning.defaultTerm()}
   if(view==='cross'||view==='evolution'){
    const list=view==='cross'?crosses:series;
    signal=list.find(s=>s.key===key)||list[0];
@@ -48,8 +49,9 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  function accepts(p){
   switch(state.view){
    case 'evolution':case 'cross':return !end||(p.first_date>=from&&p.first_date<=to&&p.signals?.includes(signal.key));
-   case 'theory':return p.concepts?.includes(term.id);
+   case 'theory':return learning.termMatches(p,term);
    case 'reading':
+    if(readingTab==='daily')return learning.matchDaily(p);
     if(readingTab==='guides')return guided(p);
     if(readingTab==='notes')return reader.hasNote(p.id);
     if(readingTab==='unread')return saved.has(p.id)&&!reader.isRead(p.id);
@@ -57,16 +59,16 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
    default:return true;
   }
  }
- const tabs={guides:'精选导读',unread:'收藏待读',notes:'有笔记',read:'已读'};
+ const tabs={daily:'每日导读',guides:'精选导读',unread:'收藏待读',notes:'有笔记',read:'已读'};
  function heading(){
-  if(state.view==='reading')return tabs[readingTab];
-  if(state.view==='theory')return term.name+' · 相关论文';
+  if(state.view==='reading')return tabs[readingTab]+(readingTab==='daily'?' · '+learning.dateLabel():'');
+  if(state.view==='theory')return term.name+learning.suffix();
   if(state.view==='cross'||state.view==='evolution')return end?signal.label+' · '+(from===to?from:from+' 至 '+to):'历史论文';
   return '';
  }
  function help(){
   if(state.view==='theory')return '匹配标题或摘要中的 '+term.terms.slice(0,3).join('、')+' 等术语。';
-  if(state.view==='reading')return {guides:'打开精读可查看导读、原句与配对自测。',notes:'这里列出当前可检索的记录。上方笔记本也保留已离开检索范围的笔记。',unread:'点击星标加入待读，在精读页标为已读后移出此栏。',read:'在精读页可重新标为未读。'}[readingTab];
+  if(state.view==='reading')return {daily:'打开中文导读查看研究线索，点击原句按钮可核对摘要。',guides:'打开精读可查看导读、原句与配对自测。',notes:'这里列出当前可检索的记录。上方笔记本也保留已离开检索范围的笔记。',unread:'点击星标加入待读，在精读页标为已读后移出此栏。',read:'在精读页可重新标为未读。'}[readingTab];
   if(state.view==='cross'||state.view==='evolution')return end?signal.description+' 统计日期取预印本和正式发表中更早的一天。':'';
   return '';
  }
@@ -170,21 +172,22 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
    `<div><strong>${esc(group)}</strong>${D.theory.filter(t=>t.group===group).map(t=>
     `<a href="#theory/${t.id}" ${t===term?'aria-current="page"':''}>${esc(t.name)}</a>`).join('')}</div>`).join('');
   const t=term,q=t.quiz,selected=answers.get(t.id);
-  const result=selected===undefined?'':(selected===q.correct?'答对了。':'再想一想。')+q.explanation;
-  return `<div class="rs-theory">
-   <nav aria-label="理论学习目录">${menu}</nav>
+  const result=!q||selected===undefined?'':(selected===q.correct?'答对了。':'再想一想。')+q.explanation;
+  return `${learning.overview()}<div class="rs-theory">
+   <nav aria-label="理论学习目录">${learning.extras(t)}${menu}</nav>
    <section class="rs-box">
-    <div class="rs-top"><h2>${esc(t.name)}</h2><span>${esc(t.english)}</span></div>
+    ${t.kind?learning.extension(t):`<div class="rs-top"><h2>${esc(t.name)}</h2><span>${esc(t.english)}</span></div>
     <p class="rs-intro">${esc(t.intuition)}</p>
     <div class="rs-formula"><b>${esc(t.formula)}</b><p>${esc(t.definition)}</p></div>
     <h3>关键结论与条件</h3><p>${esc(t.theorem)}</p>
     <a class="rs-source" href="${esc(url(t.source.url))}" target="_blank" rel="noopener noreferrer">参考资料 · ${esc(t.source.title)} ↗</a>
     <h3>在 Agent 研究中怎么用</h3><p>${esc(t.agent)}</p>
-    <div class="rs-related">${t.related.map(termLink).join('')}<a href="#results" data-results>相关论文 ↓</a></div>
-    <div class="rs-quiz"><h3>小测 · ${esc(q.question)}</h3>
+    `}
+    ${learning.connections(t)}
+    ${q?`<div class="rs-quiz"><h3>小测 · ${esc(q.question)}</h3>
      ${q.choices.map((choice,i)=>`<button class="button" data-answer="${i}" aria-pressed="${i===selected}">${'ABC'[i]}　${esc(choice)}</button>`).join('')}
      <p id="quiz-feedback" role="status">${esc(result)}</p>
-    </div>
+    </div>`:''}
    </section>
   </div>`;
  }
@@ -197,16 +200,19 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
    </section>`).join('');
   const notes=reader.noted();
   const notebook=notes.map(n=>`<button class="rs-open" data-open="${esc(n.id)}">${esc(n.title)} ↗</button>`).join('');
-  return `<div class="rs-guides">${cards||'<p>当前样本暂无配对导读。可从论文卡片进入精读，标记和对照任意两篇。</p>'}</div>
+  const intro=readingTab==='daily'?learning.daily():readingTab==='guides'?
+   `<div class="rs-guides">${cards||'<p>当前样本暂无配对导读。可从论文卡片进入精读，标记和对照任意两篇。</p>'}</div>`:'';
+  return `<div class="rs-switch learn-tabs" role="group" aria-label="阅读进度">${Object.entries(tabs).map(([id,label])=>
+    `<button data-reading="${id}" aria-pressed="${readingTab===id}">${label}</button>`).join('')}</div>
+   ${intro}
    <div class="rs-top rs-notes"><strong>我的笔记 · ${notes.length} 篇</strong><span>只保存在当前浏览器，清理数据前请导出。</span>
     <button class="button" data-notes ${notes.length?'':'disabled'}>导出 Markdown ↓</button>
    </div>
    ${notes.length?`<details class="rs-book"><summary>展开笔记本</summary>${notebook}</details>`:''}
-   <div class="rs-switch" role="group" aria-label="阅读进度">${Object.entries(tabs).map(([id,label])=>
-    `<button data-reading="${id}" aria-pressed="${readingTab===id}">${label}</button>`).join('')}</div>`;
+   `;
  }
  function openLabel(p){
-  return (guided(p)?'中文导读':'精读')+(reader.hasNote(p.id)?' · 有笔记':'与笔记')+(reader.isRead(p.id)?' · 已读':'');
+  return (guided(p)||p.digest?'中文导读':'精读')+(reader.hasNote(p.id)?' · 有笔记':'与笔记')+(reader.isRead(p.id)?' · 已读':'');
  }
  function actions(p){
   const pick=reader.selected().includes(p.id);
@@ -238,6 +244,7 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  $('also-topic').innerHTML='<option value="">不限附加方向</option>'+D.topics.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('');
  function clearResults(){
   resetFilters();
+  if(state.view==='theory'){learning.reset();updatePanel()}
   if(['cross','evolution'].includes(state.view)){
    if(bin===null)days[state.view]=90;
    bin=null;updatePanel();
@@ -320,5 +327,6 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
   else if('compare' in d)reader.compare();
   else if('notes' in d)reader.exportNotes();
  });
- return {reader,route,accepts,heading,help,actions,searchFilter,resetPrecision,clearResults};
+ return {route,accepts,heading,help,actions,searchFilter,resetPrecision,clearResults,
+  card:learning.card,refresh:()=>{reader.refresh();learning.refresh(term)}};
 }

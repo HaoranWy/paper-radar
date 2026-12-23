@@ -54,7 +54,7 @@
    <button id="expand-trends" aria-expanded="false">展开全部 ↓</button>
   </div>
   <div id="trend-grid"></div>
-  <div class="trend-links"><a href="#cross">交叉研究热点 ↗</a><a href="#evolution">查看 90 天演化图 ↗</a><a href="#theory">学习相关理论 ↗</a><a href="#reading">精读与笔记 ↗</a></div>
+  <div class="trend-links"><a href="#cross">交叉研究热点 ↗</a><a href="#evolution">查看 90 天演化图 ↗</a><a href="#theory">学习相关理论 ↗</a><a href="#reading">每日中文导读 ↗</a></div>
   <details class="trend-help"><summary>热点如何计算？</summary>
    按标题和摘要中的关键词归类，每个方向内按本期篇数排序，同数时增量大的优先。右侧数字为较前一等长周期增减的篇数。点击主题可查看本期论文。<br>
    取最近一周内有论文的最后一个完整 UTC 日为截止日，按预印本与正式发表中较早的确切日期统计。每篇论文在同一专题只计一次，可跨专题。本期不足两篇的专题不展示。<br>
@@ -71,7 +71,7 @@
   <select id="source" aria-label="来源"><option value="">全部来源</option></select>
   <select id="period" aria-label="时间范围"><option value="all">全部时间</option><option value="1">最近 24 小时</option><option value="7">最近 7 天</option><option value="30">最近 30 天</option><option value="90">最近 90 天</option></select>
   <select id="date-field" aria-label="筛选日期类型"><option value="record_changed_at">按收录 / 记录更新</option><option value="published_at">按发布日期</option></select>
-  <select id="sort" aria-label="排序"><option value="relevance">相关度优先</option><option value="new">收录更新优先</option><option value="published">发布时间优先</option></select>
+  <select id="sort" aria-label="排序"><option value="relevance">相关度优先</option><option value="new">收录更新优先</option><option value="seen">首次收录优先</option><option value="published">发布时间优先</option></select>
  </section>
  <details id="precision" hidden>
   <summary>精确筛选 <span id="precision-badge"></span></summary>

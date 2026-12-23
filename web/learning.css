@@ -1,0 +1,60 @@
+/* New-paper activity and exact-source reading prompts. */
+.learn-current,.learn-daily{
+ background:#fff;border:1px solid var(--line);border-radius:10px;
+ margin:0 0 16px;padding:16px 20px;line-height:1.75
+}
+.learn-current b,.learn-picker label{font-weight:600;color:#234e40}
+.learn-current small,.learn-muted,.learn-daily small,.learn-links small{color:#526f65;font-size:12px}
+.learn-links,.learn-card{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;color:#216550}
+.learn-links{margin:7px 0}
+.learn-links a,.learn-links summary{border-bottom:1px solid #c9dfce;cursor:pointer}
+.learn-links a:hover,.learn-card a:hover,.learn-picker label:hover{color:#11543e;text-decoration:underline}
+.learn-links details[open]{flex-basis:100%}
+.learn-picker label{display:block;font-size:12px;margin-bottom:5px}
+.learn-picker select{
+ background:white;color:#24483c;border:1px solid #ceddd3;
+ border-radius:7px;padding:7px 4px;font-size:12px;max-width:100%;width:100%;text-overflow:ellipsis
+}
+.learn-tabs{flex-wrap:wrap;margin-bottom:14px}
+.learn-daily label{margin-left:auto;max-width:100%;color:#264d3e}
+.learn-daily p{font-size:12px;color:#4b665c}
+.learn-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0}
+.learn-picks:empty{display:none}
+.learn-pick,.learn-example{
+ text-align:left;border-radius:7px;display:block;font-size:13px;
+ color:#234338;border:1px solid #e2eae3;background:#f5f8f4;padding:12px;min-width:0
+}
+.learn-pick{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.learn-pick:hover,.learn-example:hover{border-color:#618a79;background:#eff6ed}
+.learn-pick b{font-size:15px}
+.learn-pick span,.learn-example span{font-size:12px;color:#496356;line-height:1.6;overflow-wrap:anywhere}
+.learn-pick span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.learn-evidence{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+#research-panel .learn-evidence h3{margin:0}
+.learn-example{width:100%;margin:8px 0;padding:9px 12px;background:white}
+.learn-example b{display:block;line-height:1.55}
+.learn-example small{color:var(--accent);font-size:11px}
+.learn-example mark{color:#163d31;background:#e2f0d4}
+.learn-card{margin-top:12px;gap:5px 12px}
+.learn-card button{background:transparent;border:0;color:#1b6049;font-size:12px;border-bottom:1px solid #bdd5c9;padding:0;text-align:left}
+.learn-card a{color:#536e61;font-size:11px}
+@media(max-width:930px){
+ .learn-current,.learn-daily{padding:12px}
+ .learn-picks{gap:7px}
+ .learn-pick{padding:9px}
+ .learn-pick b{font-size:13px}
+ .learn-daily label{margin-left:0}
+}
+@media(max-width:720px){
+ .learn-picks{grid-template-columns:1fr}
+ .learn-pick{display:block}
+ .learn-pick small{margin-right:8px}
+ .learn-pick span{-webkit-line-clamp:2}
+ .learn-picker{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ .learn-picker label{margin:0}
+ .learn-picker select{width:auto;flex:1 1 180px}
+ .learn-tabs button{padding:6px 7px}
+ .learn-evidence .rs-top{margin-bottom:8px}
+}
+.learn-links button{border:1px solid #d5e3da;background:#f7fbf6;font-size:12px;color:#216550;padding:4px 8px;border-radius:6px}
+.learn-links button:hover,.learn-links button[aria-pressed=true]{background:#186751;color:white}

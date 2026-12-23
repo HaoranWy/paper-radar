@@ -8,6 +8,7 @@ from html import escape
 from pathlib import Path
 
 from .core import READING_TYPES, norm, safe_url
+from .learning import build_learning
 
 
 def compact(value) -> str:
@@ -72,6 +73,7 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
             if key in archive:
                 references.append({k: v for k, v in archive[key].items() if k not in {"records", "aliases"}})
     index_concepts(items + references, theory)
+    learning = payload["learning"] = build_learning(items, theory, guides, meta)
     papers = [p for p in items if p["document_type"] not in READING_TYPES]
     reports = [p for p in items if p["document_type"] == "company_report"]
     blogs = [p for p in items if p["document_type"] == "expert_blog"]
@@ -93,6 +95,13 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
                 for row in group["rows"]:
                     ids.update(row["ids"][:2])
         ids.update(guide_ids)
+        # Keep the latest reading highlights accessible if a JSON part is slow.
+        newest = next((row for row in learning["calendar"] if row["picks"]), None)
+        if newest:
+            ids.update(newest["picks"])
+        active = sorted(learning["activity"].values(), key=lambda a: -a["added"])
+        for summary in active[:6]:
+            ids.update(summary["examples"][:1])
         for signal in payload["insights"]["series"]:
             ids.update(signal["ids"][:2])
         initial = [p for p in items if p["id"] in ids]
@@ -108,9 +117,9 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
     last = meta["last_run"]
     updated = last.get("checked_at" if meta["mode"] == "preview" else "finished_at", "")
     values = {
-        "STYLE": bundle("style.css", "research.css", "reader.css"),
+        "STYLE": bundle("style.css", "research.css", "learning.css", "reader.css"),
         "DATA": "window.PAPER_DATA=" + packed + ";",
-        "APP": bundle("app.js").replace("/*__MODULES__*/", bundle("research.js", "reader.js")),
+        "APP": bundle("app.js").replace("/*__MODULES__*/", bundle("research.js", "learning.js", "reader.js")),
         "CARDS": fallback_cards(ranked),
         "UPDATED": escape(updated[:10] or "暂无记录"),
         "SUBTITLE": escape(meta["subtitle"]),

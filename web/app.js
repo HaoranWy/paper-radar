@@ -7,8 +7,8 @@ const url=s=>{try{let u=new URL(s);return ['https:','http:'].includes(u.protocol
 const views={
  cross:['交叉热点','标题与摘要同时命中两组术语，可继续按关键词缩小范围。','交叉研究热点'],
  evolution:['趋势演化','点击图中的时间段，查看这段时间首发的论文。','研究趋势演化图'],
- theory:['理论体系','按标题与摘要中的术语匹配，可能包含只在背景中提到该概念的论文。','理论知识体系'],
- reading:['精读笔记','在任意卡片加入对照，选好两篇后可并排阅读。','精读与研究笔记'],
+ theory:['理论体系','从新论文追踪理论概念，结合原文判断术语在论文中的作用。','理论知识体系'],
+ reading:['精读笔记','按首次收录日浏览中文导读。任选两篇加入对照，可并排阅读和记笔记。','精读与研究笔记'],
  all:['论文动态','先看与你的研究相关的，再看来源。'],
  reports:['公司研究报告','收录企业研究团队的技术报告、模型卡和研究解读。点击标题查看原文。','顶级公司的研究报告'],
  blogs:['大牛博客','来自研究者的个人博客，点击标题阅读作者原文。','顶级大牛的博客'],
@@ -70,7 +70,6 @@ function renderSources(section){
   (sourceOptions?`<optgroup label="具体来源">${sourceOptions}</optgroup>`:'');
 }
 const research=createResearch({D,$,esc,url,notify,state,saved,resetFilters,render});
-const reader=research.reader;
 function activateView(){
  const [hash,detail='']=location.hash.slice(1).split('/');
  const view=Object.prototype.hasOwnProperty.call(views,hash)?hash:'all';
@@ -85,7 +84,7 @@ function activateView(){
   }
   const byDate=section==='reports'||section==='blogs';
   const filters=(!tools.includes(view)&&filtersBySection.get(section))||{topic:'',search:'',source:'',period:'all',focus:'','also-topic':'',scope:'any',include:'',exclude:'',
-   'date-field':byDate?'published_at':'record_changed_at',sort:byDate?'published':'relevance'};
+   'date-field':byDate?'published_at':'record_changed_at',sort:byDate?'published':['theory','reading'].includes(view)?'seen':'relevance'};
   renderSources(section);
   const paperOnly=sections[section]===sections.all;
   $('date-field').querySelector('[value="published_at"]').textContent=paperOnly?'按发表日期':'按发布 / 更新';
@@ -125,7 +124,7 @@ function selectedPapers(){
   return true;
  });
  const sort=$('sort').value;
- rows.sort((a,b)=>sort==='new'?timestamp(b.record_changed_at)-timestamp(a.record_changed_at):sort==='published'?timestamp(articleDate(b))-timestamp(articleDate(a)):(b.score-a.score||timestamp(b.record_changed_at)-timestamp(a.record_changed_at)));
+ rows.sort((a,b)=>sort==='seen'?timestamp(b.first_seen_at)-timestamp(a.first_seen_at)||b.score-a.score:sort==='new'?timestamp(b.record_changed_at)-timestamp(a.record_changed_at):sort==='published'?timestamp(articleDate(b))-timestamp(articleDate(a)):(b.score-a.score||timestamp(b.record_changed_at)-timestamp(a.record_changed_at)));
  return rows;
 }
 function renderCard(p){
@@ -152,7 +151,8 @@ function renderCard(p){
   ${authors&&authors!==venue?`<div class="authors">${esc(authors)}</div>`:''}
   ${p.abstract||!article?`<div class="abstract">${abstract}</div>`:''}
   ${matched?`<div class="match"><strong>相关线索</strong><span>${esc(p.matched_terms.slice(0,7).join(' / '))}${p.matched_terms.length>7?'…':''}</span></div>`:''}
-  <div class="paper-bottom"><div class="paper-meta"><span>${dateTitle} ${esc(dateLabel(articleDate(p)))}</span><span>${preview?'样例收录':'首次收录'} ${esc(dateLabel(p.first_seen_at))}</span>${p.preprint_at&&formal(p)?`<span>预印本首发 ${esc(dateLabel(p.preprint_at))}</span>`:''}</div><div class="paper-links">${research.actions(p)}${links.map(([name,link])=>`<a href="${esc(url(link))}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}</div></div>
+  ${research.card(p)}
+  <div class="paper-bottom"><div class="paper-meta"><span>${dateTitle} ${esc(dateLabel(articleDate(p)))}</span><span>${preview?'样例收录':'首次收录'} ${esc(dateLabel(p.seen_day||p.first_seen_at))}</span>${p.preprint_at&&formal(p)?`<span>预印本首发 ${esc(dateLabel(p.preprint_at))}</span>`:''}</div><div class="paper-links">${research.actions(p)}${links.map(([name,link])=>`<a href="${esc(url(link))}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('')}</div></div>
  </article>`;
 }
 function renderStats(){
@@ -251,7 +251,7 @@ async function loadParts(parts){
   $('load-message').textContent=`正在载入全部记录，已载入 ${D.papers.length} / ${D.meta.displayed} 条。当前仅检索已载入内容。`;
  }
  function refresh(){
-  reader.refresh();
+  research.refresh();
   const source=$('source').value;
   renderSources(sectionFor(state.view));
   $('source').value=source;

@@ -106,7 +106,7 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   result:/\b(?:we\s+(?:(?:also|further|then|first)\s+)?(?:demonstrate|find|prove|observe|establish|show|obtain|report|achieve|confirm|identify)|(?:results?|experiments?|analysis|findings|evaluation|tests?) (?:show|demonstrate|indicate|suggest|reveal|confirm|establish|validate|support)s?|empirically|outperforms?|improves? (?:by|on|over|the|upon|across|accuracy|calibration|performance)|achieves?|leads? to|yields?|converges? to|reduces? (?:the|by)|convergence guarantee)\b|(?:实验|结果|分析)(?:显示|表明|证明)|(?:我们|本文)(?:发现|证明|观察到)/i
  };
  const hint='按标题和摘要中的提示词定位候选句，可能包含背景或他人工作，请结合原文核对。';
- function sentences(p,quote){
+ function sentences(p){
   const rows=[p.title], raw=p.abstract||'';
   for(const s of raw.split(/(?<=[.!?])(?=\s+[A-Z0-9\\])|(?<=[。！？])/)){
    if(!s.trim())continue;
@@ -114,8 +114,62 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
    if(prev&&/\b(?:Fig|Tab|Eq|e\.g|i\.e|et al|vs|Dr|Prof)\.$/i.test(rows[prev]))rows[prev]+=s;
    else rows.push(s);
   }
-  if(quote&&!rows.slice(1).some(s=>s.includes(quote)))rows.splice(1,rows.length,raw);
   return rows.map(s=>({s,method:cues.method.test(s),result:cues.result.test(s)}));
+ }
+ // Index the original text before HTML escaping. A single quoted range may
+ // start mid-sentence, cross several sentences or repeat earlier in the text.
+ function sourceHTML(rows,excerpt){
+  function part(left=0,right=Infinity){
+   let offset=0;
+   return rows.map(({s,method,result})=>{
+    const start=offset;
+    offset+=s.length;
+    if(offset<=left||start>=right)return '';
+    const text=s.slice(Math.max(0,left-start),right-start);
+    return `<span class="${method?'rd-method':''} ${result?'rd-result':''}">${esc(text)}</span>`;
+   }).join('');
+  }
+  if(!excerpt)return part();
+  const {start,end}=excerpt;
+  return part(0,start)+'<mark tabindex="-1" data-rd-quote>'+part(start,end)+'</mark>'+part(end);
+ }
+ function digestFor(p){
+  const d=p?.digest;
+  if(!d?.focus||!Array.isArray(d.rows)||matched(p))return null;
+  const rows=d.rows.filter(r=>r?.kind&&r.text&&['title','abstract'].includes(r.field)
+   &&Number.isInteger(r.start)&&Number.isInteger(r.end)&&r.start>=0&&r.end>r.start
+   &&r.end<=p[r.field]?.length&&p[r.field].slice(r.start,r.end).trim());
+  return rows.length?{...d,rows}:null;
+ }
+ function automaticGuide(p){
+  const d=digestFor(p);
+  if(!d)return '';
+  return `<section data-rd-auto class="rd-panel">
+   <b>中文导读 · 规则提取</b><h3>${esc(d.focus)}</h3>
+   <p class="rd-muted">提示来自标题和摘要中的关键词。可展开原句，或跳到标黄处查看上下文。</p>
+   <dl>${d.rows.map((r,i)=>`<dt>${esc(r.kind)}</dt><dd>${esc(r.text)}
+    <div class="rd-evidence-actions">
+     ${r.field==='abstract'?`<button data-rd-preview aria-expanded="false" aria-controls="rd-excerpt-${i}">展开原句</button>`:''}
+     <button data-rd-evidence="${i}" aria-pressed="false" aria-label="${esc(r.kind)} · 定位${r.field==='title'?'标题':'摘要'}原文">${r.field==='title'?'定位标题 ↑':'定位摘要 ↓'}</button>
+    </div>
+    ${r.field==='abstract'?`<blockquote id="rd-excerpt-${i}" hidden>${esc(p.abstract.slice(r.start,r.end))}</blockquote>`:''}
+   </dd>`).join('')}</dl>
+   ${d.check?`<p><b>读全文时核对</b>　${esc(d.check)}</p>`:''}
+  </section>`;
+ }
+ function locateEvidence(button){
+  const p=paper(current), row=digestFor(p)?.rows[Number(button.dataset.rdEvidence)];
+  if(!row)return;
+  const rows=sentences(p);
+  for(const node of dialog.querySelectorAll('[data-rd-source]')){
+   const field=node.dataset.rdSource;
+   if(!p[field])continue;
+   node.innerHTML=sourceHTML(field==='title'?rows.slice(0,1):rows.slice(1),field===row.field?row:null);
+  }
+  for(const b of dialog.querySelectorAll('[data-rd-evidence]'))b.setAttribute('aria-pressed',String(button===b));
+  const target=get('[data-rd-quote]');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center'});
  }
  function meta(p){
   const kind=p.document_type==='company_report'?'研究报告':p.document_type==='expert_blog'?'个人博客':
@@ -134,7 +188,8 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   const terms=termsFor(p);
   if(!terms.length)return '';
   return '<h3>文中术语</h3><p class="rd-muted">根据标题与摘要匹配，含义请结合本文语境判断。</p>'+terms.map(t=>
-   `<details><summary>${esc(t.name)} ${esc(t.english)}</summary>
+   `<details><summary>${esc(t.name)} ${t.name!==t.english?esc(t.english):''}
+    ${t.kind==='candidate'?'<small>候选术语 · 待核对</small>':t.kind==='lexicon'?'<small>词表匹配</small>':''}</summary>
     <p>${esc(t.intuition||t.definition)}</p>${t.formula?`<code>${esc(t.formula)}</code>`:''}
     <button data-rd-term="${esc(t.id)}">在理论知识体系中查看 →</button></details>`).join('');
  }
@@ -170,20 +225,19 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   }
   const match=matched(p), a=match?.guide;
   group=match?.g;
-  const rows=sentences(p,a?.quote);
-  const formatted=rows.map(({s,method,result},i)=>{
-   const text=i&&a?esc(s).replace(esc(a.quote),()=>`<mark data-rd-quote>${esc(a.quote)}</mark>`):esc(s);
-   return `<span class="${method?'rd-method':''} ${result?'rd-result':''}">${text}</span>`;
-  });
-  const controls=[['method','找方法'],['result','找结果']].map(([key,label])=>
-   `<button data-rd-cue="${key}" aria-pressed="false">${label} · ${rows.filter(r=>r[key]).length}</button>`).join('');
-  display('阅读',`<div data-rd-text>${meta(p)}<h2>${formatted[0]}</h2>
+  const rows=sentences(p), start=a?p.abstract.indexOf(a.quote):0;
+  const excerpt=a?{start,end:start+a.quote.length}:null;
+  const controls=[['method','找方法'],['result','找结果']].map(([key,label])=>{
+   const count=rows.filter(r=>r[key]).length;
+   return `<button data-rd-cue="${key}" data-count="${count}" aria-pressed="false">${label} · ${count}</button>`;
+  }).join('');
+  display('阅读',`<div data-rd-text>${meta(p)}<h2 data-rd-source="title">${sourceHTML(rows.slice(0,1))}</h2>
    <div class="rd-actions"><button data-rd-read="${esc(id)}"></button><button data-rd-pick="${esc(id)}"></button>
     <button data-rd-compare hidden>对照已选两篇 →</button><button data-rd-write>写笔记 ↓</button></div>
-   ${a?guideView(a):''}
+   ${a?guideView(a):automaticGuide(p)}
    <div class="rd-actions"><h3>来源摘要</h3>${controls}</div>
    <p class="rd-muted" data-rd-hint role="status">${hint}</p>
-   <div class="rd-abstract">${formatted.slice(1).join('')||'来源未提供摘要，可打开原文查看。'}</div>
+   <div class="rd-abstract" data-rd-source="abstract">${sourceHTML(rows.slice(1),excerpt)||'来源未提供摘要，可打开原文查看。'}</div>
    ${p.abstract_note?`<p class="rd-muted">${esc(p.abstract_note)}</p>`:''}</div>
    ${glossary(p)}${note(p)}`);
  }
@@ -191,7 +245,7 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   const key=b.getAttribute('aria-pressed')==='true'?'':b.dataset.rdCue;
   for(const btn of dialog.querySelectorAll('[data-rd-cue]'))btn.setAttribute('aria-pressed',String(key===btn.dataset.rdCue));
   get('[data-rd-text]').dataset.rdText=key;
-  const n=key?dialog.querySelectorAll('.rd-'+key).length:0;
+  const n=Number(b.dataset.count);
   get('[data-rd-hint]').textContent=!key?hint:n?'已标出 '+n+' 处。'+hint:'未找到对应提示词，请直接阅读原文。';
  }
  function quiz(g){
@@ -205,6 +259,7 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   group=(D.guides||[]).find(g=>g.pair.every(a=>ids.includes(a.id))&&isReady(g));
   const pair=(group?group.pair.map(a=>a.id):ids).map(paper);
   const rows=pair.map(p=>sentences(p));
+  const guidesForPair=pair.map(p=>matched(p)?.guide||digestFor(p));
   function row(label,html){
    return `<div class="rd-row">${pair.map((p,i)=>`<div><b>${'AB'[i]}　${label}</b>${html(p,i)}</div>`).join('')}</div>`;
   }
@@ -216,8 +271,14 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   }
   display('两篇对照',`
    ${group?`<h2>${esc(group.lead)}</h2><p>${esc(group.take)}</p>`:''}
-   ${row('来源',p=>`<h3>${esc(p.title)}</h3>${meta(p)}
-    <div class="rd-actions"><button data-rd-open="${esc(p.id)}">打开${matched(p)?'导读':'摘要'} →</button><button data-rd-read="${esc(p.id)}"></button></div>`)}
+   ${row('来源',(p,i)=>`<h3>${esc(p.title)}</h3>${meta(p)}
+    <div class="rd-actions"><button data-rd-open="${esc(p.id)}">打开${guidesForPair[i]?'导读':'摘要'} →</button><button data-rd-read="${esc(p.id)}"></button></div>`)}
+   ${!group&&guidesForPair.some(Boolean)?row('阅读重点',(p,i)=>{
+    const d=guidesForPair[i];
+    if(!d)return '<p class="rd-muted">暂无导读，请核对来源原文。</p>';
+    return `<div data-rd-comparison><small>${matched(p)?'精选导读':'规则提取'}</small>
+     <p>${esc(d.focus)}</p>${d.check?`<b>读全文时核对</b><p>${esc(d.check)}</p>`:''}</div>`;
+   }):''}
    ${group?row('导读',(p,i)=>{
     const a=group.pair[i];
     return `<p>${esc(a.focus)}</p><p>${esc(a.method)}</p><b>证据与条件</b><p>${esc(a.proof)}</p><blockquote>${esc(a.quote)}</blockquote>`;
@@ -238,6 +299,13 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   if('rdClose' in d)dialog.close();
   else if('rdExport' in d)exportNotes();
   else if('rdWrite' in d)get('[data-rd-note]').focus();
+  else if('rdPreview' in d){
+   const quote=get('#'+b.getAttribute('aria-controls'));
+   quote.hidden=!quote.hidden;
+   b.setAttribute('aria-expanded',String(!quote.hidden));
+   b.textContent=quote.hidden?'展开原句':'收起原句';
+  }
+  else if('rdEvidence' in d)locateEvidence(b);
   else if('rdLocate' in d)get('[data-rd-quote]').scrollIntoView({block:'center'});
   else if('rdOther' in d)open(group.pair.find(a=>a.id!==current).id);
   else if('rdQuiz' in d)compare(group.pair.map(a=>a.id));
