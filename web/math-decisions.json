@@ -1,0 +1,146 @@
+[
+  {
+    "id": "gibbs",
+    "group": "信息与序贯决策",
+    "name": "吉布斯不等式与 KL 非负性",
+    "english": "Gibbs’ inequality",
+    "terms": ["gibbs inequality", "gibbs's inequality", "kl divergence", "kullback leibler divergence", "relative entropy", "kl regularization", "kl penalty"],
+    "intuition": "按真实策略 P 采样时，换用另一个分布 Q 来预测动作，平均对数损失只会持平或增加。",
+    "formula": "D(P∥Q) = Σᵢ pᵢ ln(pᵢ/qᵢ) ≥ 0",
+    "definition": "pᵢ 和 qᵢ 是两个分布给动作 i 的概率。用自然对数，单位为纳特。pᵢ = 0 的项忽略。",
+    "theorem": "在同一有限动作集上，KL 散度非负，且仅在 P = Q 时为零。若某个 pᵢ > 0 而 qᵢ = 0，散度为正无穷。",
+    "steps": [
+      "先考虑散度有限的情形。对每个 pᵢ > 0 的动作，令 x = qᵢ/pᵢ。",
+      "由 −ln x ≥ 1 − x，乘以 pᵢ 后得到 pᵢ ln(pᵢ/qᵢ) ≥ pᵢ − qᵢ。",
+      "在 P 的支持集上求和，下界为 1 减去 Q 在该集合上的总概率，至少为 0。逐项取等要求 qᵢ = pᵢ。"
+    ],
+    "example": "智能体在两种工具间等概率选择，参考策略给出 (0.8, 0.2)。平均多付的对数损失为 0.5 ln(0.5/0.8) + 0.5 ln(0.5/0.2) ≈ 0.223 纳特。",
+    "check": "论文从哪个策略采样？如果参考策略给某个会被选中的动作分配零概率，作者如何处理？",
+    "requires": ["expectation", "convexity"],
+    "links": ["kl", "entropy", "mutual-information"],
+    "source": {
+      "title": "MIT 6.441 · Information Theory，定理 2.1",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=20"
+    }
+  },
+  {
+    "id": "chain-rule",
+    "group": "信息与序贯决策",
+    "name": "信息链式法则",
+    "english": "Chain rule for mutual information",
+    "terms": ["chain rule for mutual information", "chain rule of mutual information", "mutual information chain rule", "conditional mutual information", "chain rule for information"],
+    "intuition": "连续调用工具时，第二次调用的价值要看第一次之后还剩下多少未知信息。",
+    "formula": "I(X; Y, Z) = I(X; Y) + I(X; Z | Y)",
+    "definition": "X 是待判断的目标，Y、Z 是两次观测。H 表示熵，I 表示互信息，竖线右边是已知条件。以 2 为对数底，单位为比特。",
+    "theorem": "对任意有限离散变量，联合观测的互信息等于首次观测的互信息加上第二次的条件互信息。无需假定两次观测独立。",
+    "steps": [
+      "把联合观测的信息量写成 H(X) − H(X | Y, Z)。",
+      "在中间减去再加上 H(X | Y)。",
+      "前一段 H(X) − H(X | Y) 是首次获得的信息，后一段 H(X | Y) − H(X | Y, Z) 是新增的信息。"
+    ],
+    "example": "任务编号在 00、01、10、11 中等概率选取。智能体先查到第一位，获得 1 比特。再查同一位只增加 0 比特，改查第二位则增加 1 比特，合计 2 比特。",
+    "check": "论文计算新增信息量时，是否把智能体已经看到的历史观测放进条件里？",
+    "requires": ["conditional-probability", "expectation"],
+    "links": ["mutual-information", "conditional-mi", "information-bottleneck", "data-processing"],
+    "source": {
+      "title": "MIT 6.441 · Information Theory，定理 2.5",
+      "url": "https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/5d8f16adc3385c9ff2975b121bd620e4_MIT6_441S16_course_notes.pdf#page=27"
+    }
+  },
+  {
+    "id": "markov",
+    "group": "信息与序贯决策",
+    "name": "马尔可夫链与状态转移",
+    "english": "Markov chains and state transitions",
+    "terms": ["markov chain", "markov chains", "markov property", "markov transition matrix", "markov decision process", "markov decision processes", "markovian dynamics"],
+    "intuition": "要预测下一步，当前状态应当保留历史中所有与这次预测有关的信息。",
+    "formula": "πₜ₊₁ = πₜ P",
+    "definition": "πₜ 是第 t 步的状态概率行向量。矩阵 P 的第 i 行第 j 列表示从状态 i 到状态 j 的一步转移概率，每行之和为 1。",
+    "theorem": "在有限、时间齐次的马尔可夫链中，从初始分布 π₀ 出发，t 步后的分布为 π₀Pᵗ。有限马尔可夫决策过程在固定平稳策略下也可这样计算。",
+    "steps": [
+      "按当前状态 i 划分所有路径，计算它们各自到达下一状态 j 的概率。",
+      "用全概率公式相加，得到 πₜ₊₁(j) = Σᵢ πₜ(i)Pᵢⱼ。",
+      "把各个 j 的结果合成行向量。每步的转移矩阵相同，重复相乘即可。"
+    ],
+    "example": "智能体从未完成开始，每次未完成时重试成功率为 0.6，完成后保持完成。按未完成、已完成排序，P 的两行为 (0.4, 0.6) 和 (0, 1)。两次后完成概率为 0.6 + 0.4 × 0.6 = 0.84。",
+    "check": "若重试次数会改变成功率，论文的状态中是否包含重试次数或剩余预算？",
+    "requires": ["conditional-probability"],
+    "links": ["policy-improvement", "optimal-stopping", "multi-agent"],
+    "source": {
+      "title": "QuantEcon · Finite Markov Chains",
+      "url": "https://julia.quantecon.org/introduction_dynamics/finite_markov.html"
+    }
+  },
+  {
+    "id": "contraction",
+    "group": "信息与序贯决策",
+    "name": "压缩映射原理",
+    "english": "Banach fixed-point theorem",
+    "terms": ["contraction mapping", "contraction mappings", "contraction operator", "contractive operator", "banach fixed point theorem", "banach contraction principle", "contraction property of the bellman operator"],
+    "intuition": "若同一个更新规则总能把任意两个起点之间的距离按固定比例缩小，起点对最终结果的影响就会逐渐消失。",
+    "formula": "d(Tx, Ty) ≤ q d(x, y),  0 ≤ q < 1",
+    "definition": "T 是把空间映回自身的更新规则，d 衡量两点的距离，q 是对所有点对都成立的压缩系数。",
+    "theorem": "在非空完备度量空间中，满足该不等式的 T 有唯一不动点。从任意初值反复应用 T 都收敛到它。",
+    "steps": [
+      "相邻两次迭代的距离最多为初始步长乘以 q 的相应次幂。",
+      "用三角不等式把后续步长相加，几何级数的尾和趋于 0。迭代构成柯西序列，由完备性得到极限。",
+      "T 连续，所以极限是不动点。若有两个不同的不动点，它们之间的正距离会被严格缩小，与不动性矛盾。"
+    ],
+    "example": "智能体每轮获得 2 分，以 0.5 折扣估算未来，更新 T(v) = 2 + 0.5v。从 0 出发依次得到 2、3、3.5。解 v = T(v) 得 4，第三轮的误差为 0.5。",
+    "check": "论文在哪种距离下证明压缩？同一个小于 1 的系数能否覆盖所有允许的输入？",
+    "requires": [],
+    "links": ["policy-improvement"],
+    "source": {
+      "title": "UC San Diego · Bruce Driver，Analysis，定理 12.32",
+      "url": "https://mathweb.ucsd.edu/~bdriver/240A-C-03-04/Lecture_Notes/anal-2p.pdf#page=118"
+    }
+  },
+  {
+    "id": "bellman",
+    "group": "信息与序贯决策",
+    "name": "贝尔曼最优方程",
+    "english": "Bellman optimality equation",
+    "terms": ["bellman optimality equation", "bellman optimality equations", "bellman equation", "bellman equations", "bellman optimality operator", "bellman operator", "bellman update", "value iteration"],
+    "intuition": "比较现在提交和再查一次工具时，把眼前代价与下一步能获得的最佳回报放在一起算。",
+    "formula": "V*(s) = maxₐ E[r + γV*(S′) | s, a]",
+    "definition": "s 为当前状态，a 是可选动作，r 是即时奖励，S′ 是下一状态。γ 是折扣因子，V* 是最优期望折扣回报。",
+    "theorem": "在状态和动作有限、转移与奖励规律平稳、奖励有界且 0 ≤ γ < 1 的无限时域马尔可夫决策过程中，最优价值是该方程的唯一解，价值迭代收敛到它。",
+    "steps": [
+      "把总回报拆成第一步奖励与折扣后的后续回报。",
+      "给定当前状态和动作，对转移结果取期望。后续采用最优策略，在当前可选动作中取最大值。",
+      "取期望和最大值都不会放大最大绝对误差。再乘以 γ 后，贝尔曼算子在最大范数下成为压缩映射。"
+    ],
+    "example": "智能体立即提交得 0.6 分并结束。调用工具花费 0.1 分，下一状态的最优价值有 80% 概率为 1，否则为 0。取 γ = 0.9，调用价值为 −0.1 + 0.9 × 0.8 = 0.62，比立即提交高 0.02 分。",
+    "check": "论文比较工具调用与立即停止时，是否把调用成本和未来收益放在了正确的时间步？",
+    "requires": ["markov", "contraction", "expectation"],
+    "links": ["policy-improvement", "optimal-stopping", "value-of-information"],
+    "source": {
+      "title": "UC Berkeley CS 188 · 4.3 Value Iteration",
+      "url": "https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html"
+    }
+  },
+  {
+    "id": "minimax",
+    "group": "信息与序贯决策",
+    "name": "极小极大定理",
+    "english": "Minimax theorem",
+    "terms": ["minimax theorem", "von neumann min max theorem", "minimax equality", "minimax equilibrium", "zero sum game", "zero sum games", "zero sum matrix game", "zero sum matrix games"],
+    "intuition": "对手知道你的随机策略，却看不到本轮抽中的动作。即使对手做出最不利的选择，你能保证多高的平均收益？",
+    "formula": "maxₓ minᵧ xᵀAy = minᵧ maxₓ xᵀAy",
+    "definition": "A 是行玩家的收益矩阵，列玩家收益相反。x、y 分别是两人的动作概率列向量，xᵀAy 是行玩家的期望收益。",
+    "theorem": "在有限双人零和矩阵博弈中，允许双方采用混合策略时，行玩家能保证的最大下界与列玩家能限制的最小上界相等。",
+    "steps": [
+      "固定 x 后，列玩家总能选一个纯动作使行玩家收益最低。行玩家希望把每一列对应的收益都抬到至少 v。",
+      "行玩家在线性约束 Aᵀx ≥ v𝟙 下最大化 v。对偶问题是在 Ay ≤ w𝟙 下最小化 w，其中 𝟙 是全 1 向量，x、y 分别为概率向量。",
+      "两侧都可行，最优值有界。由线性规划强对偶，最优的 v 与 w 相等。"
+    ],
+    "example": "巡检智能体从两条路线中选一条，对手也选一条。相同得 1 分，不同得 −1 分。固定巡检路线只能保证 −1 分。两条路线各以 0.5 概率巡检，期望为 0。对手等概率选择也能把收益限制在 0，所以博弈值为 0。",
+    "check": "论文是否允许双方随机化？对手在做决策前能看到策略分布，还是能看到本轮实际抽出的动作？",
+    "requires": ["duality", "expectation"],
+    "links": ["nash", "no-regret", "multi-agent"],
+    "source": {
+      "title": "Stanford CS221 · Games II，Minimax Theorem",
+      "url": "https://web.stanford.edu/class/archive/cs/cs221/cs221.1186/lectures/games2.pdf#page=57"
+    }
+  }
+]

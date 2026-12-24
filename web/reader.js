@@ -1,5 +1,5 @@
 // Source text, editorial guides and the reader's own notes stay separate.
-function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
+function createReader({D,esc,url,notify,termsFor,math,showTerm,onChange}){
  const dialog=document.createElement('dialog');
  dialog.id='reader-dialog';
  dialog.setAttribute('aria-labelledby','rd-title');
@@ -235,6 +235,7 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
    <div class="rd-actions"><button data-rd-read="${esc(id)}"></button><button data-rd-pick="${esc(id)}"></button>
     <button data-rd-compare hidden>对照已选两篇 →</button><button data-rd-write>写笔记 ↓</button></div>
    ${a?guideView(a):automaticGuide(p)}
+   ${math.reading(p)}
    <div class="rd-actions"><h3>来源摘要</h3>${controls}</div>
    <p class="rd-muted" data-rd-hint role="status">${hint}</p>
    <div class="rd-abstract" data-rd-source="abstract">${sourceHTML(rows.slice(1),excerpt)||'来源未提供摘要，可打开原文查看。'}</div>
@@ -313,6 +314,7 @@ function createReader({D,esc,url,notify,termsFor,showTerm,onChange}){
   else if('rdOpen' in d)open(d.rdOpen);
   else if('rdPick' in d)toggle(d.rdPick);
   else if('rdCue' in d)cue(b);
+  else if('rdMath' in d){dialog.close();math.fromReader(current,d.rdMath)}
   else if('rdTerm' in d){dialog.close();showTerm(d.rdTerm)}
   else if('rdRead' in d){
    if(read.has(d.rdRead))read.delete(d.rdRead);else read.add(d.rdRead);

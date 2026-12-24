@@ -1,0 +1,129 @@
+[
+  {
+    "id": "inner-product",
+    "group": "线性代数与优化",
+    "name": "内积与柯西不等式",
+    "english": "Inner product and the Cauchy–Schwarz inequality",
+    "terms": ["inner product", "inner products", "dot product", "dot products", "cosine similarity", "cosine similarities", "cosine distance", "cauchy schwarz inequality", "cauchy schwarz inequalities"],
+    "intuition": "检索记忆时，向量越长，点积可能越大。先把长度都调成 1，就能单独比较方向。",
+    "formula": "|x · y| ≤ ‖x‖ ‖y‖",
+    "definition": "x、y 是同维实向量，点积 x · y 是对应分量乘积之和，‖x‖ = √(x · x) 是欧氏长度。",
+    "theorem": "柯西不等式对任意两个同维实向量成立。两者均非零时，余弦相似度 (x · y)/(‖x‖ ‖y‖) 在 −1 与 1 之间，含端点。",
+    "steps": [
+      "若 y 为零向量，不等式两边都是 0。否则考察任意实数 t 下的平方距离 ‖x − ty‖²。",
+      "展开得到 ‖x‖² − 2t(x · y) + t²‖y‖² ≥ 0。",
+      "取 t = (x · y)/‖y‖²，整理得 (x · y)² ≤ ‖x‖² ‖y‖²，开方即可。"
+    ],
+    "example": "智能体用查询向量 (3, 4) 检索两段记忆 (2, 0) 和 (0, 1)。点积分别为 6 和 4，余弦分别为 6/(5×2) = 0.6 和 4/(5×1) = 0.8。按余弦排序时第二段排在前面。",
+    "check": "论文的检索器是否同时归一化查询和记忆向量？若只对一侧归一化，向量长度会如何影响排序？",
+    "requires": [],
+    "links": ["multi-agent", "uncertainty"],
+    "source": {"title": "Harvey Mudd College · Math 40, Lecture 2", "url": "https://www.math.hmc.edu/~dk/math40/math40-lect02.pdf#page=1"}
+  },
+  {
+    "id": "svd",
+    "group": "线性代数与优化",
+    "name": "奇异值分解与低秩近似",
+    "english": "Singular value decomposition and low-rank approximation",
+    "terms": ["singular value decomposition", "singular value decompositions", "singular values", "singular vectors", "svd", "low rank approximation", "low rank approximations", "eckart young theorem", "eckart young mirsky theorem"],
+    "intuition": "把任务与工具的评分表拆成一组互相正交的模式。若只保留几个模式，哪些能让总平方误差最小？",
+    "formula": "min { ‖A − B‖²_F | rank(B) ≤ k } = Σ(i > k) σᵢ²",
+    "definition": "实矩阵 A = UΣVᵀ 的奇异值 σᵢ 按降序排列，uᵢ 是 U 的第 i 列。k 是允许保留的非负整数秩上限，B 与 A 同形，‖·‖²_F 是所有元素的平方和。",
+    "theorem": "在 Frobenius 范数下，把前 k 个以外的奇异值置零，就得到秩至多为 k 的最优近似。这里最优指重构误差最小。",
+    "steps": [
+      "固定 B 的列空间，令 P 为投到该空间的正交投影。逐列取最近点，得到 ‖A − B‖²_F ≥ ‖A − PA‖²_F。",
+      "由正交性，残差平方等于 ‖A‖²_F − ‖PA‖²_F，其中 ‖PA‖²_F = Σᵢ σᵢ² ‖Puᵢ‖²。",
+      "每个权重 ‖Puᵢ‖² 都在 0 到 1 之间。把 uᵢ 补成正交规范基后，权重之和等于投影空间维数，至多为 k。",
+      "因此最多保留前 k 个奇异值的平方和。取对应左奇异向量张成的空间即可达到这个上界。"
+    ],
+    "example": "智能体对两种任务、两件工具的评分表为 [[4, 0], [0, 3]]，奇异值为 4 和 3。压到秩 1 后可取 [[4, 0], [0, 0]]，最小平方误差为 3² = 9，第二种任务失去了工具间的分差。",
+    "check": "论文只报告了矩阵重构误差，还是也检验了压缩后各类任务的工具选择准确率？",
+    "requires": ["inner-product"],
+    "links": ["rate-distortion", "information-bottleneck"],
+    "source": {"title": "Carnegie Mellon University · Singular Value Decomposition", "url": "https://www.math.cmu.edu/~zechengz/spring_2023_nla/svd_all.pdf#page=6"}
+  },
+  {
+    "id": "gradient",
+    "group": "线性代数与优化",
+    "name": "梯度与一阶近似",
+    "english": "Gradient and first-order approximation",
+    "terms": ["policy gradient", "policy gradients", "gradient estimation", "gradient estimator", "gradient estimators", "gradient norm", "gradient norms", "gradient alignment", "gradient direction", "gradient directions", "first order approximation", "first order taylor expansion", "first order taylor approximation"],
+    "intuition": "想微调智能体的参数，可以先用梯度估算这一步会让损失升高还是降低，以及大约变化多少。",
+    "formula": "f(x + h) = f(x) + ∇f(x) · h + o(‖h‖)",
+    "definition": "f 是实值损失，x 是参数向量，h 是改变量。∇f(x) 由各偏导数组成。余项 o(‖h‖) 除以 ‖h‖ 后随 h 趋于零而趋于零。",
+    "theorem": "若 f 在 x 处可微，一阶变化就是梯度与改变量的点积。梯度非零时，沿负梯度的单位方向，一阶下降最快。",
+    "steps": [
+      "由可微性，增量可写为线性项 D(h) 加上比 ‖h‖ 更高阶的余项。",
+      "把 h 按坐标分解。D 在各坐标单位向量上的值就是偏导数，因此 D(h) = ∇f(x) · h。",
+      "对单位向量 d，柯西不等式给出 ∇f(x) · d ≥ −‖∇f(x)‖。梯度非零时，取 d = −∇f(x)/‖∇f(x)‖ 达到下界。"
+    ],
+    "example": "一次工具调用成功了。智能体报出的成功概率为 x = 0.6，平方损失 f(x) = (x − 1)² 为 0.16。梯度为 −0.8，概率增加 0.1 时，估计损失为 0.16 − 0.08 = 0.08，实际为 0.09。",
+    "check": "论文用一阶近似预测策略更新的效果时，是否比较过不同步长下的估计变化与实际变化？",
+    "requires": ["inner-product"],
+    "links": ["policy-improvement", "calibration"],
+    "source": {"title": "Cornell University · CS 4220, Numerical Analysis", "url": "https://www.cs.cornell.edu/courses/cs4220/2026sp/lec/2026-03-25.html"}
+  },
+  {
+    "id": "convexity",
+    "group": "线性代数与优化",
+    "name": "凸性与詹森不等式",
+    "english": "Convexity and Jensen’s inequality",
+    "terms": ["convex function", "convex functions", "convex objective", "convex loss", "convex losses", "convex optimization", "convex optimisation", "convexity", "jensen inequality", "jensen s inequality", "jensen gap", "jensen s gap"],
+    "intuition": "多个智能体各给一个概率预测。如果损失对预测值是凸的，先平均预测再算损失，结果至多等于各自损失的平均值。",
+    "formula": "f(Σᵢ wᵢ xᵢ) ≤ Σᵢ wᵢ f(xᵢ)",
+    "definition": "xᵢ 是同一凸集中的有限多个点，权重 wᵢ 非负且和为 1。凸集包含其中任意两点间的整条线段。",
+    "theorem": "若函数 f 在该凸集上为凸函数，詹森不等式成立。凸性要求任取两点时，连线上的函数值不高于两端函数值的线性插值。",
+    "steps": [
+      "两个点的情形就是凸性的定义。先删去权重为零的点，若只剩一个点则取等号。",
+      "对更多点，把前面各点按权重归一化后合成一个点 z，其总权重为 1 − wₙ。",
+      "对 z 和最后一点使用两点不等式，再对 z 重复该步骤，展开后各点的系数恰好是原权重。"
+    ],
+    "example": "两名智能体预测同一任务成功的概率分别为 0.6 和 0.8，任务最终成功。两者平方损失的平均值为 (0.16 + 0.04)/2 = 0.10，先平均概率得到 0.7，损失为 (1 − 0.7)² = 0.09。",
+    "check": "论文平均的是输出概率还是模型参数？所用损失对被平均的变量是否确实为凸？",
+    "requires": [],
+    "links": ["calibration", "multi-agent", "kl"],
+    "source": {"title": "Boyd & Vandenberghe · Convex Optimization, §3 Convex Functions", "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf"}
+  },
+  {
+    "id": "gradient-descent",
+    "group": "线性代数与优化",
+    "name": "梯度下降",
+    "english": "Gradient descent",
+    "terms": ["gradient descent", "gradient descent algorithm", "gradient descent methods", "gradient steps", "gradient descent step", "steepest descent", "descent lemma", "gradient descent dynamics"],
+    "intuition": "负梯度给出局部下降方向。步长太大时，可能跨过谷底，走到损失更高的地方。",
+    "formula": "f(x − η∇f(x)) ≤ f(x) − (η/2) ‖∇f(x)‖²",
+    "definition": "x 是参数，η 是步长，∇f 是精确梯度。L > 0 限制梯度变化速度，即 ‖∇f(u) − ∇f(v)‖ ≤ L‖u − v‖。",
+    "theorem": "若实值函数 f 在整个欧氏空间上可微且梯度满足上述界，取 0 < η ≤ 1/L，每步至少降低 (η/2) ‖∇f(x)‖²。这个结论不保证到达全局最优点。",
+    "steps": [
+      "沿线段 x + th 对梯度与 h 的点积从 t = 0 积分到 1，得到 f(x + h) − f(x)。",
+      "梯度相对起点的变化至多为 Lt‖h‖，故增量至多为 ∇f(x) · h + (L/2)‖h‖²。",
+      "代入 h = −η∇f(x)，下降量至少为 η(1 − Lη/2)‖∇f(x)‖²。由 Lη ≤ 1 即得所需下界。"
+    ],
+    "example": "智能体用标量 x 估计回报，目标值为 3。对 f(x) = (x − 3)²，L = 2。在 x = 1 时梯度为 −4，取 η = 0.25，更新到 2。损失从 4 降至 1，实际下降 3，超过理论下界 0.25×16/2 = 2。",
+    "check": "训练用的是精确梯度还是采样估计？若有采样噪声，论文保证的是逐步下降，还是期望意义下的界？",
+    "requires": ["gradient"],
+    "links": ["policy-improvement", "no-regret"],
+    "source": {"title": "MIT OpenCourseWare · 6.7220, Lecture 12, Gradient Descent", "url": "https://ocw.mit.edu/courses/6-7220j-nonlinear-optimization-spring-2025/mit6_7220_s25_lec12.pdf#page=3"}
+  },
+  {
+    "id": "duality",
+    "group": "线性代数与优化",
+    "name": "拉格朗日对偶",
+    "english": "Lagrangian duality",
+    "terms": ["lagrangian duality", "lagrange duality", "lagrangian dual", "lagrange dual", "lagrange multiplier", "lagrange multipliers", "lagrangian relaxation", "duality gap", "primal dual gap", "primal dual method", "primal dual methods", "weak duality", "strong duality"],
+    "intuition": "给每单位资源定一个价格，把预算约束写进损失。即使还没找到最佳策略，有时也能算出所有可行策略都无法突破的损失下界。",
+    "formula": "g(λ) = inf { f(x) + λ(c(x) − B) | x ∈ X } ≤ p*",
+    "definition": "X 是候选策略集合，f 是损失，c 是成本，B 是预算。p* 是满足 c(x) ≤ B 的策略的损失下确界。λ ≥ 0 是乘子，inf 表示下确界。",
+    "theorem": "弱对偶对每个非负乘子都成立，无需凸性。若某个可行策略的损失等于某个对偶下界，这个策略就已最优。",
+    "steps": [
+      "任取可行策略 x，由 c(x) ≤ B 和 λ ≥ 0，预算项 λ(c(x) − B) ≤ 0。",
+      "对所有候选策略取下确界，得到 g(λ) ≤ f(x) + λ(c(x) − B) ≤ f(x)。",
+      "再对可行策略取下确界，得到 g(λ) ≤ p*。对偶问题在 λ ≥ 0 中寻找尽可能高的下界。"
+    ],
+    "example": "智能体以概率 x 调用工具，0 ≤ x ≤ 1。设期望成本为 x，损失为 1 − x，预算为 0.4。取 λ = 1，带预算项的损失恒为 1 − x + x − 0.4 = 0.6。可行策略 x = 0.4 恰好达到 0.6，因此最优。",
+    "check": "论文给出的策略满足原预算吗？它的损失与对偶下界相差多少，能否据此判断离最优还有多远？",
+    "requires": ["convexity"],
+    "links": ["rate-distortion", "information-bottleneck", "mechanism-design"],
+    "source": {"title": "Boyd & Vandenberghe · Convex Optimization, §5 Duality", "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf"}
+  }
+]

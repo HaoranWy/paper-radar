@@ -1,0 +1,147 @@
+[
+  {
+    "id": "conditional-probability",
+    "group": "概率与统计",
+    "name": "条件概率与贝叶斯公式",
+    "english": "Conditional probability and Bayes’ rule",
+    "terms": ["conditional probability", "conditional probabilities", "bayes rule", "bayes's rule", "bayes theorem", "bayes's theorem", "bayesian update", "bayesian updates", "bayesian updating", "posterior probability", "posterior probabilities"],
+    "intuition": "验证器发出警报时，答案到底有多大概率出错？这取决于它能检出多少错误、会误报多少正确答案，以及错误原本有多常见。",
+    "formula": "P(A | B) = P(B | A) P(A) / P(B)",
+    "definition": "A 表示待判断的事件，B 表示看到的证据。P(A) 是先验概率，P(A | B) 是观察到证据后的后验概率。",
+    "theorem": "若 P(A) 和 P(B) 均大于 0，就能用同一联合分布下的 P(B | A)、P(A) 和 P(B) 求出 P(A | B)。无需假设两事件独立。",
+    "steps": [
+      "按条件概率的定义，P(A | B) = P(A ∩ B) / P(B)。",
+      "把同一个交集写作 P(A ∩ B) = P(A) P(B | A)，代回即得公式。",
+      "若 0 < P(A) < 1，可把证据概率拆成 P(B | A) P(A) + P(B | Aᶜ) P(Aᶜ)，其中 Aᶜ 表示 A 没有发生。"
+    ],
+    "example": "智能体答错的概率为 10%。答错时有 80% 的概率报警，答对时有 20% 的概率误报。看到警报后，答错的概率为 0.08 / (0.08 + 0.18) ≈ 30.8%。",
+    "check": "作者报告的是错误被检出的概率，还是报警后确实出错的概率？评测集与部署环境的错误率相近吗？",
+    "requires": [],
+    "links": ["calibration", "conditional-mi", "value-of-information"],
+    "source": {
+      "title": "ProbabilityCourse · 1.4.3 Bayes’ Rule",
+      "url": "https://www.probabilitycourse.com/chapter1/1_4_3_bayes_rule.php"
+    }
+  },
+  {
+    "id": "expectation",
+    "group": "概率与统计",
+    "name": "期望与全期望公式",
+    "english": "Expectation and the law of total expectation",
+    "terms": ["conditional expectation", "conditional expectations", "conditional mean", "law of total expectation", "law of iterated expectations", "tower property", "expected value", "expected values", "expected reward", "expected rewards", "expected return", "expected returns"],
+    "intuition": "先算智能体在每类任务上的平均表现，再按各类任务实际出现的比例加权，就能还原总体表现。",
+    "formula": "E[X] = E[E[X | Y]]",
+    "definition": "X 是要评价的随机量，例如一次任务的得分。Y 是已知信息。E[X | Y] 随 Y 变化，外层期望再对 Y 的分布取平均。",
+    "theorem": "若 E[|X|] 有限，全期望公式成立。X 和 Y 可以相关。分组时必须使用目标总体中的组别概率。",
+    "steps": [
+      "以离散变量为例，把 E[X] 写成对所有取值组合求和的 Σₓ Σᵧ x P(X=x, Y=y)。",
+      "对概率非零的组，用 P(X=x | Y=y) P(Y=y) 替换联合概率。",
+      "先对 x 求和得到组内均值，再对 y 加权求和，得到 E[E[X | Y]]。"
+    ],
+    "example": "部署时，简单任务占 70%，成功率为 90%。困难任务占 30%，成功率为 40%。令成功记 1 分，失败记 0 分，则期望得分为 0.7 × 0.9 + 0.3 × 0.4 = 0.75，总体成功率为 75%。",
+    "check": "论文的总体得分按任务数量、类别均值还是部署频率加权？改变任务分布后，方法排序会变吗？",
+    "requires": ["conditional-probability"],
+    "links": ["policy-improvement", "value-of-information", "optimal-stopping", "shapley"],
+    "source": {
+      "title": "ProbabilityCourse · 5.1.5 Conditional Expectation",
+      "url": "https://www.probabilitycourse.com/chapter5/5_1_5_conditional_expectation.php"
+    }
+  },
+  {
+    "id": "variance",
+    "group": "概率与统计",
+    "name": "方差与协方差",
+    "english": "Variance and covariance",
+    "terms": ["covariance", "covariances", "sample variance", "variance decomposition", "variance reduction", "conditional variance", "predictive variance", "prediction variance", "variance of the mean", "law of total variance"],
+    "intuition": "两个智能体经常在同一道题上一起出错时，把它们的得分取平均，降低波动的效果就会打折。",
+    "formula": "Var((X + Y) / 2) = [Var(X) + Var(Y) + 2 Cov(X,Y)] / 4",
+    "definition": "X、Y 是两项随机得分。Var(X) = E[(X − E[X])²] 衡量波动。Cov(X,Y) 是两项得分各自减去均值后，乘积的期望。",
+    "theorem": "只要两项得分的二阶矩有限，公式就成立。独立时协方差为 0，协方差为 0 一般不能推出独立。",
+    "steps": [
+      "令 U = X − E[X]，V = Y − E[Y]。平均分减去它的期望后得到 (U + V) / 2。",
+      "展开平方，得到 (U² + V² + 2UV) / 4。",
+      "分别取期望。前两项给出各自的方差，交叉项给出两倍协方差。"
+    ],
+    "example": "两个智能体的成功指示量方差均为 0.16，协方差为 0.08。平均分方差为 (0.16 + 0.16 + 0.16) / 4 = 0.12。若误把两者当作独立，只会算出 0.08。",
+    "check": "多个智能体是否共享模型、提示或检索结果？作者是否测量了同一任务上不同智能体的错误相关性？",
+    "requires": ["expectation"],
+    "links": ["uncertainty", "multi-agent", "calibration"],
+    "source": {
+      "title": "ProbabilityCourse · 5.3.1 Covariance and Correlation",
+      "url": "https://www.probabilitycourse.com/chapter5/5_3_1_covariance_correlation.php"
+    }
+  },
+  {
+    "id": "union-bound",
+    "group": "概率与统计",
+    "name": "联合界",
+    "english": "Union bound",
+    "terms": ["union bound", "union bounds", "boole's inequality", "boole inequality", "bonferroni bound", "bonferroni correction"],
+    "intuition": "长任务有多个出错机会。把每一步的失败概率上界加起来，就能保守估计整条轨迹中至少出错一次的风险。",
+    "formula": "P(A₁ ∪ ⋯ ∪ Aₖ) ≤ P(A₁) + ⋯ + P(Aₖ)",
+    "definition": "Aᵢ 表示第 i 个失败事件，k 表示事件个数。左边表示至少发生一个事件的概率。若概率之和超过 1，可把上界截到 1。",
+    "theorem": "对同一概率空间中的任意有限组事件，联合界都成立，无需独立。事件重叠越多，直接相加越可能重复计数。",
+    "steps": [
+      "对每次运行，令 N 为发生的失败事件个数。",
+      "至少一次失败的指示量满足 1{N ≥ 1} ≤ N。",
+      "两边取期望。左边为至少失败一次的概率，右边由期望的线性性等于各事件概率之和。"
+    ],
+    "example": "智能体至多调用 5 次工具。若每个位置出现错误调用的概率都不超过 1%，则整次任务中至少一次错误调用的概率不超过 5 × 1% = 5%。这个值只是上界。",
+    "check": "论文给出的是每一步、每个候选还是全流程的失败概率？如果尝试次数由反馈决定，是否有预先给定的总次数上限或其他风险控制？",
+    "requires": ["expectation"],
+    "links": ["best-arm", "conformal", "multi-agent"],
+    "source": {
+      "title": "ProbabilityCourse · 6.2.1 The Union Bound and Extension",
+      "url": "https://www.probabilitycourse.com/chapter6/6_2_1_union_bound_and_exten.php"
+    }
+  },
+  {
+    "id": "hoeffding",
+    "group": "概率与统计",
+    "name": "Hoeffding 不等式",
+    "english": "Hoeffding’s inequality",
+    "terms": ["hoeffding inequality", "hoeffding inequalities", "hoeffding's inequality", "hoeffding bound", "hoeffding bounds", "hoeffding's bound", "hoeffding's bounds", "hoeffding type bound", "hoeffding type bounds", "hoeffding concentration", "hoeffding argument"],
+    "intuition": "只知道每次得分在 0 到 1 之间，也可以估计样本均分偏离其期望的风险。独立测试越多，给定偏差对应的风险上界越小。",
+    "formula": "P(|X̄ − μ| ≥ ε) ≤ 2 exp(−2nε²)",
+    "definition": "n 是预先固定的测试次数，X̄ 是 n 次得分的均值，μ = E[X̄]，ε > 0 是允许的偏差，exp 是自然指数函数。",
+    "theorem": "当各次得分相互独立且均在 [0,1] 内时，双侧界成立，无需同分布。若根据中途结果决定何时停测，直接套用固定样本量的界可能失效。",
+    "steps": [
+      "令 S = n(X̄ − μ)。对任意 λ > 0，利用指数函数的单调性和马尔可夫不等式，上尾概率至多为 exp(−λnε) E[exp(λS)]。",
+      "由独立性分解指数矩。Hoeffding 引理给出每个中心化得分的指数矩至多为 exp(λ²/8)，所以乘积至多为 exp(nλ²/8)。",
+      "令 λ = 4ε，使上界最小，得到单侧界 exp(−2nε²)。",
+      "对负向偏差重复同样的推导，再用联合界合并两侧。"
+    ],
+    "example": "固定一个智能体，在同一目标分布下独立抽取 200 道测试题。样本成功率偏离真实成功率至少 10 个百分点的概率，至多为 2 exp(−2 × 200 × 0.1²) ≈ 3.6631%，向上取整到小数点后两位得 3.67%。",
+    "check": "评测样本是否独立？同一道题上反复采样是否被算成独立的新题？作者是否看过中途结果后才决定样本量？",
+    "requires": ["expectation", "union-bound"],
+    "links": ["best-arm", "uncertainty", "optimal-stopping"],
+    "source": {
+      "title": "University of Washington · CSE 312 · Hoeffding’s Inequality",
+      "url": "https://courses.cs.washington.edu/courses/cse312/25su/lecture/20-tail2.pdf#page=43"
+    }
+  },
+  {
+    "id": "martingale",
+    "group": "概率与统计",
+    "name": "鞅与可选停止",
+    "english": "Martingales and optional stopping",
+    "terms": ["martingale", "martingales", "optional stopping", "optional sampling theorem", "doob's stopping theorem", "doob stopping theorem"],
+    "intuition": "若根据已有信息看，下一步的平均增量总是零，那么在有限轮次里选择一个有利时机停下，能让平均得分变高吗？",
+    "formula": "E[M(τ)] = E[M(0)]",
+    "definition": "M(t) 是第 t 轮的得分，Fₜ 是截至该轮可获得的信息。停时 τ 满足是否已在第 t 轮或更早停止，仅凭 Fₜ 即可判断。",
+    "theorem": "离散时间下，若每个 M(t) 都可积、由 Fₜ 确定，且 E[M(t+1) | Fₜ] = M(t)，则 M 是鞅。若停时还满足 0 ≤ τ ≤ T，T 为固定有限整数，上式成立。无界停时需要额外条件。",
+    "steps": [
+      "第 t 轮的增量记作 Δₜ = M(t) − M(t−1)。停下时的总增量是第 1 到 T 轮中各项 1{τ ≥ t} Δₜ 的和。",
+      "在第 t−1 轮结束时，已经知道是否还要执行第 t 轮，因此 1{τ ≥ t} 可由 Fₜ₋₁ 确定。",
+      "鞅的增量满足 E[Δₜ | Fₜ₋₁] = 0。每项先取条件期望再取期望，结果均为零。有限求和后就得到等式。"
+    ],
+    "example": "模拟智能体从 0 分开始，每轮独立地以相同概率加 1 或减 1。首次得到正分就停，最迟第 2 轮停。最终得分 1、0、−2 的概率依次为 1/2、1/4、1/4，期望仍为 0。",
+    "check": "论文是否证明了给定全部历史后增量的条件期望为零？停止规则有没有偷看未来结果？若轮数无上限，作者补充了什么条件？",
+    "requires": ["conditional-probability", "expectation"],
+    "links": ["optimal-stopping", "value-of-information", "no-regret"],
+    "source": {
+      "title": "Duke University · STA 205 · Optional Stopping Theorem",
+      "url": "https://www2.stat.duke.edu/courses/Spring08/sta205/lec/topics/mg.pdf#page=2"
+    }
+  }
+]

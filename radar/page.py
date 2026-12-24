@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .core import READING_TYPES, norm, safe_url
 from .learning import build_learning
+from .mathematics import build_mathematics, load_units
 
 
 def compact(value) -> str:
@@ -74,6 +75,7 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
                 references.append({k: v for k, v in archive[key].items() if k not in {"records", "aliases"}})
     index_concepts(items + references, theory)
     learning = payload["learning"] = build_learning(items, theory, guides, meta)
+    math_data = payload["mathematics"] = build_mathematics(items, load_units(web), learning)
     papers = [p for p in items if p["document_type"] not in READING_TYPES]
     reports = [p for p in items if p["document_type"] == "company_report"]
     blogs = [p for p in items if p["document_type"] == "expert_blog"]
@@ -95,6 +97,7 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
                 for row in group["rows"]:
                     ids.update(row["ids"][:2])
         ids.update(guide_ids)
+        ids.update(u["example_id"] for u in math_data["units"] if "example_id" in u)
         # Keep the latest reading highlights accessible if a JSON part is slow.
         newest = next((row for row in learning["calendar"] if row["picks"]), None)
         if newest:
@@ -117,9 +120,9 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
     last = meta["last_run"]
     updated = last.get("checked_at" if meta["mode"] == "preview" else "finished_at", "")
     values = {
-        "STYLE": bundle("style.css", "research.css", "learning.css", "reader.css"),
+        "STYLE": bundle("style.css", "research.css", "learning.css", "reader.css", "math.css"),
         "DATA": "window.PAPER_DATA=" + packed + ";",
-        "APP": bundle("app.js").replace("/*__MODULES__*/", bundle("research.js", "learning.js", "reader.js")),
+        "APP": bundle("app.js").replace("/*__MODULES__*/", bundle("research.js", "learning.js", "reader.js", "math.js")),
         "CARDS": fallback_cards(ranked),
         "UPDATED": escape(updated[:10] or "暂无记录"),
         "SUBTITLE": escape(meta["subtitle"]),

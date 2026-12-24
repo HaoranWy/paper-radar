@@ -7,7 +7,8 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  const paper=id=>D.papers.find(p=>p.id===id)||D.references.find(p=>p.id===id);
  const examples=new Map(D.guides.flatMap(g=>g.pair.map(a=>[a.id,a])));
  const guided=p=>examples.has(p.id)&&p.abstract?.includes(examples.get(p.id).quote);
- const reader=createReader({D,esc,url,notify,termsFor,onChange:readingChanged,
+ const math=createMathematics({D,$,esc,url,terms,termLink,paper,resetFilters,render});
+ const reader=createReader({D,esc,url,notify,termsFor,math,onChange:readingChanged,
   showTerm:id=>{location.hash='theory/'+id;window.scrollTo(0,0)}});
  const crosses=series.filter(s=>s.group==='交叉研究');
  const days={cross:90,evolution:90};
@@ -20,8 +21,10 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  const learning=createLearning({D,$,esc,terms,termLink,paper,state,resetFilters,render,updatePanel});
 
  function route(view,key){
-  panel.hidden=!['theory','reading','cross','evolution'].includes(view);
+  panel.hidden=!['theory','reading','cross','evolution','math'].includes(view);
+  if(view!=='math')math.leave();
   if(panel.hidden)return;
+  if(view==='math')math.route(key);
   if(view==='theory'){learning.reset();term=terms.get(key)||learning.defaultTerm()}
   if(view==='cross'||view==='evolution'){
    const list=view==='cross'?crosses:series;
@@ -31,6 +34,7 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
   updatePanel();
  }
  function updatePanel(){
+  if(state.view==='math')panel.innerHTML=math.view();
   if(state.view==='theory')panel.innerHTML=theoryView();
   if(state.view==='reading')panel.innerHTML=readingView();
   if(['cross','evolution'].includes(state.view)){
@@ -49,6 +53,7 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  function accepts(p){
   switch(state.view){
    case 'evolution':case 'cross':return !end||(p.first_date>=from&&p.first_date<=to&&p.signals?.includes(signal.key));
+   case 'math':return math.accepts(p);
    case 'theory':return learning.termMatches(p,term);
    case 'reading':
     if(readingTab==='daily')return learning.matchDaily(p);
@@ -61,12 +66,14 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  }
  const tabs={daily:'每日导读',guides:'精选导读',unread:'收藏待读',notes:'有笔记',read:'已读'};
  function heading(){
+  if(state.view==='math')return math.heading();
   if(state.view==='reading')return tabs[readingTab]+(readingTab==='daily'?' · '+learning.dateLabel():'');
   if(state.view==='theory')return term.name+learning.suffix();
   if(state.view==='cross'||state.view==='evolution')return end?signal.label+' · '+(from===to?from:from+' 至 '+to):'历史论文';
   return '';
  }
  function help(){
+  if(state.view==='math')return math.help();
   if(state.view==='theory')return '匹配标题或摘要中的 '+term.terms.slice(0,3).join('、')+' 等术语。';
   if(state.view==='reading')return {daily:'打开中文导读查看研究线索，点击原句按钮可核对摘要。',guides:'打开精读可查看导读、原句与配对自测。',notes:'这里列出当前可检索的记录。上方笔记本也保留已离开检索范围的笔记。',unread:'点击星标加入待读，在精读页标为已读后移出此栏。',read:'在精读页可重新标为未读。'}[readingTab];
   if(state.view==='cross'||state.view==='evolution')return end?signal.description+' 统计日期取预印本和正式发表中更早的一天。':'';
@@ -183,6 +190,7 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
     <a class="rs-source" href="${esc(url(t.source.url))}" target="_blank" rel="noopener noreferrer">参考资料 · ${esc(t.source.title)} ↗</a>
     <h3>在 Agent 研究中怎么用</h3><p>${esc(t.agent)}</p>
     `}
+    ${math.theoryLinks(t)}
     ${learning.connections(t)}
     ${q?`<div class="rs-quiz"><h3>小测 · ${esc(q.question)}</h3>
      ${q.choices.map((choice,i)=>`<button class="button" data-answer="${i}" aria-pressed="${i===selected}">${'ABC'[i]}　${esc(choice)}</button>`).join('')}
@@ -244,6 +252,7 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
  $('also-topic').innerHTML='<option value="">不限附加方向</option>'+D.topics.map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('');
  function clearResults(){
   resetFilters();
+  if(state.view==='math'){math.route(state.detail);updatePanel()}
   if(state.view==='theory'){learning.reset();updatePanel()}
   if(['cross','evolution'].includes(state.view)){
    if(bin===null)days[state.view]=90;
@@ -328,5 +337,5 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
   else if('notes' in d)reader.exportNotes();
  });
  return {route,accepts,heading,help,actions,searchFilter,resetPrecision,clearResults,
-  card:learning.card,refresh:()=>{reader.refresh();learning.refresh(term)}};
+  card:p=>state.view==='math'?math.card(p):learning.card(p),refresh:()=>{reader.refresh();learning.refresh(term)}};
 }

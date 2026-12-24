@@ -84,4 +84,5 @@ class ResearchTests(unittest.TestCase):
             self.assertNotIn("concepts", paper)
             self.assertNotIn("signals", archive)
             self.assertNotIn("/*__MODULES__*/", doc.find_all("script")[-1].string)
-            self.assertEqual(len(doc.select(".research-nav button")), 4)
+            self.assertEqual({b["data-view"] for b in doc.select(".research-nav button")},
+                             {"cross", "evolution", "theory", "reading", "math"})

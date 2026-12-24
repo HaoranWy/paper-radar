@@ -8,6 +8,7 @@ const views={
  cross:['交叉热点','标题与摘要同时命中两组术语，可继续按关键词缩小范围。','交叉研究热点'],
  evolution:['趋势演化','点击图中的时间段，查看这段时间首发的论文。','研究趋势演化图'],
  theory:['理论体系','从新论文追踪理论概念，结合原文判断术语在论文中的作用。','理论知识体系'],
+ math:['数学基础','从一个研究问题出发，读懂公式的条件与推导，再回到论文核对原文。','智能体研究的数学基础'],
  reading:['精读笔记','按首次收录日浏览中文导读。任选两篇加入对照，可并排阅读和记笔记。','精读与研究笔记'],
  all:['论文动态','先看与你的研究相关的，再看来源。'],
  reports:['公司研究报告','收录企业研究团队的技术报告、模型卡和研究解读。点击标题查看原文。','顶级公司的研究报告'],
@@ -21,7 +22,7 @@ const state={view:'',detail:'',topic:'',trend:null,limit:25};
 const sectionOf=p=>p.document_type==='company_report'?'reports':p.document_type==='expert_blog'?'blogs':'all';
 // Some company model cards carry an update date only. Keep the original date semantics for papers.
 const articleDate=p=>p.published_at||(sectionOf(p)==='all'?'':p.source_updated_at)||'';
-const tools=['cross','evolution','theory','reading'];
+const tools=['cross','evolution','theory','reading','math'];
 const sectionFor=view=>['reports','blogs','saved',...tools].includes(view)?view:'all';
 const sections={all:[],reports:[],blogs:[],saved:D.papers};
 for(const name of tools)sections[name]=name==='reading'?D.papers:sections.all;
@@ -84,7 +85,7 @@ function activateView(){
   }
   const byDate=section==='reports'||section==='blogs';
   const filters=(!tools.includes(view)&&filtersBySection.get(section))||{topic:'',search:'',source:'',period:'all',focus:'','also-topic':'',scope:'any',include:'',exclude:'',
-   'date-field':byDate?'published_at':'record_changed_at',sort:byDate?'published':['theory','reading'].includes(view)?'seen':'relevance'};
+   'date-field':byDate?'published_at':'record_changed_at',sort:byDate?'published':['theory','reading','math'].includes(view)?'seen':'relevance'};
   renderSources(section);
   const paperOnly=sections[section]===sections.all;
   $('date-field').querySelector('[value="published_at"]').textContent=paperOnly?'按发表日期':'按发布 / 更新';
