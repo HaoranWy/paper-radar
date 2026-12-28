@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import requests
 import yaml
@@ -303,6 +303,118 @@ class ArxivHotfixTests(unittest.TestCase):
         self.assertIn('ChallengeRequiredError', message)
         self.assertNotIn('DO_NOT_LOG_THIS', message)
 
+    def test_quick_retry_prioritizes_rate_limit_then_revisits_timeout_and_new_batch(self):
+        c = config(['done', 'timeout', 'limited'])
+        c['sources']['arxiv']['query_batch_size'] = 1
+        attempted = '2026-10-01T00:00:00+00:00'
+        retry = '2026-10-01T01:00:00+00:00'
+
+        def interrupted(url, params):
+            if 'all:"timeout"' in params['search_query']:
+                raise requests.Timeout()
+            if 'all:"limited"' in params['search_query']:
+                raise http_error(429)
+            return feed(0)
+
+        original = FakeHTTP(interrupted)
+        with patch('radar.collect.now_iso', return_value=attempted), \
+             patch('radar.collect.time.time', return_value=1000):
+            first = arxiv(original, c, SINCE)
+        self.assertTrue(first.failed)
+        done, timeout, limited = [p['search_query'] for _, p in original.calls]
+        self.assertEqual(first.cursor['checked'], {done: attempted})
+        self.assertEqual(first.cursor['next_query'], limited)
+        c['topics'][0]['terms'].append('new')
+        h = FakeHTTP(lambda u, p: feed(0))
+        with patch('radar.collect.now_iso', return_value=retry), \
+             patch('radar.collect.time.time', return_value=4600):
+            result = arxiv(h, c, SINCE, cursor=first.cursor, resume_after=attempted)
+        queries = [p['search_query'] for _, p in h.calls]
+        self.assertEqual(queries[0], limited)
+        self.assertEqual(len(queries), 3)
+        self.assertIn(timeout, queries)
+        self.assertNotIn(done, queries)
+        self.assertTrue(any('all:"new"' in q for q in queries))
+        self.assertTrue(result.complete)
+        self.assertFalse(result.failed)
+        self.assertEqual(result.cursor['checked'][done], attempted)
+        self.assertEqual(result.watermark, attempted)
+
+    def test_quick_retry_only_skips_finished_current_batches_and_keeps_earliest_check(self):
+        c = config(['old', 'done', 'pending', 'next'])
+        c['sources']['arxiv']['query_batch_size'] = 1
+        initial = FakeHTTP(lambda u, p: feed(0))
+        arxiv(initial, c, SINCE)
+        old, done, pending, next_query = [p['search_query'] for _, p in initial.calls]
+        attempted = '2026-10-01T00:00:00+00:00'
+        checked = '2026-10-01T00:00:02+00:00'
+        retry = '2026-10-01T05:59:59+00:00'
+        cursor = {
+            'checked': {old: '2026-09-30T23:59:59+00:00', done: checked, pending: checked,
+                        next_query: checked, 'removed query': SINCE},
+            'pending': {pending: dict(started=checked, oldest=attempted, cutoff=SINCE, offset=100)},
+            'next_query': next_query,
+        }
+        h = FakeHTTP(lambda u, p: feed(0))
+        with patch('radar.collect.now_iso', return_value=retry):
+            result = arxiv(h, c, SINCE, cursor=cursor, resume_after=attempted)
+        queries = [p['search_query'] for _, p in h.calls]
+        self.assertEqual(queries[0], next_query)
+        self.assertCountEqual(queries, [next_query, old, pending])
+        self.assertTrue(result.complete)
+        self.assertFalse(result.cursor['pending'])
+        self.assertEqual(result.cursor['checked'], {done: checked, old: retry, pending: retry, next_query: retry})
+        self.assertEqual(result.watermark, checked)
+
+    def test_expired_or_future_attempt_does_not_skip_any_batch(self):
+        c = config(['one', 'two', 'three'])
+        c['sources']['arxiv']['query_batch_size'] = 1
+        now = '2026-10-01T06:00:01+00:00'
+        for attempted in ('2026-10-01T00:00:00+00:00', '2026-10-01T06:00:02+00:00'):
+            with self.subTest(attempted=attempted):
+                with patch('radar.collect.now_iso', return_value=attempted):
+                    prior = arxiv(FakeHTTP(lambda u, p: feed(0)), c, SINCE)
+                h = FakeHTTP(lambda u, p: feed(0))
+                with patch('radar.collect.now_iso', return_value=now):
+                    result = arxiv(h, c, SINCE, cursor=prior.cursor, resume_after=attempted)
+                self.assertEqual(len(h.calls), 3)
+                self.assertTrue(result.complete)
+                self.assertEqual(result.watermark, now)
+
+    def test_retry_still_reports_429_and_preserves_interrupted_query(self):
+        c = config(['done', 'failed', 'remaining'])
+        c['sources']['arxiv']['query_batch_size'] = 1
+        attempted = '2026-10-01T00:00:00+00:00'
+
+        def limited(url, params):
+            if 'all:"failed"' in params['search_query']:
+                error = http_error(429)
+                error.response.headers['Retry-After'] = '600'
+                raise error
+            return feed(0)
+
+        with patch('radar.collect.now_iso', return_value=attempted), \
+             patch('radar.collect.time.time', return_value=1000):
+            prior = arxiv(FakeHTTP(limited), c, SINCE)
+        blocked = prior.cursor['next_query']
+        h = FakeHTTP(limited)
+        with patch('radar.collect.now_iso', return_value='2026-10-01T00:09:59+00:00'), \
+             patch('radar.collect.time.time', return_value=1599):
+            early = arxiv(h, c, SINCE, cursor=prior.cursor, resume_after=attempted)
+        self.assertEqual(h.calls, [])
+        self.assertFalse(early.complete)
+        self.assertTrue(early.failed)
+        self.assertEqual(early.cursor, prior.cursor)
+        with patch('radar.collect.now_iso', return_value='2026-10-01T00:15:00+00:00'), \
+             patch('radar.collect.time.time', return_value=1900):
+            result = arxiv(h, c, SINCE, cursor=prior.cursor, resume_after=attempted)
+        self.assertEqual([p['search_query'] for _, p in h.calls], [blocked])
+        self.assertTrue(result.failed)
+        self.assertFalse(result.complete)
+        self.assertIn('429', result.note)
+        self.assertEqual(result.cursor['next_query'], blocked)
+        self.assertEqual(result.cursor['checked'], prior.cursor['checked'])
+
 
 class OpenReviewHotfixTests(unittest.TestCase):
     def test_theory_topics_keep_openreview_fallback_rotation_unchanged(self):
@@ -532,6 +644,30 @@ class PersistenceHotfixTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(state['sources']['arXiv']['status'], 'partial')
         self.assertEqual(state['sources']['arXiv']['last_success_at'], '2026-09-10T00:00:00+00:00')
+
+
+class ArxivDeferredRecoveryTests(unittest.TestCase):
+    def test_one_recovery_within_remaining_budget_and_only_after_cooldown(self):
+        for now, success, n_calls, failed in [(100, True, 2, 0), (100, False, 2, 1), (99, True, 1, 1)]:
+            with self.subTest(now=now, success=success):
+                interrupted = Result(complete=False, failed=True, retry_at=100, remaining=7, note='timeout')
+                later = Result(complete=success, failed=not success, retry_at=100, remaining=3, watermark=SINCE)
+                job = Mock(side_effect=[interrupted, later])
+                state = {}
+                jobs = [('arXiv', job), ('other', lambda: Result())]
+                with patch.object(run, 'time') as clock, patch.object(run, 'build_jobs', return_value=jobs), \
+                     patch.object(run, 'build_site', return_value='test'):
+                    clock.monotonic.return_value = 0
+                    clock.time.return_value = now
+                    code = run.run_live(SimpleNamespace(build_only=False, source=[]), Mock(),
+                                        Store({'papers': []}, CFG), state, CFG, [])
+                self.assertEqual(code, failed)
+                self.assertEqual(job.call_count, n_calls)
+                if n_calls == 2:
+                    job.assert_called_with(retry_budget=7)
+                self.assertEqual(state['last_run']['attempted_sources'], 2)
+                self.assertEqual(state['last_run']['failed_sources'], failed)
+                self.assertEqual(state['sources']['arXiv']['last_success_at'], '' if failed else SINCE)
 
 
 if __name__ == '__main__':

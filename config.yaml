@@ -108,6 +108,7 @@ sources:
     enabled: true
     categories: [cs.AI, cs.CL, cs.LG, stat.ML, cs.CV, cs.RO]
     page_size: 100
+    read_timeout_seconds: 60  # 单次连接建立后允许慢页返回，减少重复请求。
     max_requests: 52  # 所有批次共享，达到上限时保存进度，下一次优先续查。
   journals:
     - {name: Nature, family: Nature, issn: "0028-0836", rss: "https://www.nature.com/nature.rss"}

@@ -35,6 +35,9 @@ class Result:
     available: bool = True
     failed: bool = False  # Preserve partial records while still failing source-health.
     cursor: dict | None = None
+    watermark: str = ""  # A recovered scan is only as fresh as its oldest batch.
+    retry_at: float = 0
+    remaining: int = 0
 
 
 def retry_after_seconds(value: str) -> float:
@@ -54,7 +57,7 @@ class RobotsUnavailable(RuntimeError):
 
 class HTTP:
     """Serial, per-host throttled requests; no CAPTCHA/paywall bypass."""
-    search_intervals = {"export.arxiv.org": 7.0, "api2.openreview.net": 4.0}
+    search_intervals = {"export.arxiv.org": 10.0, "api2.openreview.net": 4.0}
 
     def __init__(self, config: dict):
         self.config = config
@@ -94,7 +97,10 @@ class HTTP:
             time.sleep(max(0, delay - (time.monotonic() - self.last.get(host, 0))))
             self.last[host] = time.monotonic()
             try:
-                response = self.session.get(url, params=params, timeout=self.config["fetch"]["timeout_seconds"])
+                timeout = self.config["fetch"]["timeout_seconds"]
+                if host == "export.arxiv.org":
+                    timeout = (timeout, self.config.get("sources", {}).get("arxiv", {}).get("read_timeout_seconds", timeout))
+                response = self.session.get(url, params=params, timeout=timeout)
                 response.raise_for_status()
                 if len(response.content) > 100_000_000:
                     raise RuntimeError(f"响应过大，停止处理: {host}")
@@ -221,7 +227,8 @@ def arxiv_batches(cfg: dict, batch_size: int) -> list[tuple[str, int, bool]]:
     return batches
 
 
-def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> Result:
+def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None,
+          resume_after: str = "", retry_budget: int | None = None) -> Result:
     """Bounded, serial batches. Keep successful batches if another request fails."""
     source = cfg["sources"]["arxiv"]
     batch_size = max(1, min(8, int(source.get("query_batch_size", 8))))
@@ -234,6 +241,25 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
     prior_checks = cursor.get("checked", {})
     checked = {q: prior_checks[q] for q, _, _ in batches if q in prior_checks}
     pending = {q: cursor["pending"][q] for q, _, _ in batches if q in cursor.get("pending", {})}
+    started = now_iso()
+    if cursor.get("retry_at", 0) > time.time():
+        return Result(complete=False, failed=True, cursor=cursor,
+                      note="arXiv 尚在限流冷却期，未发出新请求。")
+    # Only skip batches confirmed in this interrupted scan. Keep previous-day
+    # batches, changed queries, interrupted requests and unfinished pages due.
+    resumed = 0
+    if resume_after:
+        try:
+            end, begin = datetime.fromisoformat(started), datetime.fromisoformat(resume_after)
+            if timedelta(0) <= end - begin <= timedelta(hours=6):
+                done = {q for q, stamp in checked.items()
+                        if q not in pending and q != cursor.get("next_query")
+                        and begin <= datetime.fromisoformat(stamp) <= end}
+                if len(done) < len(batches):
+                    batches = [b for b in batches if b[0] not in done]
+                    resumed = len(done)
+        except (ValueError, TypeError):
+            pass  # No reliable start date: refresh every batch.
     # Resume an interrupted rotation before polling the same busy queries again.
     resume = cursor.get("next_query")
     if resume:
@@ -245,11 +271,15 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
     budget = max(1, int(source.get("max_requests", max_pages * len(batches))))
     pages = 0
     next_query = None
-    started = now_iso()
+    if retry_budget is not None:
+        budget = min(budget, retry_budget)
     result = Result()
     rows: dict[str, dict] = {}
     warnings = []
     errors = 0
+    transient_only = True
+    retry_at = server_cooldown = 0.0
+    first_failed = None
     requested = 0
     # Avoid issuing every batch against an API that is consistently unavailable.
     consecutive_errors = 0
@@ -324,7 +354,17 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
             except (requests.RequestException, ValueError, RuntimeError, ET.ParseError) as exc:
                 errors += 1
                 batch_failed = True
-                rate_limited = getattr(getattr(exc, "response", None), "status_code", None) == 429
+                first_failed = first_failed or query
+                response = getattr(exc, "response", None)
+                status = getattr(response, "status_code", None)
+                rate_limited = status == 429
+                if isinstance(exc, (requests.Timeout, requests.ConnectionError)) or status in (429, 500, 502, 503, 504):
+                    delay = retry_after_seconds(response.headers.get("Retry-After", "")) if response is not None else 0
+                    if delay:
+                        server_cooldown = max(server_cooldown, time.time() + delay)
+                    retry_at = max(retry_at, time.time() + max(300, delay))
+                else:
+                    transient_only = False
                 warnings.append(f"批次 {index}: {source_error(exc)}")
                 print(f"[arXiv] {warnings[-1]}", flush=True)
                 break
@@ -351,8 +391,18 @@ def arxiv(http: HTTP, cfg: dict, since: str, *, cursor: dict | None = None) -> R
     # Keep completed keys even after a full scan to avoid re-bootstrapping new scopes.
     if pages >= budget and not result.complete and next_query:
         warnings.append(f"已用完 {budget} 页检索预算，下次从未完成的批次继续")
+    next_query = next_query or first_failed
     if checked or pending or next_query:
         result.cursor = {"checked": checked, "pending": pending, "next_query": next_query}
+        if server_cooldown:
+            result.cursor["retry_at"] = server_cooldown
+    if errors and transient_only:
+        result.retry_at = retry_at
+        result.remaining = max(0, budget - pages)
+    if resumed:
+        warnings.insert(0, f"复用本轮已完整查过的 {resumed} 批，只补查余下批次")
+    if result.complete and checked:
+        result.watermark = min(checked.values())
     result.records = list(rows.values())
     result.failed = errors > 0
     result.note = (f"分批检索 {requested}/{len(batches)}，每批最多 {batch_size} 个词，每页最多 {page_size} 条。"

@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import yaml
@@ -69,8 +70,12 @@ def build_jobs(cfg: dict, http: collect.HTTP, state: dict):
             if spec.get("enabled", True):
                 jobs.append((f"{label} · {spec['name']}", lambda k=kind, s=spec: reading.collect(http, k, s)))
     if sources["arxiv"].get("enabled"):
-        jobs.append(("arXiv", lambda: collect.arxiv(
-            http, cfg, since("arXiv"), cursor=state.get("cursors", {}).get("arXiv"))))
+        def arxiv_job(retry_budget=None):
+            old = state.get("sources", {}).get("arXiv", {})
+            resume = old.get("attempted_at", "") if old.get("status") in {"partial", "error"} else ""
+            return collect.arxiv(http, cfg, since("arXiv"), cursor=state.get("cursors", {}).get("arXiv"),
+                                 resume_after=resume, retry_budget=retry_budget)
+        jobs.append(("arXiv", arxiv_job))
     for journal in sources.get("journals", []):
         if journal.get("enabled", True):
             jobs.append((journal["name"], lambda j=journal: collect.journal(http, cfg, j, since(j["name"]))))
@@ -152,18 +157,26 @@ def run_live(args, archive, store, state, cfg, overrides):
     http = collect.HTTP(cfg)
     state.setdefault("sources", {})
     started = now_iso()
-    errors = added = changed = attempted = 0
-    for name, job in build_jobs(cfg, http, state):
+    added = changed = attempted = 0
+    failed = set()
+    # Use time spent on independent sources as cooldown, never a busy retry loop.
+    # A late, single recovery pass shares the original request budget.
+    deadline = time.monotonic() + 30 * 60
+    jobs = [(name, job, None) for name, job in build_jobs(cfg, http, state)]
+    for name, job, retry in jobs:
         if args.source and not any(s.casefold() in name.casefold() for s in args.source):
             continue
-        attempted += 1
+        if retry:
+            if time.time() < retry.retry_at or time.monotonic() >= deadline:
+                continue
+            print("[arXiv] 其他来源采集完毕，补查未完成批次。", flush=True)
+        else:
+            attempted += 1
         old = state["sources"].get(name, {})
         attempted_at = now_iso()
         print(f"[{name}] collecting...", flush=True)
         try:
-            result = job()
-            if result.failed:
-                errors += 1
+            result = job(retry_budget=retry.remaining) if retry else job()
             new_count, change_count = store.ingest(result.records, attempted_at)
             # Advance pagination only after ingest, in the same checkpoint as the records.
             if result.cursor:
@@ -172,18 +185,33 @@ def run_live(args, archive, store, state, cfg, overrides):
                 state.get("cursors", {}).pop(name, None)
             added += new_count
             changed += change_count
+            if result.failed:
+                failed.add(name)
+                if name == "arXiv" and not retry and result.retry_at and result.remaining:
+                    jobs.append((name, job, result))
+            elif result.complete:
+                failed.discard(name)
             status = "ok" if result.complete else "partial"
             if result.failed and not result.records:
                 status = "error"
             if not result.available:
                 status = "unavailable"
             report = dict(status=status, attempted_at=attempted_at,
-                          last_success_at=attempted_at if result.complete and result.available and not result.failed else old.get("last_success_at", ""),
+                          last_success_at=(result.watermark or attempted_at) if result.complete and result.available and not result.failed else old.get("last_success_at", ""),
                           fetched=len(result.records), added=new_count, changed=change_count, note=collect.public_note(result.note))
         except Exception as exc:
-            errors += 1
+            failed.add(name)
             report = dict(status="error", attempted_at=attempted_at, last_success_at=old.get("last_success_at", ""),
                           fetched=0, added=0, changed=0, note=collect.public_note(f"{type(exc).__name__}: {exc}"))
+        if retry:
+            report["attempted_at"] = old["attempted_at"]
+            report["added"] += old["added"]
+            report["changed"] += old["changed"]
+            report["fetched"] += old["fetched"]
+            if report["fetched"] and report["status"] == "error":
+                report["status"] = "partial"
+            report["note"] = collect.public_note(
+                f"冷却后补查：{report['note']} 首次尝试：{old['note'][:400]} 两次读取数可能重叠。")
         state["sources"][name] = report
         print(f"[{name}] {report['status']}: {report['fetched']} metadata records. {report['note']}", flush=True)
         # Checkpoints allow a later run to recover progress after interruption.
@@ -195,6 +223,7 @@ def run_live(args, archive, store, state, cfg, overrides):
     for p in store.papers.values():
         store.summarize(p)
     store.apply_overrides(overrides)
+    errors = len(failed)
     state["last_run"] = {"started_at": started, "finished_at": now_iso(), "attempted_sources": attempted,
                          "failed_sources": errors, "added": added, "changed": changed}
     archive.checkpoint(store, state, full=True)
