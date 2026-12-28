@@ -52,7 +52,7 @@ def build_site(store: Store, cfg: dict, state: dict, preview: bool = False) -> P
     as_of = datetime.fromisoformat(stamp).date()
     payload["trends"] = build_trends(payload["papers"], as_of)
     payload["insights"] = build_insights(payload["papers"], as_of)
-    return publish(ROOT, payload, store.papers)
+    return publish(ROOT, payload, store.papers, math_history=papers[limit:] if not preview else ())
 
 
 def build_jobs(cfg: dict, http: collect.HTTP, state: dict):

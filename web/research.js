@@ -337,5 +337,5 @@ function createResearch({D,$,esc,url,notify,state,saved,resetFilters,render}){
   else if('notes' in d)reader.exportNotes();
  });
  return {route,accepts,heading,help,actions,searchFilter,resetPrecision,clearResults,
-  card:p=>state.view==='math'?math.card(p):learning.card(p),refresh:()=>{reader.refresh();learning.refresh(term)}};
+  card:p=>state.view==='math'?math.card(p):learning.card(p),refresh:()=>{reader.refresh();learning.refresh(term);if(state.view==='math')math.refresh()}};
 }

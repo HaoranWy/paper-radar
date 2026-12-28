@@ -13,7 +13,7 @@ from urllib.parse import quote, quote_plus, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup
-from .core import (arxiv_of, classify, code_links, doi_of, iso, make_record, now_iso, rank, text)
+from .core import (arxiv_of, classify, code_links, doi_of, iso, make_record, now_iso, rank, text, norm)
 
 def public_note(value: object, limit: int = 1500) -> str:
     """Remove contact credentials from diagnostics before persisting public metadata."""
@@ -48,6 +48,10 @@ def retry_after_seconds(value: str) -> float:
         return 0
 
 
+class RobotsUnavailable(RuntimeError):
+    """No HTML may be fetched when the site's access rules cannot be confirmed."""
+
+
 class HTTP:
     """Serial, per-host throttled requests; no CAPTCHA/paywall bypass."""
     search_intervals = {"export.arxiv.org": 7.0, "api2.openreview.net": 4.0}
@@ -58,23 +62,30 @@ class HTTP:
         self.session.headers["User-Agent"] = config["fetch"]["user_agent"]
         self.last: dict[str, float] = {}
         self.robots: dict[str, RobotFileParser | None] = {}
+        self.robots_errors: dict[str, str] = {}
 
     def get(self, url: str, params: dict | None = None, html_page: bool = False,
             *, retry_deadline: float | None = None) -> requests.Response:
         host = urlparse(url).netloc
         if html_page:
             origin = f"{urlparse(url).scheme}://{host}"
+            # The initial request already used the host retry policy. Do not repeat
+            # a failed check for other proceedings on this host during this run.
+            if origin in self.robots_errors:
+                raise RobotsUnavailable(self.robots_errors[origin])
             if origin not in self.robots:
                 try:
                     rr = self.get(origin + "/robots.txt")
                     parser = RobotFileParser()
                     parser.parse(rr.text.splitlines())
                     self.robots[origin] = parser
-                except requests.HTTPError as exc:
+                except requests.RequestException as exc:
                     if exc.response is not None and exc.response.status_code == 404:
                         self.robots[origin] = None
                     else:
-                        raise RuntimeError(f"无法确认 robots.txt，跳过 HTML 抓取: {origin}") from exc
+                        reason = f"无法确认 robots.txt，跳过 HTML 抓取: {origin} ({source_error(exc)})"
+                        self.robots_errors[origin] = reason
+                        raise RobotsUnavailable(reason) from exc
             parser = self.robots[origin]
             if parser is not None and not parser.can_fetch(self.session.headers["User-Agent"], url):
                 raise RuntimeError(f"robots.txt 不允许此页面: {url}")
@@ -702,14 +713,86 @@ def pmlr(http: HTTP, cfg: dict, state: dict) -> Result:
     combined.note = " | ".join(notes)
     return combined
 
+def _cvf_backup(http: HTTP, cfg: dict, collection: str, state: dict, reason: str) -> Result:
+    """Keep the last complete index date separate from a partial metadata refresh."""
+    match = re.fullmatch(r"(CVPR|ICCV)(\d{4})", collection)
+    if not match:
+        raise ValueError("Unknown CVF collection")
+    conf, year = match.groups()
+    prefix = f"https://openaccess.thecvf.com/content/{collection}/html/"
+    cached = {norm(v["record"]["title"]) for url, v in state.get("detail_cache", {}).items()
+              if url.startswith(prefix) and v.get("record", {}).get("source") == "CVF"
+              and v["record"].get("url") == url and v["record"].get("title")}
+    last = state.get("sources", {}).get(collection, {}).get("last_success_at", "")
+    try:
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(last)
+        recent = bool(cached) and timedelta(0) <= age <= timedelta(days=30)
+    except (ValueError, TypeError):
+        recent = False
+    # No ingestion of cached data, no changes to the original success timestamp.
+    notes = [reason]
+    if recent:
+        notes.append(f"保留 {last[:10]} 完成初筛的会集，详情缓存 {len(cached)} 篇，不计为本次读取。")
+    else:
+        notes.append("缺少近 30 天内完整初筛的会集缓存。")
+
+    name = {"CVPR": "Conference on Computer Vision and Pattern Recognition",
+            "ICCV": "International Conference on Computer Vision"}[conf]
+    venue = f"{year} IEEE/CVF {name} ({conf})"
+    filters = f"type:proceedings-article,container-title:{venue}"
+    if recent:
+        filters += f",from-update-date:{last[:10]}"
+    # Validate the exact main proceedings, year and IEEE DOI independently of
+    # the API filter. Never label workshop papers or title-only guesses as CVF.
+    doi_pattern = re.compile(rf"10\.1109/{conf}\d+\.{year}\.\d+", re.I)
+    cursor, records, verified = "*", {}, 0
+    try:
+        for _ in range(6):
+            params = dict(filter=filters, rows=1000, cursor=cursor,
+                          select="DOI,title,author,container-title,type,published,abstract")
+            if os.getenv("CROSSREF_MAILTO"):
+                params["mailto"] = os.environ["CROSSREF_MAILTO"]
+            items = http.get("https://api.crossref.org/works", params=params).json()["message"]
+            for item in items["items"]:
+                doi = item.get("DOI") or ""
+                if (item.get("type") != "proceedings-article" or not doi_pattern.fullmatch(doi)
+                        or venue.casefold() not in [v.casefold() for v in item.get("container-title", [])]
+                        or crossref_date(item)[:4] != year):
+                    continue
+                title = text(" ".join(item.get("title", [])))
+                if not title:
+                    continue
+                verified += 1
+                if norm(title) in cached:
+                    continue
+                if cfg["fetch"].get("title_prefilter", True) and rank(title, "", cfg)[0] < cfg["site"]["minimum_score"]:
+                    continue
+                record = parse_crossref(item, {"name": "Crossref · " + collection, "family": "会议"})
+                record["venue"] = venue
+                records[record["doi"]] = record
+            if len(items["items"]) < 1000:
+                break
+            cursor = items["next-cursor"]
+            if not cursor:
+                raise ValueError("Crossref 游标为空")
+        else:
+            notes.append("Crossref 已达分页上限。")
+        notes.append(f"Crossref 核对到 {verified} 条主会元数据，未核验 CVF 全集。")
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        notes.append("Crossref 补查未完成，" + source_error(exc))
+    # An empty/invalid response cannot substitute for a missing or stale cache.
+    return Result(records=list(records.values()), complete=False, failed=not (recent or verified),
+                  note=" ".join(notes))
+
+
 def cvf(http: HTTP, cfg: dict, collection: str, state: dict) -> Result:
     url = f"https://openaccess.thecvf.com/{collection}?day=all"
     try:
         page = http.get(url, html_page=True)
-    except requests.HTTPError as exc:
-        if exc.response is not None and exc.response.status_code == 404:
+    except (RobotsUnavailable, requests.RequestException) as exc:
+        if isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code == 404:
             return Result(available=False, note="官方论文集未上线，或地址需要核对。")
-        raise
+        return _cvf_backup(http, cfg, collection, state, source_error(exc))
     entries = parse_cvf_index(page.text, url)
     if not entries:
         return Result(available=False, note="未解析到论文。可能尚未上线，也可能页面结构已改变；不能据此判断没有论文。")

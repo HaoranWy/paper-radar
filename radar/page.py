@@ -57,7 +57,7 @@ def index_concepts(items: list[dict], theory: list[dict]) -> None:
         p["concepts"] = [key for key, terms in aliases.items() if any(t in text for t in terms)]
 
 
-def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
+def publish(root: Path, payload: dict, archive: dict | None = None, *, math_history=()) -> Path:
     out = root / "site"
     out.mkdir(exist_ok=True)
     meta = payload["meta"]
@@ -75,7 +75,9 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
                 references.append({k: v for k, v in archive[key].items() if k not in {"records", "aliases"}})
     index_concepts(items + references, theory)
     learning = payload["learning"] = build_learning(items, theory, guides, meta)
-    math_data = payload["mathematics"] = build_mathematics(items, load_units(web), learning)
+    expansions = json.loads((web / "math-expansions.json").read_text(encoding="utf-8"))
+    math_data = payload["mathematics"] = build_mathematics(
+        items, load_units(web), learning, expansions=expansions, history=math_history)
     papers = [p for p in items if p["document_type"] not in READING_TYPES]
     reports = [p for p in items if p["document_type"] == "company_report"]
     blogs = [p for p in items if p["document_type"] == "expert_blog"]
@@ -97,7 +99,7 @@ def publish(root: Path, payload: dict, archive: dict | None = None) -> Path:
                 for row in group["rows"]:
                     ids.update(row["ids"][:2])
         ids.update(guide_ids)
-        ids.update(u["example_id"] for u in math_data["units"] if "example_id" in u)
+        ids.update(u["example_id"] for u in math_data["units"] if "example_id" in u and not u.get("kind"))
         # Keep the latest reading highlights accessible if a JSON part is slow.
         newest = next((row for row in learning["calendar"] if row["picks"]), None)
         if newest:

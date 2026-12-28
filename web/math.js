@@ -1,7 +1,28 @@
 // Each slider changes a single quantity in the worked example, never a paper's data.
 function mathematicsLabs(){
  const pct=x=>(100*x).toFixed(1)+'%';
+ const entropy=x=>x===0||x===1?0:-x*Math.log2(x)-(1-x)*Math.log2(1-x);
  return {
+  'markov-inequality':['工具调用次数阈值',1,60,1,15,' 次',x=>
+   '平均调用 3 次时，达到该阈值的概率上界为 min(1, 3/'+x+')，约 '+pct(Math.min(1,3/x))+'。'],
+  'chebyshev-inequality':['偏离均值的幅度',5,40,1,15,' 分',x=>
+   '标准差为 5 分时，偏差达到该幅度的概率上界为 25/'+(x*x)+'，约 '+pct(25/(x*x))+'。'],
+  'confidence-interval':['样本均值之差',-5,8,.5,3,' 分',x=>
+   '保持 25 个独立的配对差值和样本标准差 5，95% 区间约为 ['+(x-2.064).toFixed(2)+', '+(x+2.064).toFixed(2)+'] 分。'],
+  'importance-sampling':['目标分布中简单任务占比',0,100,5,80,'%',x=>
+   '两类权重分别为 '+(x/50).toFixed(2)+'、'+(2-x/50).toFixed(2)+'，目标均值为 '+(.5+x/200).toFixed(3)+'。'],
+  'thompson-sampling':['工具 A 连续成功次数',0,20,1,1,' 次',x=>
+   '工具 B 还没有反馈。下次抽样时 A 胜出的概率为 '+(x+1)+'/'+(x+2)+'，约 '+pct((x+1)/(x+2))+'。'],
+  'jensen-shannon':['B 选择检索的概率',0,100,5,50,'%',x=>
+   'A 始终检索。等权 JS 散度约为 '+(entropy(.5+x/200)-entropy(x/100)/2).toFixed(3)+' 比特。'],
+  'total-variation':['从检索转给其他动作的概率',0,50,5,30,'%',x=>
+   '按 1∶2 分给计算和提交，检索概率变为 '+(50-x)+'%。全变差距离为 '+(x/100).toFixed(2)+'。'],
+  'cross-entropy':['计算器的预测概率',1,100,1,80,'%',x=>
+   '目标总是计算器，交叉熵为 −ln('+(x/100).toFixed(2)+')，约 '+(-Math.log(x/100)).toFixed(3)+' 纳特。'],
+  'stochastic-gradient-descent':['第一条轨迹的抽样概率',0,100,5,50,'%',x=>
+   '不加权时，抽样梯度的期望为 '+(4-.06*x).toFixed(2)+'，均匀抽样时为 1。'],
+  'principal-component-analysis':['第一项特征方差',0,10,.5,4,'',x=>
+   '协方差仍为 0，第二项方差为 1。第一主成分保留 '+pct(Math.max(x,1)/(1+x))+' 的总方差。'],
   'conditional-probability':['报警前的答错率',1,99,1,10,'%',x=>
    '报警后的答错率约为 '+pct(.8*x/(.8*x+.2*(100-x)))+'，保持检出率 80%、误报率 20% 不变。'],
   expectation:['困难任务占比',0,100,5,30,'%',x=>
@@ -46,6 +67,11 @@ function createMathematics({D,$,esc,url,terms,termLink,paper,resetFilters,render
  const {units,direct,added}=D.mathematics, latest=D.learning.latest;
  const byId=new Map(units.map(u=>[u.id,u]));
  const panel=$('research-panel'), labs=mathematicsLabs();
+ const calendar=D.mathematics.calendar;
+ const basics=units.filter(u=>!u.kind);
+ const dynamic=units.filter(u=>u.kind).sort((a,b)=>b.added-a.added||
+  b.activated.localeCompare(a.activated)||b.direct-a.direct||a.id.localeCompare(b.id));
+ let historyDay=latest||calendar[0]?.day;
  const tracks=[
   ['报警后，答错的概率有多大？',['conditional-probability','expectation','variance'],'calibration'],
   ['何时可以停止采样？',['expectation','union-bound','hoeffding','martingale'],'optimal-stopping'],
@@ -103,7 +129,7 @@ function createMathematics({D,$,esc,url,terms,termLink,paper,resetFilters,render
  function reading(p){
   const hits=p.math_hits||[], related=p.math_related||[];
   if(!hits.length&&!related.length)return '';
-  const button=id=>`<button data-rd-math="${id}">${esc(byId.get(id).name)} ↗</button>`;
+  const button=id=>`<button data-rd-math="${id}">${byId.get(id).kind==='candidate'?'候选 · ':''}${esc(byId.get(id).name)} ↗</button>`;
   const suggestions=related.map(id=>byId.get(id)).map(u=>({u,via:reasons(p,u)}))
    .sort((a,b)=>b.via.length-a.via.length).slice(0,3);
   return `<section class="math-reader"><h3>数学基础与推导</h3>
@@ -117,21 +143,21 @@ function createMathematics({D,$,esc,url,terms,termLink,paper,resetFilters,render
   return `<div class="math-path">
     ${origin?`<button class="math-back" data-open="${esc(origin.id)}">← 继续读这篇论文　${esc(origin.title)}</button>`:''}
     <div class="rs-top"><label for="math-path">按研究问题学习</label>
-     <select id="math-path">${tracks.map((t,i)=>`<option value="${i}" ${track===t?'selected':''}>${esc(t[0])}</option>`).join('')}</select>
+     <select id="math-path">${current.kind?'<option selected value="">选择学习路径</option>':''}${tracks.map((t,i)=>`<option value="${i}" ${!current.kind&&track===t?'selected':''}>${esc(t[0])}</option>`).join('')}</select>
      <a href="#results" data-results>查看论文 · 本节命中 ${current.direct} 篇 ↓</a>
     </div>
-    <div class="math-steps">${track[1].map((k,i)=>`<a href="#math/${k}" ${k===current.id?'aria-current="step"':''}>${i+1}　${esc(byId.get(k).name)}</a>`).join('<span>→</span>')}
+    <div class="math-steps" ${current.kind?'hidden':''}>${track[1].map((k,i)=>`<a href="#math/${k}" ${k===current.id?'aria-current="step"':''}>${i+1}　${esc(byId.get(k).name)}</a>`).join('<span>→</span>')}
      <span>→</span>${termLink(track[2])}</div>
    </div>`;
  }
  function menu(){
-  const groups=[...new Set(units.map(u=>u.group))];
+  const groups=[...new Set(basics.map(u=>u.group))];
   const picker=`<div class="rs-top math-picker"><label for="math-unit">数学目录</label>
-   <select id="math-unit">${groups.map(group=>`<optgroup label="${esc(group)}">${units.filter(u=>u.group===group).map(u=>
+   <select id="math-unit">${current.kind?`<option selected value="${current.id}">${esc(current.name)}</option>`:''}${groups.map(group=>`<optgroup label="${esc(group)}">${basics.filter(u=>u.group===group).map(u=>
     `<option value="${u.id}" ${u===current?'selected':''}>${esc(u.name)} · ${u.direct} 篇</option>`).join('')}</optgroup>`).join('')}</select>
    </div>`;
-  return `${picker}<nav aria-label="数学学习目录">${groups.map(group=>
-   `<div><strong>${esc(group)}</strong>${units.filter(u=>u.group===group).map(u=>
+  return `${picker}<nav aria-label="数学学习目录">${current.kind?`<div><strong>正在阅读 · ${current.kind==='extension'?'扩展课':'候选术语'}</strong><a aria-current="page" href="#math/${current.id}">${esc(current.name)}</a></div>`:''}${groups.map(group=>
+   `<div><strong>${esc(group)}</strong>${basics.filter(u=>u.group===group).map(u=>
     `<a href="#math/${u.id}" ${u===current?'aria-current="page"':''}>${esc(u.name)} <small title="命中术语的论文数">${u.direct}</small></a>`).join('')}</div>`).join('')}
    <small>数字为提及相关术语的论文数。</small></nav>`;
  }
@@ -143,46 +169,130 @@ function createMathematics({D,$,esc,url,terms,termLink,paper,resetFilters,render
    <input type="range" min="${min}" max="${max}" step="${step}" value="${value}" id="math-range">
    <output for="math-range" id="math-answer">${esc(answer(value))}</output></div>`;
  }
- function view(){
-  const u=current, example=u.example_id&&paper(u.example_id), hit=example?.math_hits?.find(h=>h.id===u.id);
-  const fresh=units.filter(v=>v.added).sort((a,b)=>b.added-a.added);
-  return `${path()}<div class="rs-theory math-page">
-   ${menu()}
-   <section class="rs-box">
-    <div class="rs-top"><h2>${esc(u.name)}</h2><span>${esc(u.english)}</span></div>
-    <p class="rs-intro">${esc(u.intuition)}</p>
-    ${u.requires.length?`<div class="math-prior">建议先读　${u.requires.map(link).join(' · ')}</div>`:''}
-    <div class="rs-formula"><b>${esc(u.formula)}</b><p>${esc(u.definition)}</p></div>
+ function searchCatalog(query){
+  const q=query.trim().toLowerCase();
+  return dynamic.filter(u=>[u.name,u.english,...u.terms].some(t=>t.toLowerCase().includes(q)));
+ }
+ function catalogOptions(entries=dynamic){
+  const options=[['extension','扩展课程'],['candidate','论文候选术语']].map(([kind,label])=>{
+   const matches=entries.filter(u=>u.kind===kind);
+   return matches.length?`<optgroup label="${label}">${matches.map(u=>
+    `<option value="${u.id}" ${current===u?'selected':''}>${esc(u.name)} · ${u.direct} 篇${u.added?' · 当日 +'+u.added:''}</option>`).join('')}</optgroup>`:'';
+  }).join('');
+  return `<option value="">${options?'选择知识点查看依据':'没有匹配的扩展知识点'}</option>${options}`;
+ }
+ function additions(day){
+  const row=calendar.find(r=>r.day===day);
+  if(!row)return '';
+  const names=row.ids.map(link).join('');
+  const recent=calendar.find(r=>r.ids.length);
+  if(!names&&recent)return `<div class="math-fresh">当日无新增，最近新增于 ${recent.day} ${recent.ids.slice(0,4).map(link).join('')}</div>`;
+  return `<div class="math-fresh">${row.ids.length?'新增 '+row.ids.length+' 项':'当日没有新知识点达到收录条件。'}${names}</div>`;
+ }
+ function catalog(){
+  if(!dynamic.length)return '';
+  const expanded=dynamic.filter(u=>u.kind==='extension').length;
+  const today=calendar.find(row=>row.day===latest);
+  const groups=[...new Set(dynamic.map(v=>v.group))];
+  const dates=calendar.filter(r=>r.ids.length||r.day===latest);
+  return `<section class="math-catalog" aria-label="每日数学知识点">
+    <div class="rs-top"><strong>从论文发现</strong>
+     <span>${basics.length} 节基础课 · ${expanded} 节扩展课 · ${dynamic.length-expanded} 个候选术语</span>
+     ${today?`<span>${esc(latest)} 收录 ${added} 篇相关论文，新增 ${today.ids.length} 项知识点</span>`:''}
+    </div>
+    <div class="rs-top math-search">
+     <input id="math-find" type="search" placeholder="搜索中英文扩展知识点" aria-label="搜索中英文扩展知识点">
+     <select id="math-discovered" aria-label="选择扩展课或论文候选术语">${catalogOptions()}</select>
+     <label for="math-history">回看新增</label>
+     <select id="math-history" aria-label="回看知识点新增日期">${dates.map(r=>
+      `<option value="${r.day}" ${r.day===historyDay?'selected':''}>${r.day} · ${r.ids.length} 项</option>`).join('')}</select>
+    </div>
+    <div id="math-new">${additions(historyDay)}</div>
+    <div id="math-found" aria-live="polite"></div>
+    <details class="math-terms math-browse"><summary>按方向浏览全部扩展内容 · ${dynamic.length} 项</summary>
+     ${groups.map(group=>`<h3>${esc(group)}</h3><div class="math-fresh">${dynamic.filter(v=>v.group===group).map(v=>
+      `<a href="#math/${v.id}">${v.kind==='extension'?'课程 · ':''}${esc(v.name)} · ${v.direct}</a>`).join('')}</div>`).join('')}
+    </details>
+    <details class="math-terms"><summary>怎样收录新知识点</summary>
+     基础课始终保留。扩展课在论文中匹配到专门术语后开放。候选术语由词形规则发现，至少要有两篇不同题名的论文支持，可能存在同名或歧义。
+     新增日期按当前归档中支持论文的首次收录日推算，摘要修订可能改变日期。当天新收录的论文也可能只涉及已有知识点。
+     目录中的篇数只计算当前检索范围，早期论文在条目中保留原文片段。</details>
+  </section>`;
+ }
+ function sources(u){
+  if(!u.evidence?.length)return '';
+  return `<div class="math-sources"><h3>原文依据</h3>${u.evidence.map(v=>{
+   const label=esc(v.title)+' ↗';
+   const open=v.public&&paper(v.id);
+   const target=open?`<button data-open="${esc(v.id)}">${label}</button>`:
+    url(v.url)?`<a href="${esc(url(v.url))}" target="_blank" rel="noopener noreferrer">${label}</a>`:esc(v.title);
+   return `<div class="math-sample"><small>${esc(v.day||'日期未知')} · ${v.public?'首次收录':'历史归档'}</small>
+    ${target}<div class="math-quote"><b>${v.field==='title'?'标题':'摘要'}</b>
+     ${esc(v.before)}<mark>${esc(v.quote)}</mark>${esc(v.after)}</div></div>`;
+  }).join('')}</div>`;
+ }
+ function details(u){
+  if(u.kind==='candidate')return `<div class="rs-formula"><strong>候选术语 · 待核对</strong>
+   <p>请对照下面的原文，核对不同论文对该术语的定义和假设是否一致。仅凭标题或摘要无法确认定理内容。</p></div>`;
+  return `<div class="rs-formula"><b>${esc(u.formula)}</b><p>${esc(u.definition)}</p></div>
     <h3>成立条件与结论</h3><p>${esc(u.theorem)}</p>
     <details class="math-proof"><summary>逐步推导 · ${u.steps.length} 步</summary>
      <ol>${u.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
     </details>
     <a class="rs-source" href="${esc(url(u.source.url))}" target="_blank" rel="noopener noreferrer">教材与讲义 · ${esc(u.source.title)} ↗</a>
-    <h3>智能体算例</h3><p>${esc(u.example)}</p>${lab(u)}
+    <h3>智能体算例</h3><p>${esc(u.example)}</p>${lab(u)}`;
+ }
+ function refresh(){
+  const box=panel.querySelector('.math-sources');
+  if(box&&current?.kind)box.outerHTML=sources(current);
+ }
+ function view(){
+  const u=current, example=u.example_id&&paper(u.example_id), hit=example?.math_hits?.find(h=>h.id===u.id);
+  const fresh=units.filter(v=>v.added).sort((a,b)=>b.added-a.added);
+  return `${catalog()}${path()}<div class="rs-theory math-page">
+   ${menu()}
+   <section class="rs-box">
+    <div class="rs-top"><h2>${esc(u.name)}</h2><span>${esc(u.english)}</span></div>
+    ${u.kind?`<p class="math-meta">${u.kind==='extension'?'扩展课程':'论文候选术语'} · ${esc(u.group)} · 归档中有 ${u.support} 篇不同题名的论文支持
+     ${u.first&&u.first!==u.activated?' · 首次出现 '+esc(u.first):''}${u.activated?' · 达到收录条件 '+esc(u.activated):''}</p>`:''}
+    <p class="rs-intro">${esc(u.intuition)}</p>
+    ${u.requires.length?`<div class="math-prior">建议先读　${u.requires.map(link).join(' · ')}</div>`:''}
+    ${details(u)}
     <h3>读论文时核对</h3><p>${esc(u.check)}</p>
-    ${hit?`<div class="math-sample"><button data-open="${esc(example.id)}">${esc(example.title)} ↗</button>${excerpt(example,hit)}</div>`:''}
-    <div class="rs-related math-links"><b>关联理论</b>${u.links.map(termLink).join('')}</div>
+    ${u.kind?sources(u):hit?`<div class="math-sample"><button data-open="${esc(example.id)}">${esc(example.title)} ↗</button>${excerpt(example,hit)}</div>`:''}
+    ${u.links.length?`<div class="rs-related math-links"><b>关联理论</b>${u.links.map(termLink).join('')}</div>`:''}
+    ${u.neighbors.length?`<div class="rs-related math-links"><b>同篇提及</b>${u.neighbors.map(n=>`<span>${link(n.id)} · ${n.count} 篇</span>`).join('')}</div>`:''}
     <details class="math-terms"><summary>本节匹配的英文术语</summary>${esc(u.terms.join(' · '))}</details>
    </section>
   </div>
   <section class="math-feed">
-   <div>全站共 ${direct} 篇论文提及数学术语${latest?'，其中 '+esc(latest)+' 首次收录 '+added+' 篇':''}。每篇只计一次。</div>
+   <div>检索范围内共 ${direct} 篇论文提及数学术语${latest?'，其中 '+esc(latest)+' 首次收录 '+added+' 篇':''}。每篇只计一次。</div>
    ${fresh.length?`<div class="math-fresh">当日涉及${fresh.map(v=>`<a href="#math/${v.id}">${esc(v.name)} +${v.added}</a>`).join('')}</div>`:''}
    <div class="rs-top"><strong>${esc(u.name)}</strong><div class="rs-switch" role="group" aria-label="数学论文筛选">
     ${Object.entries(labels).map(([key,label])=>`<button data-math-filter="${key}" aria-pressed="${key===mode}" ${u[key]?'':'disabled'}>${label} ${u[key]}</button>`).join('')}
    </div></div>
-   <small>当日按首次收录日统计。建议补读仅包含未命中本节术语、但涉及关联理论的论文。计数覆盖全库，列表可继续筛选。</small>
+   <small>当日按首次收录日统计。建议补读仅包含未命中本节术语、但涉及关联理论的论文。计数覆盖可检索论文，列表可继续筛选。</small>
   </section>`;
  }
  panel.addEventListener('change',e=>{
   if(e.target.id==='math-unit')location.hash='math/'+e.target.value;
-  if(e.target.id!=='math-path')return;
+  if(e.target.id==='math-discovered'&&e.target.value)location.hash='math/'+e.target.value;
+  if(e.target.id==='math-history'){
+   historyDay=e.target.value;
+   $('math-new').innerHTML=additions(historyDay);
+  }
+  if(e.target.id!=='math-path'||e.target.value==='')return;
   track=tracks[+e.target.value];
   const id=track[1][0];
   if(id===current.id)panel.innerHTML=view();
   else location.hash='math/'+id;
  });
  panel.addEventListener('input',e=>{
+  if(e.target.id==='math-find'){
+   const entries=searchCatalog(e.target.value);
+   $('math-discovered').innerHTML=catalogOptions(entries);
+   $('math-found').innerHTML=e.target.value.trim()?`<div class="math-fresh">匹配 ${entries.length} 项 ${entries.slice(0,8).map(u=>link(u.id)).join('')}</div>`:'';
+  }
   if(e.target.id!=='math-range')return;
   const x=+e.target.value, settings=labs[current.id];
   $('math-value').textContent=x+settings[5];
@@ -195,5 +305,5 @@ function createMathematics({D,$,esc,url,terms,termLink,paper,resetFilters,render
   for(const btn of panel.querySelectorAll('[data-math-filter]'))btn.setAttribute('aria-pressed',String(btn===b));
   resetFilters();render();$('results').scrollIntoView();
  });
- return {route,accepts,heading,help,card,reading,theoryLinks,view,fromReader,leave:()=>{origin=null}};
+ return {route,accepts,heading,help,card,reading,theoryLinks,view,refresh,fromReader,leave:()=>{origin=null}};
 }

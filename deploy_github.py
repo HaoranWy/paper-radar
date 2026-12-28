@@ -26,6 +26,8 @@ UPLOAD_PATHS = (
     'radar/insights.py', 'tests/test_insights.py', 'tests/test_research.py',
     'radar/learning.py', 'radar/emerging.py', 'radar/digest.py', 'tests/test_learning.py',
     'tests/test_emerging.py', 'tests/test_digest.py', 'web/learning.js', 'web/learning.css',
+    'radar/math_discovery.py', 'tests/test_math_discovery.py', 'web/math-expansions.json',
+    'tests/test_cvf_recovery.py', 'tests/test_math_catalog.py',
     'radar/mathematics.py', 'tests/test_mathematics.py', 'web/math.js', 'web/math.css',
     'web/math-probability.json', 'web/math-optimization.json', 'web/math-decisions.json',
     'web/reader.js', 'web/reader.css', 'web/research.js', 'web/research.css', 'web/theory.json', 'web/guides.json',

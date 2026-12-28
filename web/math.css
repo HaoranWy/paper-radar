@@ -59,3 +59,25 @@
  .math-path select{width:100%;font-size:13px}
  .math-reader .rd-actions{gap:3px}
 }
+
+.math-catalog{padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.math-catalog .rs-top span:last-child{margin-left:auto}
+.math-catalog .math-fresh a{background:#edf5ee}
+.math-catalog .math-fresh a:hover{background:#186751}
+.math-search{margin-top:10px;gap:7px}
+.math-search input,.math-search select{min-width:0;font-size:13px;color:#234839;background:#fff;border:1px solid #ceded3;border-radius:7px;padding:8px;max-width:100%}
+.math-search input{flex:1 1 155px}
+.math-search #math-discovered{flex:2 1 210px}
+.math-search label{margin-left:6px}
+.math-meta,.math-sources small{font-size:12px;color:#566f65}
+.math-sources small{display:block}
+.math-sources a{display:block;color:var(--accent);font-weight:600}
+.math-sources a:hover{text-decoration:underline}
+.math-steps[hidden]{display:none}
+@media(max-width:850px){
+ .math-catalog{padding:12px}
+ .math-catalog .rs-top span:last-child{margin-left:0}
+ .math-search input,.math-search #math-discovered{flex-basis:100%;width:100%}
+ .math-search #math-history{flex:1}
+ .math-search label{margin:0}
+}

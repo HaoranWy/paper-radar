@@ -1,0 +1,243 @@
+[
+  {
+    "id": "markov-inequality",
+    "group": "概率与统计",
+    "name": "马尔可夫不等式",
+    "english": "Markov’s inequality",
+    "terms": ["markov's inequality", "markov inequality", "markov's bound"],
+    "intuition": "一次任务消耗的费用不会为负。只知道平均费用，也能限制高费用任务所占的比例。",
+    "formula": "P(X ≥ a) ≤ E[X] / a",
+    "definition": "X 是非负随机变量，a 是正阈值。E[X] 是总体均值。",
+    "theorem": "若 X 非负且期望有限，则对任意 a > 0 上式成立。所得上界超过 1 时可取 1。",
+    "steps": [
+      "令 I 在 X ≥ a 时等于 1，其余时候为 0。",
+      "逐次比较可知 X ≥ aI。两边取期望得 E[X] ≥ aP(X ≥ a)。",
+      "除以正数 a，得到概率上界。"
+    ],
+    "example": "若智能体每个任务平均调用工具 3 次，则调用至少 15 次的概率至多为 3/15 = 20%。实际概率可能更低。",
+    "check": "作者使用的是已知期望上界，还是用少量任务的样本均值直接代替总体均值？",
+    "requires": ["expectation"],
+    "links": ["uncertainty", "optimal-stopping"],
+    "source": {
+      "title": "ProbabilityCourse · 6.2.2 Markov and Chebyshev Inequalities",
+      "url": "https://www.probabilitycourse.com/chapter6/6_2_2_markov_chebyshev_inequalities.php"
+    }
+  },
+  {
+    "id": "chebyshev-inequality",
+    "group": "概率与统计",
+    "name": "切比雪夫不等式",
+    "english": "Chebyshev’s inequality",
+    "terms": ["chebyshev's inequality", "chebyshev inequality", "chebyshev's bound", "chebyshev bound"],
+    "intuition": "知道得分的波动幅度后，可以估计偏离均值很远的情况最多有多常见。",
+    "formula": "P(|X − μ| ≥ a) ≤ σ² / a²",
+    "definition": "μ 是得分 X 的均值，σ² 是方差，a 是允许偏差的正阈值。",
+    "theorem": "只要 X 的方差有限，对任意 a > 0 上式都成立。得分可以为负，也不必服从正态分布。",
+    "steps": [
+      "令 Y = (X − μ)²。Y 非负，且 E[Y] = σ²。",
+      "当 |X − μ| ≥ a 时，Y 至少为 a²。于是 E[Y] ≥ a²P(|X − μ| ≥ a)。",
+      "除以 a²，得到双侧偏差的概率上界。"
+    ],
+    "example": "假设智能体每次任务得分均值为 70，标准差为 5。得分偏离 70 至少 15 分的概率至多为 25/225 = 1/9。",
+    "check": "文中控制的是单次得分还是平均得分的偏差？若是后者，样本相关性如何进入方差计算？",
+    "requires": ["variance"],
+    "links": ["uncertainty", "best-arm"],
+    "source": {
+      "title": "ProbabilityCourse · 6.2.2 Markov and Chebyshev Inequalities",
+      "url": "https://www.probabilitycourse.com/chapter6/6_2_2_markov_chebyshev_inequalities.php"
+    }
+  },
+  {
+    "id": "confidence-interval",
+    "group": "概率与统计",
+    "name": "置信区间与均值估计",
+    "english": "Confidence interval",
+    "terms": ["confidence interval", "confidence intervals"],
+    "intuition": "换一批测试任务，平均得分会改变。置信区间用一对端点表达估计的精度。",
+    "formula": "X̄ ± t(1 − α/2, n − 1) · s / √n",
+    "definition": "这是均值的双侧 t 区间。X̄ 为样本均值，s 为样本标准差，n 为样本量，t(p, ν) 是自由度 ν 的 t 分布的 p 分位数。",
+    "theorem": "若固定 n ≥ 2，观测独立同分布且服从方差为正的正态分布，按此方法重复构造的区间以 1 − α 的概率覆盖真实均值，0 < α < 1。",
+    "steps": [
+      "设真实均值为 μ。上述条件下，(X̄ − μ)/(s/√n) 服从自由度 n − 1 的 t 分布。",
+      "由对称性，该统计量以 1 − α 的概率落在正负临界值之间。",
+      "把不等式中的 μ 单独移到中间，即得到两个区间端点。"
+    ],
+    "example": "假设 25 个独立任务上新旧智能体的得分差服从正态分布，样本均值为 3 分，标准差为 5 分。取 95% 置信水平，临界值约为 2.064，区间约为 [0.94, 5.06] 分。",
+    "check": "论文以独立任务还是同一道题的多次采样为统计单位？区间是用 t 分布、自助法还是其他方法计算的？",
+    "requires": ["expectation", "variance"],
+    "links": ["uncertainty", "calibration"],
+    "source": {
+      "title": "NIST · 1.3.5.2 Confidence Limits for the Mean",
+      "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm"
+    }
+  },
+  {
+    "id": "importance-sampling",
+    "group": "概率与统计",
+    "name": "重要性采样",
+    "english": "Importance sampling",
+    "terms": ["importance sampling", "importance sampling estimator", "importance sampling estimators", "importance weights", "importance weighting"],
+    "intuition": "日志里某类任务偏少时，可给它更大的权重，让平均得分反映目标任务的比例。",
+    "formula": "Σₓ p(x)f(x) = Σ_{x: q(x)>0} q(x)f(x) · p(x)/q(x)",
+    "definition": "p 是目标分布，q 是实际采样分布，f 是得分。每个观测的权重为目标概率与采样概率之比。",
+    "theorem": "在有限样本空间中，若每个 p(x) > 0 的点均满足 q(x) > 0，且得分有限，则从 q 独立抽取固定数量的样本，对加权得分取算术平均即可无偏估计目标期望。",
+    "steps": [
+      "写出目标期望 Σₓ p(x)f(x)，忽略目标概率为零的点。",
+      "把 p(x) 改写为 q(x) · p(x)/q(x)，得到按 q 求的加权期望。",
+      "各次加权得分的期望相同，由期望的线性性，算术平均仍有相同的期望。"
+    ],
+    "example": "日志中简单、困难任务各占一半，目标比例为 80%、20%。若两组智能体得分均值为 1 和 0.5，加权均值为 0.5×1.6×1 + 0.5×0.4×0.5 = 0.9。",
+    "check": "日志是否覆盖目标策略可能采取的所有动作？截断权重或除以样本权重之和后，论文如何评估偏差？",
+    "requires": ["expectation", "variance"],
+    "links": ["policy-improvement", "uncertainty"],
+    "source": {
+      "title": "University of Washington · STAT 535，Lecture 9，Theorem 9.1",
+      "url": "https://faculty.washington.edu/yenchic/19A_stat535/Lec9_MC.pdf#page=2"
+    }
+  },
+  {
+    "id": "thompson-sampling",
+    "group": "信息与序贯决策",
+    "name": "汤普森采样",
+    "english": "Thompson sampling",
+    "terms": ["thompson sampling", "thompson sampler", "thompson samplers"],
+    "intuition": "每件工具的成功率都有不确定性。先按当前判断为各工具抽取一个可能的成功率，再选抽样值最高的工具。",
+    "formula": "θᵢ | 历史 ∼ Beta(αᵢ + Sᵢ, βᵢ + Fᵢ)",
+    "definition": "θᵢ 是工具 i 的成功率。αᵢ、βᵢ 是正的先验参数，Sᵢ 和 Fᵢ 分别记录成功和失败次数。",
+    "theorem": "假设各工具成功率相互独立且有 Beta 先验，给定成功率后各次反馈为独立伯努利试验。基于已知历史选择工具时，后验仍为 Beta 分布。按该后验独立抽样取最大者，选中某工具的概率等于它在后验下最优的概率。",
+    "steps": [
+      "工具 i 的先验密度正比于 θᵢ^(αᵢ−1) · (1−θᵢ)^(βᵢ−1)。",
+      "把观测似然 θᵢ^Sᵢ · (1−θᵢ)^Fᵢ 乘进去，合并指数即可读出新的 Beta 参数。",
+      "抽样向量与成功率向量的后验分布相同，取最大值所在位置就实现了按最优概率选择。"
+    ],
+    "example": "两件工具均从 Beta(1,1) 开始。A 成功一次，B 尚未使用。智能体下次选择 A 的概率为 ∫₀¹ 2x · x dx = 2/3，因为 A 抽到 x 时，B 低于 x 的概率为 x。",
+    "check": "工具成功率会随任务难度或历史状态改变吗？若会，论文如何更新条件成功率？",
+    "requires": ["conditional-probability", "expectation"],
+    "links": ["best-arm", "value-of-information"],
+    "source": {
+      "title": "Stanford CS246 · Thompson Sampling，Beta-Bernoulli Case",
+      "url": "https://web.stanford.edu/class/cs246/slides/19-bandits.pdf#page=40"
+    }
+  },
+  {
+    "id": "jensen-shannon",
+    "group": "信息与序贯决策",
+    "name": "詹森–香农散度",
+    "english": "Jensen–Shannon divergence",
+    "terms": ["jensen shannon divergence", "jensen shannon divergences", "jensen shannon distance", "js divergence"],
+    "intuition": "比较两种策略时，先求它们的平均策略，再看两者各自与这个共同参考相差多少。",
+    "formula": "JS(P,Q) = [KL(P∥M) + KL(Q∥M)] / 2",
+    "definition": "P、Q 是同一动作集合上的概率分布，M = (P + Q)/2。这里使用以 2 为底的对数，单位为比特。",
+    "theorem": "对有限动作集，等权 JS 散度关于 P、Q 对称，取值在 0 与 1 之间。两者相同时为 0，支持集互不相交时为 1。",
+    "steps": [
+      "交换 P 与 Q 不改变 M，也不改变两项的平均值。",
+      "由 KL 散度非负性，平均值非负。当 P = Q 时，两项都为 0。",
+      "对任一 pᵢ > 0，有 mᵢ ≥ pᵢ/2，故 log₂(pᵢ/mᵢ) ≤ 1。按 P 加权后仍至多为 1，Q 同理。",
+      "若两者支持集互不相交，所有参与求和的概率比都为 2，两项都达到 1。"
+    ],
+    "example": "智能体 A 总选检索，B 在检索和计算间等概率选择。M = (0.75, 0.25)，两项 KL 分别约为 0.415 和 0.208，JS 散度约为 0.311 比特。",
+    "check": "论文用的是 JS 散度还是其平方根 JS 距离？对数底数和动作集合是否一致？",
+    "requires": ["gibbs"],
+    "links": ["kl", "multi-agent"],
+    "source": {
+      "title": "SciPy · Jensen–Shannon distance",
+      "url": "https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.spatial.distance.jensenshannon.html"
+    }
+  },
+  {
+    "id": "total-variation",
+    "group": "概率与统计",
+    "name": "全变差距离",
+    "english": "Total variation distance",
+    "terms": ["total variation distance", "total variation distances", "total variational distance", "tv distance"],
+    "intuition": "切换策略后，如果只关心某一类动作会不会发生，它的概率最多能改变多少？",
+    "formula": "TV(P,Q) = max { |P(A) − Q(A)| } = ½ Σᵢ |pᵢ − qᵢ|",
+    "definition": "P 与 Q 在同一有限动作集上分配概率 pᵢ 和 qᵢ。最大值遍历所有动作子集 A。",
+    "theorem": "全变差距离等于所有概率增加量之和。选取在 P 下概率更高的所有动作，组成的事件恰好达到这个差值。",
+    "steps": [
+      "令 dᵢ = pᵢ − qᵢ。由于两边概率总和都是 1，所有 dᵢ 之和为 0。",
+      "正差之和等于负差绝对值之和，因此各占绝对差总和的一半。",
+      "任选动作子集，其差值都落在这两个极端之间。只选正差项就能达到最大值。"
+    ],
+    "example": "智能体在检索、计算、提交上的分布由 (0.5, 0.3, 0.2) 变为 (0.2, 0.4, 0.4)。全变差距离为 (0.3 + 0.1 + 0.2)/2 = 0.3，检索概率恰好下降 30 个百分点。",
+    "check": "论文中的距离针对某个状态下的动作分布，还是完整轨迹分布？界所控制的事件属于哪一层？",
+    "requires": ["conditional-probability"],
+    "links": ["policy-improvement", "uncertainty"],
+    "source": {
+      "title": "Duke University · STA 711，§2.1 Total Variation",
+      "url": "https://www2.stat.duke.edu/courses/Fall13/sta711/lec/topics/dstn.pdf#page=5"
+    }
+  },
+  {
+    "id": "cross-entropy",
+    "group": "信息与序贯决策",
+    "name": "交叉熵",
+    "english": "Cross entropy",
+    "terms": ["cross entropy", "cross entropies", "crossentropy"],
+    "intuition": "给实际发生的动作分配的概率越低，对数损失越大。交叉熵是在目标分布下对这种损失取平均。",
+    "formula": "H(P,Q) = −Σᵢ pᵢ ln qᵢ = H(P) + KL(P∥Q)",
+    "definition": "P 为目标分布，Q 为预测分布，H(P) 是目标分布的熵。这里采用自然对数，单位为纳特，pᵢ = 0 的项忽略。",
+    "theorem": "对同一有限集合上的分布，固定 P 时，Q = P 唯一达到交叉熵的最小值 H(P)。若某个 pᵢ > 0 但 qᵢ = 0，损失为正无穷。",
+    "steps": [
+      "在交叉熵有限时，把 −ln qᵢ 分解为 −ln pᵢ + ln(pᵢ/qᵢ)。",
+      "按 P 加权求和，前一项给出 H(P)，后一项给出 KL(P∥Q)。",
+      "利用 KL 非负和取等条件得到最小值及其对应分布。"
+    ],
+    "example": "这道题的目标动作只有调用计算器。智能体对它给出 0.8 的概率，损失为 −ln 0.8 ≈ 0.223。降到 0.2 后，损失上升到约 1.609。",
+    "check": "目标分布来自单个标注、多个可接受动作还是教师模型？不同实验的损失按词元、动作还是整条轨迹取平均？",
+    "requires": ["expectation", "gibbs"],
+    "links": ["entropy", "kl", "calibration"],
+    "source": {
+      "title": "Stanford EE276 · Lecture 2，Relative Entropy",
+      "url": "https://web.stanford.edu/class/ee276/files/lectures/lecture2.pdf#page=4"
+    }
+  },
+  {
+    "id": "stochastic-gradient-descent",
+    "group": "线性代数与优化",
+    "name": "随机梯度下降",
+    "english": "Stochastic gradient descent",
+    "terms": ["stochastic gradient descent", "stochastic gradient methods", "stochastic gradient method"],
+    "intuition": "每次只随机挑一个训练样本来更新参数，可以节省计算。需要检查这个样本的梯度在平均意义上代表哪个目标。",
+    "formula": "x′ = x − η∇fᵢ(x)，E[∇fᵢ(x) | x] = ∇F(x)",
+    "definition": "x 是当前参数，x′ 是更新后的参数，η > 0 为学习率。fᵢ 是第 i 个样本的可微损失，F 是 n 个样本损失的算术平均。",
+    "theorem": "给定当前参数，若每个样本被抽中的概率都为 1/n，则样本梯度是全数据梯度的无偏估计。单步更新仍可能使平均损失升高。",
+    "steps": [
+      "先固定当前参数，对所有可能抽到的样本求梯度。",
+      "由于抽取概率相同，条件期望为 (1/n)Σᵢ ∇fᵢ(x)。",
+      "有限求和与求导可交换，得到 ∇[(1/n)Σᵢ fᵢ(x)]，恰为 ∇F(x)。"
+    ],
+    "example": "两条智能体轨迹对同一参数的梯度分别为 −2 和 4。均匀抽取的平均梯度为 1。若以 80% 的概率抽第一条，平均梯度变成 0.8×(−2) + 0.2×4 = −0.8，方向发生反转。",
+    "check": "训练时是否优先抽取高奖励轨迹？若抽样不均匀，目标函数或梯度权重做了什么调整？",
+    "requires": ["gradient-descent", "expectation"],
+    "links": ["policy-improvement", "no-regret"],
+    "source": {
+      "title": "Cornell CS4787 · Lecture 5，Stochastic Gradient Descent",
+      "url": "https://www.cs.cornell.edu/courses/cs4787/2026fa/lectures/lecture5.html"
+    }
+  },
+  {
+    "id": "principal-component-analysis",
+    "group": "线性代数与优化",
+    "name": "主成分分析",
+    "english": "Principal component analysis",
+    "terms": ["principal component analysis", "principal components analysis", "principal component analyses"],
+    "intuition": "把一组高维轨迹压到一条轴上，可以先找出让投影结果变化最大的方向。",
+    "formula": "max { vᵀCv | ‖v‖ = 1 } = λ₁",
+    "definition": "C 是中心化特征的样本协方差矩阵，v 是投影方向，vᵀCv 为投影后的样本方差，λ₁ 是 C 的最大特征值。",
+    "theorem": "对有限维实数据，第一主成分方向可取最大特征值对应的任一单位特征向量。最大特征值有重数时，最优轴可能不唯一。",
+    "steps": [
+      "C 为实对称矩阵，可选取一组单位正交特征向量，将任意单位方向 v 在这组基下写成系数 aᵢ。",
+      "由正交性，Σᵢ aᵢ² = 1，投影方差为 Σᵢ λᵢ aᵢ²。",
+      "这个加权平均至多为 λ₁。选取对应的单位特征向量即可取等。"
+    ],
+    "example": "智能体的两项轨迹特征方差分别为 4 和 1，协方差为 0。沿第一项的方向投影保留了 4/(4+1) = 80% 的总方差。能否识别罕见失败仍需单独验证。",
+    "check": "投影轴是否只用训练数据拟合？各维量纲不同，若先标准化，主要方向和结论是否改变？",
+    "requires": ["inner-product", "variance", "svd"],
+    "links": ["information-bottleneck", "rate-distortion"],
+    "source": {
+      "title": "David Knowles · §1.1 Principal Components Analysis",
+      "url": "https://cs.stanford.edu/~davidknowles/knowles-fyr-2009.pdf#page=4"
+    }
+  }
+]
