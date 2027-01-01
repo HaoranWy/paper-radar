@@ -123,6 +123,17 @@ class ParserTests(unittest.TestCase):
         self.assertTrue(rows[0][1].startswith('https://openaccess.thecvf.com/content/'))
 
 class BuildTests(unittest.TestCase):
+    def test_health_lists_only_attempted_sources_and_preserves_history(self):
+        state = {'last_run': {'source_names': ['CVPR2027', 'arXiv']},
+                 'sources': {'ICCV2025': {'status': 'error'},
+                             'arXiv': {'status': 'ok'}, 'CVPR2027': {'status': 'unavailable'}}}
+        previous = copy.deepcopy(state)
+        with patch.object(run, 'publish') as publish:
+            run.build_site(Store({'papers': []}, CFG), CFG, state)
+        sources = publish.call_args.args[1]['meta']['sources']
+        self.assertEqual(list(sources), ['CVPR2027', 'arXiv'])
+        self.assertEqual(state, previous)
+
     def test_script_injection_escaped(self):
         s=Store({'papers':[]},CFG)
         r=rec(abstract='LLM agents')

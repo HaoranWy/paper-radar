@@ -2,6 +2,7 @@
 """Run once. A scheduler (GitHub Actions/systemd) invokes this script daily."""
 from __future__ import annotations
 import argparse
+import os
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -39,12 +40,18 @@ def build_site(store: Store, cfg: dict, state: dict, preview: bool = False) -> P
         cap = cfg["site"].get("max_per_reading_section", 500)
         visible.extend(section[:cap])
         truncated |= len(section) > cap
+    # Keep older editions' checkpoints in the archive, but don't count an
+    # inactive source as a success or failure of the latest run after rollover.
+    sources = state.get("sources", {})
+    last_run = state.get("last_run", {})
+    if "source_names" in last_run:
+        sources = {name: sources[name] for name in last_run["source_names"] if name in sources}
     payload = {
         "meta": {"title": cfg["site"]["title"], "subtitle": cfg["site"]["subtitle"],
                  "timezone": cfg["site"]["timezone"], "generated_at": now_iso(),
                  "mode": "preview" if preview else "live", "displayed": len(visible),
                  "total_in_store": len(store.papers), "display_truncated": truncated,
-                 "last_run": state.get("last_run", {}), "sources": state.get("sources", {})},
+                 "last_run": last_run, "sources": sources},
         "topics": [{"id": t["id"], "label": t["label"]} for t in cfg["topics"]],
         "papers": [{k: v for k, v in p.items() if k not in {"records", "aliases"}} for p in visible]
     }
@@ -157,7 +164,8 @@ def run_live(args, archive, store, state, cfg, overrides):
     http = collect.HTTP(cfg)
     state.setdefault("sources", {})
     started = now_iso()
-    added = changed = attempted = 0
+    added = changed = 0
+    attempted = []
     failed = set()
     # Use time spent on independent sources as cooldown, never a busy retry loop.
     # A late, single recovery pass shares the original request budget.
@@ -171,7 +179,7 @@ def run_live(args, archive, store, state, cfg, overrides):
                 continue
             print("[arXiv] 其他来源采集完毕，补查未完成批次。", flush=True)
         else:
-            attempted += 1
+            attempted.append(name)
         old = state["sources"].get(name, {})
         attempted_at = now_iso()
         print(f"[{name}] collecting...", flush=True)
@@ -224,9 +232,16 @@ def run_live(args, archive, store, state, cfg, overrides):
         store.summarize(p)
     store.apply_overrides(overrides)
     errors = len(failed)
-    state["last_run"] = {"started_at": started, "finished_at": now_iso(), "attempted_sources": attempted,
+    state["last_run"] = {"started_at": started, "finished_at": now_iso(), "attempted_sources": len(attempted),
+                         "source_names": attempted,
                          "failed_sources": errors, "added": added, "changed": changed}
     archive.checkpoint(store, state, full=True)
+    # Report only unresolved failures, after any deferred recovery has finished.
+    for name in sorted(failed):
+        message = f"{name} — {state['sources'][name]['note']}"
+        if __name__ == "__main__" and os.getenv("GITHUB_ACTIONS") == "true":
+            message = "::error::" + message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(message, file=sys.stderr)
     print("Site:", build_site(store, cfg, state))
     return 1 if errors else 0
 

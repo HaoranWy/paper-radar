@@ -773,9 +773,19 @@ def _cvf_backup(http: HTTP, cfg: dict, collection: str, state: dict, reason: str
     cached = {norm(v["record"]["title"]) for url, v in state.get("detail_cache", {}).items()
               if url.startswith(prefix) and v.get("record", {}).get("source") == "CVF"
               and v["record"].get("url") == url and v["record"].get("title")}
-    last = state.get("sources", {}).get(collection, {}).get("last_success_at", "")
+    previous = state.get("sources", {}).get(collection, {})
+    last = previous.get("last_success_at", "")
+    now = datetime.now(timezone.utc)
+    month = cfg["sources"]["cvf"].get("expected_month", {}).get(conf)
+    # A new calendar year adds conferences long before proceedings are due.
+    # Keep probing, even in January. An edition that has already
+    # appeared must never revert to "awaiting publication" during an outage.
+    awaiting = (int(year) == now.year and isinstance(month, int) and now.month < month <= 12
+                and not (cached or last or previous.get("fetched"))
+                and previous.get("status") not in {"ok", "partial"}
+                and collection not in state.get("cvf_first_seen", {}))
     try:
-        age = datetime.now(timezone.utc) - datetime.fromisoformat(last)
+        age = now - datetime.fromisoformat(last)
         recent = bool(cached) and timedelta(0) <= age <= timedelta(days=30)
     except (ValueError, TypeError):
         recent = False
@@ -802,7 +812,20 @@ def _cvf_backup(http: HTTP, cfg: dict, collection: str, state: dict, reason: str
                           select="DOI,title,author,container-title,type,published,abstract")
             if os.getenv("CROSSREF_MAILTO"):
                 params["mailto"] = os.environ["CROSSREF_MAILTO"]
-            items = http.get("https://api.crossref.org/works", params=params).json()["message"]
+            reply = http.get("https://api.crossref.org/works", params=params).json()
+            if not isinstance(reply, dict) or reply.get("status", "ok") != "ok":
+                raise ValueError("Crossref 返回异常状态")
+            items = reply["message"]
+            if not isinstance(items, dict) or not isinstance(items.get("items"), list):
+                raise ValueError("Crossref 返回的论文列表格式异常")
+            # Only a successful, explicitly empty *full* query qualifies. An
+            # empty page after filtering, a malformed reply or a timeout does not.
+            if (awaiting and cursor == "*" and not items["items"]
+                    and type(items.get("total-results")) is int
+                    and items["total-results"] == 0):
+                return Result(complete=False, available=False, note=(
+                    f"{collection} 待公开核对。Crossref 主会检索返回 0 条，未发现该届历史记录。"
+                    f"每天复查，提前检出即收录。自 {year} 年 {month} 月起，仍无可核验记录将告警。{reason}"))
             for item in items["items"]:
                 doi = item.get("DOI") or ""
                 if (item.get("type") != "proceedings-article" or not doi_pattern.fullmatch(doi)
@@ -830,6 +853,9 @@ def _cvf_backup(http: HTTP, cfg: dict, collection: str, state: dict, reason: str
         notes.append(f"Crossref 核对到 {verified} 条主会元数据，未核验 CVF 全集。")
     except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
         notes.append("Crossref 补查未完成，" + source_error(exc))
+    if verified:
+        # Remember publication even if every paper was below the site's score threshold.
+        state.setdefault("cvf_first_seen", {}).setdefault(collection, now_iso())
     # An empty/invalid response cannot substitute for a missing or stale cache.
     return Result(records=list(records.values()), complete=False, failed=not (recent or verified),
                   note=" ".join(notes))
@@ -840,10 +866,9 @@ def cvf(http: HTTP, cfg: dict, collection: str, state: dict) -> Result:
     try:
         page = http.get(url, html_page=True)
     except (RobotsUnavailable, requests.RequestException) as exc:
-        if isinstance(exc, requests.HTTPError) and exc.response is not None and exc.response.status_code == 404:
-            return Result(available=False, note="官方论文集未上线，或地址需要核对。")
         return _cvf_backup(http, cfg, collection, state, source_error(exc))
     entries = parse_cvf_index(page.text, url)
     if not entries:
-        return Result(available=False, note="未解析到论文。可能尚未上线，也可能页面结构已改变；不能据此判断没有论文。")
+        return _cvf_backup(http, cfg, collection, state, "未解析到 CVF 主会索引，需核对发布进度或页面结构。")
+    state.setdefault("cvf_first_seen", {}).setdefault(collection, now_iso())
     return detail_collection(http, cfg, entries, "CVF", collection, state)

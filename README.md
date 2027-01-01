@@ -139,7 +139,7 @@ GitHub 官方明确说明：定时工作流可能延迟，繁忙时可能被丢�
 
 | 来源 | 采集方式 | 默认范围与边界 |
 |---|---|---|
-| arXiv | 官方 Atom API | cs.AI / cs.CL / cs.LG / stat.ML / cs.CV / cs.RO，理论方向另含 cs.IT / math.IT / cs.GT，按主题查询、最近修改时间排序，单连接且请求间隔至少 7 秒 |
+| arXiv | 官方 Atom API | cs.AI / cs.CL / cs.LG / stat.ML / cs.CV / cs.RO，理论方向另含 cs.IT / math.IT / cs.GT，按主题查询、最近修改时间排序，单连接且请求间隔至少 10 秒 |
 | Nature 系列 | 官方 RSS + Crossref 增量 | Nature、Nature Machine Intelligence、Nature Computational Science、Nature Communications |
 | Science 系列 | 官方 RSS + Crossref 增量 | Science、Science Advances、Science Robotics |
 | OpenReview | API v2 公共已录用集合 | ICLR、ICML、NeurIPS；当前年和前一年，**只接受精确匹配的正式 venueid**，不把公开投稿当录用 |
@@ -159,7 +159,9 @@ arXiv 按检索批次保存完成时间与分页进度。超时或限流后先�
 
 OpenReview 的 `/notes` 返回 401 或 403 时，采集器会改用公开的 `/notes/search`，每个关键词轮流查一页。每个会场每次最多查 18 页（`sources.openreview.search_max_requests`），经过 90 秒（`search_budget_seconds`）后停止发起新一页查询，已发出的请求可继续完成。采集器在 `data/state.json` 中按会场保存下一关键词和各词的分页位置。降级检索标记为 `partial`，保留上次完整采集时间。检索请求失败仍会触发 `source-health` 告警。
 
-CVF 如无法确认 `robots.txt`，本轮不再请求该站的 HTML，下一轮重新检查。无法读取主会索引时，按完整会名补查 Crossref，并核对出版类型、年份、主会名称和 IEEE DOI，排除 workshop。最近 30 天内完成过初筛且有对应会集详情缓存时，只补查上次完整采集后的更新。缓存不计作本次读取，也不改写完整成功时间。降级状态为 `partial`，在网页“来源状态”中列出原因。无近期有效缓存且备用源也没有可核验记录时，保留失败告警。
+CVF 如无法确认 `robots.txt`，本轮不再请求该站的 HTML，下一轮重新检查。无法读取主会索引时，按完整会名补查 Crossref，并核对出版类型、年份、主会名称和 IEEE DOI，排除 workshop。最近 30 天内完成过初筛且有对应会集详情缓存时，只补查上次完整采集后的更新。缓存不计作本次读取，也不改写完整成功时间。降级状态为 `partial`，在网页“来源状态”中列出原因。无近期有效缓存且备用源也没有可核验记录时，保留失败告警，以下待公开情况除外。
+
+跨年后每天继续探测当年会集。参照 [CVPR](https://cvpr.thecvf.com/Conferences/2027/Dates) 与 [ICCV](https://iccv.thecvf.com/Conferences/2027/CallForPapers) 会期，`sources.cvf.expected_month` 将两者的严格检查起始月分别设为 6 月和 10 月（UTC）。这是告警阈值，论文提前上线就会处理。在起始月之前，只有当届从未发现过主会记录、且 Crossref 全量查询明确返回空列表与零总数时，才标记为 `unavailable`（待公开核对）。该状态不会推进成功时间。超时、无效响应、仅有不匹配记录或已有会集失去可用来源均不适用。网页和运行摘要仅统计本轮检查过的来源，往年记录、缓存和进度保留在归档中。
 
 PMLR/CVF 默认**先筛标题、再抓候选详情**，因此可能漏掉标题不含关键词、但摘要相关的工作。`fetch.title_prefilter: false` 可关闭初筛，对已发现会集分批读取全部摘要；每会集每次默认 60 个详情页面，初次回填需要多次运行。`data/state.json` 保存队列进度。arXiv/OpenReview/ACL 的主题判断使用元数据中的标题和摘要；RSS/Crossref 没有摘要时只能按标题筛。
 

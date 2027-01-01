@@ -143,6 +143,8 @@ sources:
     enabled: true
     year_offsets: [0, -1]
     conferences: [CVPR, ICCV]
+    # 每日照常探测。仅限从未检出过主会记录的当年会集，在此月之前允许明确的空结果。
+    expected_month: {CVPR: 6, ICCV: 10}
 
   # 每个来源只读一次公开目录或订阅，保留原文链接。混合资讯流须按栏目或标题筛选。
   company_reports:
